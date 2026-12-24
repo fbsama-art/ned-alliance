@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+{% block content %}
+<article class="page">
+  <header class="page-hero">
+    <p class="eyebrow">Alliance Duel · AvA</p>
+    <h1>Weekday themes and point tables</h1>
+    <p class="lede">Tasks and points recorded from alliance duel screenshots. Use them to decide what to spend today, then confirm the live values in game.</p>
+  </header>
+
+  <aside class="caveat-stack" aria-label="Source caveats">
+    <p><strong>Points can vary.</strong> The AvA notes say these values can change with each player’s research. The FAQ lists some of the same totals as if they were fixed. Treat the tables as a guide.</p>
+    <p><strong>Weekday mapping needs confirmation.</strong> Day 1 is shown here as Monday through Day 6 as Saturday, matching the uploaded notes. That mapping is marked “to confirm” in the source.</p>
+    <p><strong>Day change.</strong> The FAQ says the duel day changes at 00:00 UTC according to a player wiki. Check the in-game timer.</p>
+  </aside>
+
+  <nav class="day-jump" aria-label="Duel days">
+    {% for day in days %}
+      <a href="#{{ day.id }}" data-day="{{ day.number }}" class="{% if day.is_today %}is-today{% endif %}">
+        <span>Day {{ day.number }}</span>
+        {{ day.weekday }}
+      </a>
+    {% endfor %}
+    <a href="#sunday"><span>Rest</span> Sunday</a>
+  </nav>
+
+  {% for day in days %}
+  <section class="day-block {% if day.is_today %}is-today{% endif %}" id="{{ day.id }}" data-day="{{ day.number }}">
+    <header class="day-head">
+      <p class="eyebrow" data-day-label>Day {{ day.number }} · {{ day.weekday }}{% if day.is_today %} · provisional today{% endif %}</p>
+      <h2>{{ day.theme }}</h2>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <caption>Tasks and points for Day {{ day.number }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Task</th>
+            <th scope="col" class="num">Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in day.tasks %}
+          <tr>
+            <td>{{ row.task }}</td>
+            <td class="num">{{ row.points }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if day.is_training %}
+    <h3>Train 1 soldier</h3>
+    <div class="table-wrap compact">
+      <table>
+        <caption>Training points by soldier level</caption>
+        <thead>
+          <tr>
+            <th scope="col">Level</th>
+            <th scope="col" class="num">Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in train %}
+          <tr>
+            <td>{{ row.level }}</td>
+            <td class="num">{{ row.points }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if day.is_combat %}
+    <h3>Points per soldier</h3>
+    <div class="table-wrap">
+      <table class="combat-table">
+        <caption>Combat points by soldier level. Swipe sideways if a column is cut off.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Level</th>
+            <th scope="col" class="num">Defeated<br><span class="th-sub">specific match</span></th>
+            <th scope="col" class="num">Defeated<br><span class="th-sub">other</span></th>
+            <th scope="col" class="num">Lost</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in combat %}
+          <tr>
+            <td>{{ row.level }}</td>
+            <td class="num">{{ row.matched }}</td>
+            <td class="num">{{ row.other }}</td>
+            <td class="num">{{ row.lost }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <section class="day-block rest" id="sunday">
+    <p class="eyebrow">Sunday</p>
+    <h2>Rest</h2>
+    <p>Prepare for the following week.</p>
+  </section>
+
+  <section class="note-panel">
+    <h2>What to save</h2>
+    <p>From the FAQ: Stamina and Raven Essence for Day 1. UR Caravans and Covert Operations for Days 2 and 6. Raven gear chests for Day 3. Hero shards for Day 4. Training speedups for Days 5 and 6.</p>
+    <p>Speedups: construction on Days 2, 5 and 6; research on Days 3, 5 and 6; training on Days 5 and 6; healing on Day 6.</p>
+  </section>
+</article>
+{% endblock %}

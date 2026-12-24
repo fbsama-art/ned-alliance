@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% block content %}
+<article class="page">
+  <header class="page-hero">
+    <p class="eyebrow">Quick answers</p>
+    <h1>NED FAQ</h1>
+    <p class="lede">Answers taken from the alliance FAQ. Items still marked to be completed stay unfinished on this page.</p>
+  </header>
+
+  <nav class="day-jump" aria-label="FAQ sections">
+    {% for group in groups %}
+      <a href="#{{ group.id }}"><span>Section</span> {{ group.title }}</a>
+    {% endfor %}
+  </nav>
+
+  {% for group in groups %}
+  <section class="faq-group" id="{{ group.id }}">
+    <h2>{{ group.title }}</h2>
+    {% for item in group.items %}
+    <details class="faq-item {% if item.unfinished %}unfinished{% endif %}">
+      <summary>
+        <span>{{ item.question }}</span>
+        {% if item.unfinished %}<span class="badge">Unfinished</span>{% endif %}
+      </summary>
+      <div class="faq-answer">
+        <p>{{ item.answer }}</p>
+        {% if item.question == "Which buildings do I need for the next Sanctuary level?" %}
+          <p><a href="/sanctuary">Open the Sanctuary table</a></p>
+        {% endif %}
+        {% if item.question == "How do I prepare for Elixir Scramble?" %}
+          <p><a href="/elixir">Open the Elixir Scramble plan</a></p>
+        {% endif %}
+        {% if item.question == "What should I do first every day?" %}
+          <p><a href="/ava">Open today’s duel table</a></p>
+        {% endif %}
+      </div>
+    </details>
+    {% endfor %}
+  </section>
+  {% endfor %}
+
+  <section class="note-panel">
+    <h2>Where the notes disagree</h2>
+    <ul>
+      <li><strong>Duel points:</strong> the FAQ quotes several totals as fixed numbers. The AvA source says points can vary with research.</li>
+      <li><strong>Squad counts:</strong> this FAQ asks about three squads. Elixir Scramble covers squads 1–3. Other NED notes mention squads 1–4.</li>
+      <li><strong>Hero lists:</strong> Era of Revival puts Marlena first. Frozen Era lists Arthur, Shadow, Joker, Red Lady, Billy, Zoya, and Ash. Early-game heroes are still unfinished here.</li>
+    </ul>
+  </section>
+</article>
+{% endblock %}
