@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NED (Noble Elite Destroyers), Last Plague Asylum server 315. Daily Alliance Duel help and era guides.">
+  <title>{{ title }}</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">NED</span>
+        <span class="brand-text">
+          <strong>Noble Elite Destroyers</strong>
+          <span>Last Plague Asylum · Server 315</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        {% for item in nav %}
+          <a href="{{ item.href }}" {% if item.current %}aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>NED</strong> · Noble Elite Destroyers · Server 315</p>
+      <p>Guide pages for alliance players. Confirm changing rules in game. Live tracker data is not on this site yet.</p>
+    </div>
+  </footer>
+  <script src="/static/js/site.js" defer></script>
+</body>
+</html>
