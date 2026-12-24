@@ -301,6 +301,35 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
 
 .text-link:hover { color: var(--gold-strong); }
 
+.era-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0 40px;
+}
+
+.era-list .guide-card { min-height: 180px; }
+
+.era-list h2 {
+  font-size: 1.35rem;
+  margin: 0 0 8px;
+}
+
+.era-list p { color: var(--muted); margin: 0; }
+
+.era-detail {
+  display: none;
+  scroll-margin-top: calc(var(--header) + 16px);
+}
+
+.era-detail:target { display: block; }
+
+.eras-shell:has(.era-detail:target) .eras-index { display: none; }
+
+.era-back { margin: 8px 0 0; }
+
+.era-back .text-link { margin-top: 0; }
+
 .section-head { margin: 8px 0 18px; }
 .section-head h2 { font-size: 1.7rem; }
 .section-head p { color: var(--muted); margin: 0; }
@@ -633,6 +662,7 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   .brand-mark { width: 40px; height: 40px; }
   h1 { max-width: none; }
   .hero { padding: 28px 0 20px; }
+  .era-list { grid-template-columns: 1fr; }
   .today-card,
   .note-panel,
   .caveat-stack,

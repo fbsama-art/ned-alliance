@@ -6,7 +6,7 @@ use std::{
 use askama::Template;
 use axum::{
     http::StatusCode,
-    response::{Html, IntoResponse, Response},
+    response::{Html, IntoResponse, Redirect, Response},
 };
 use chrono::{Datelike, Utc, Weekday};
 
@@ -21,8 +21,7 @@ fn nav(current: &str) -> Vec<NavItem> {
     [
         ("/", "Home"),
         ("/ava", "Alliance Duel"),
-        ("/revival", "Era of Revival"),
-        ("/frozen", "Frozen Era"),
+        ("/eras", "Eras"),
         ("/elixir", "Elixir Scramble"),
         ("/sanctuary", "Sanctuary"),
         ("/faq", "FAQ"),
@@ -80,20 +79,23 @@ pub async fn ava() -> Response {
     })
 }
 
-pub async fn revival() -> Response {
-    render(SimpleTemplate {
-        title: "Era of Revival · NED",
-        nav: nav("/revival"),
-        page: "revival",
-    })
+pub async fn eras() -> Response {
+    render(eras_template())
 }
 
-pub async fn frozen() -> Response {
-    render(SimpleTemplate {
-        title: "Frozen Era · NED",
-        nav: nav("/frozen"),
-        page: "frozen",
-    })
+fn eras_template() -> ErasTemplate {
+    ErasTemplate {
+        title: "Eras · NED",
+        nav: nav("/eras"),
+    }
+}
+
+pub async fn revival() -> Redirect {
+    Redirect::permanent("/eras#revival")
+}
+
+pub async fn frozen() -> Redirect {
+    Redirect::permanent("/eras#frozen")
 }
 
 pub async fn elixir() -> Response {
@@ -184,6 +186,13 @@ struct AvaTemplate {
     days: Vec<DuelDayView>,
     train: &'static [TrainRow],
     combat: &'static [CombatRow],
+}
+
+#[derive(Template)]
+#[template(path = "eras.html")]
+struct ErasTemplate {
+    title: &'static str,
+    nav: Vec<NavItem>,
 }
 
 #[derive(Template)]
@@ -892,20 +901,16 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         })?,
     )?;
     write_page(
+        out_dir.join("eras/index.html"),
+        render_html(eras_template())?,
+    )?;
+    write_page(
         out_dir.join("revival/index.html"),
-        render_html(SimpleTemplate {
-            title: "Era of Revival · NED",
-            nav: nav("/revival"),
-            page: "revival",
-        })?,
+        era_redirect_page("Era of Revival", "/eras#revival"),
     )?;
     write_page(
         out_dir.join("frozen/index.html"),
-        render_html(SimpleTemplate {
-            title: "Frozen Era · NED",
-            nav: nav("/frozen"),
-            page: "frozen",
-        })?,
+        era_redirect_page("Frozen Era", "/eras#frozen"),
     )?;
     write_page(
         out_dir.join("elixir/index.html"),
@@ -942,6 +947,12 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
 
     copy_dir(Path::new("static"), &out_dir.join("static"))?;
     Ok(())
+}
+
+fn era_redirect_page(name: &str, target: &str) -> String {
+    format!(
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"refresh\" content=\"0; url={target}\">\n  <link rel=\"canonical\" href=\"{target}\">\n  <title>{name} · NED</title>\n  <script>location.replace({target:?});</script>\n</head>\n<body>\n  <p><a href=\"{target}\">Open {name} on the Eras page</a></p>\n</body>\n</html>\n"
+    )
 }
 
 fn write_page(path: PathBuf, html: String) -> Result<(), Box<dyn std::error::Error>> {

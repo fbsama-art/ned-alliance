@@ -2,7 +2,7 @@
 
 Public English website for **[NED] Noble Elite Destroyers**, Last Plague Asylum, server 315.
 
-This first version is a Rust server that renders guide pages from the alliance notes. It covers Alliance Duel (AvA) tasks and points, Era of Revival, Frozen Era, Elixir Scramble, Sanctuary upgrades, and the FAQ. Live Last Asylum Tracker data is not wired in yet.
+This first version is a Rust server that renders guide pages from the alliance notes. It covers Alliance Duel (AvA) tasks and points, the Eras page for Era of Revival and Frozen Era, Elixir Scramble, Sanctuary upgrades, and the FAQ. Live Last Asylum Tracker data is not wired in yet.
 
 ## Run locally
 
@@ -35,8 +35,9 @@ npm run build
 |---|---|
 | `/` | Alliance intro, today’s duel tasks and point table, and links to the guides |
 | `/ava` | Weekday Alliance Duel themes and point tables |
-| `/revival` | Era of Revival |
-| `/frozen` | Frozen Era |
+| `/eras` | Era list. `#revival` and `#frozen` open that era |
+| `/revival` | Redirects to Era of Revival on the Eras page |
+| `/frozen` | Redirects to Frozen Era on the Eras page |
 | `/elixir` | Elixir Scramble |
 | `/sanctuary` | Sanctuary levels 1–30 and upgrade tips |
 | `/faq` | FAQ, including items still marked unfinished |
