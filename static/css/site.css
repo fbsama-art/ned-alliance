@@ -308,14 +308,90 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
   margin: 24px 0 40px;
 }
 
-.era-list .guide-card { min-height: 180px; }
+.era-list .guide-card {
+  position: relative;
+  isolation: isolate;
+  justify-content: flex-end;
+  min-height: 400px;
+  overflow: hidden;
+  color: #fff;
+  background-color: #101820;
+  background-repeat: no-repeat;
+}
+
+.era-list .guide-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(7, 7, 7, 0.12) 0%, rgba(7, 7, 7, 0.28) 38%, rgba(7, 7, 7, 0.82) 72%, rgba(7, 7, 7, 0.92) 100%);
+}
+
+.era-list .guide-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.era-list .era-card-revival {
+  justify-content: flex-start;
+  background-color: #101820;
+  background-image: url("/static/eras/era-of-revival.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.era-list .era-card-revival::before {
+  background: linear-gradient(180deg, rgba(7, 7, 7, 0.82) 0%, rgba(7, 7, 7, 0.55) 28%, rgba(7, 7, 7, 0.18) 52%, rgba(7, 7, 7, 0.28) 100%);
+}
+
+.era-list .era-card-frozen {
+  background-color: #101820;
+  background-image: url("/static/eras/frozen-era.webp");
+  background-size: 230% auto;
+  background-position: 96% 0%;
+  background-repeat: no-repeat;
+}
+
+.era-list .era-card-frozen::before {
+  background: linear-gradient(180deg, rgba(7, 7, 7, 0.08) 0%, rgba(7, 7, 7, 0.18) 42%, rgba(7, 7, 7, 0.78) 68%, rgba(7, 7, 7, 0.94) 100%);
+}
+
+.era-list .guide-card:hover,
+.era-list .guide-card:focus-visible {
+  background-color: #101820;
+}
+
+.era-list .era-card-revival:hover,
+.era-list .era-card-revival:focus-visible {
+  background-image: url("/static/eras/era-of-revival.jpg");
+  background-size: cover;
+  background-position: center bottom;
+}
+
+.era-list .era-card-frozen:hover,
+.era-list .era-card-frozen:focus-visible {
+  background-image: url("/static/eras/frozen-era.webp");
+  background-size: 230% auto;
+  background-position: 96% 0%;
+}
 
 .era-list h2 {
   font-size: 1.35rem;
   margin: 0 0 8px;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
 }
 
-.era-list p { color: var(--muted); margin: 0; }
+.era-list .guide-card p {
+  color: #f2f2f2;
+  margin: 0;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+}
+
+.era-list .card-kicker {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
 
 .era-detail {
   display: none;
@@ -663,6 +739,19 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   h1 { max-width: none; }
   .hero { padding: 28px 0 20px; }
   .era-list { grid-template-columns: 1fr; }
+  .era-list .guide-card { min-height: 340px; }
+  .era-list .era-card-frozen,
+  .era-list .era-card-frozen:hover,
+  .era-list .era-card-frozen:focus-visible {
+    background-size: 260% auto;
+    background-position: 98% 0%;
+  }
+  .era-list .era-card-revival,
+  .era-list .era-card-revival:hover,
+  .era-list .era-card-revival:focus-visible {
+    background-size: 118% auto;
+    background-position: center bottom;
+  }
   .today-card,
   .note-panel,
   .caveat-stack,
