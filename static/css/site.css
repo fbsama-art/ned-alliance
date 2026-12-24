@@ -12,7 +12,7 @@
   --danger: #ff6b4a;
   --radius: 8px;
   --wrap: 1180px;
-  --header: 68px;
+  --header: 96px;
   --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -85,16 +85,10 @@ a { color: var(--text); }
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 4px;
-  background: #fff;
-  color: var(--ink);
-  font-weight: 800;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  display: block;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
 }
 
 .brand-text {
@@ -589,6 +583,7 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
 }
 
 @media (max-width: 760px) {
+  :root { --header: 84px; }
   .wrap { width: min(var(--wrap), calc(100% - 28px)); }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .site-header {
@@ -624,6 +619,7 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   }
   .site-nav a[aria-current="page"] { color: var(--gold-strong); background: transparent; }
   .brand-text span { display: none; }
+  .brand-mark { width: 68px; height: 68px; }
   h1 { max-width: none; }
   .hero { padding: 28px 0 20px; }
   .today-card,
