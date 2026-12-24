@@ -59,7 +59,10 @@ fn home_template() -> HomeTemplate {
         title: "NED · Noble Elite Destroyers",
         nav: nav("/"),
         today: today_brief(),
+        today_number: today_duel_number().unwrap_or(0),
         days: DUEL_DAYS,
+        train: TRAIN_SOLDIER,
+        combat: COMBAT_SOLDIER,
     }
 }
 
@@ -141,7 +144,7 @@ fn today_brief() -> TodayBrief {
                 kicker: "Provisional mapping · UTC",
                 title: day.theme,
                 detail: day.today_blurb,
-                href: "/ava",
+                href: "#today-duel",
                 cta: "See today’s point table",
             }
         }
@@ -166,7 +169,11 @@ struct HomeTemplate {
     title: &'static str,
     nav: Vec<NavItem>,
     today: TodayBrief,
+    /// Monday = 1 through Saturday = 6. Sunday is 0, the rest day.
+    today_number: u8,
     days: &'static [DuelDay],
+    train: &'static [TrainRow],
+    combat: &'static [CombatRow],
 }
 
 #[derive(Template)]

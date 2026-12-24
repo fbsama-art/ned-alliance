@@ -20,6 +20,8 @@ The server listens on `0.0.0.0:3000` by default. Override the port with `PORT`:
 PORT=8080 cargo run
 ```
 
+The home page and the duel page choose the day from the current UTC date: Monday is Day 1 through Saturday is Day 6, and Sunday is rest. That weekday mapping is still marked to confirm in the notes, and the FAQ says the day may change at 00:00 UTC. The live server renders the day at request time. The static export includes every day table, and the page script selects the current UTC day in the browser.
+
 The same Rust templates can be exported as a static site for hosts that serve HTML files:
 
 ```bash
@@ -31,7 +33,7 @@ npm run build
 
 | Path | Content |
 |---|---|
-| `/` | Alliance intro and links to the guides |
+| `/` | Alliance intro, today’s duel tasks and point table, and links to the guides |
 | `/ava` | Weekday Alliance Duel themes and point tables |
 | `/revival` | Era of Revival |
 | `/frozen` | Frozen Era |

@@ -5,7 +5,7 @@
   <h1>Daily help for NED on server 315</h1>
   <p class="lede">Noble Elite Destroyers play Last Plague Asylum on server 315. Use this site during the week for Alliance Duel tasks and points, then for Sanctuary upgrades and the upcoming era notes.</p>
   <div class="hero-actions">
-    <a class="btn primary" href="/ava">Today’s duel tasks</a>
+    <a class="btn primary" href="#today-duel">Today’s duel tasks</a>
     <a class="btn" href="/faq">Open the FAQ</a>
   </div>
 </section>
@@ -16,6 +16,104 @@
   <p data-today-detail>{{ today.detail }}</p>
   <p class="caveat">Weekday mapping for the duel still needs confirmation. The FAQ says the day may change at 00:00 UTC; check the in-game timer.</p>
   <a class="text-link" href="{{ today.href }}" data-today-cta>{{ today.cta }} →</a>
+</section>
+
+<section class="home-duel" id="today-duel" data-home-duel aria-labelledby="today-duel-heading">
+  <div class="section-head">
+    <h2 id="today-duel-heading">Today’s Alliance Duel</h2>
+    <p>Tasks and points from the same schedule as the duel guide. The day follows the current UTC date.</p>
+  </div>
+  <aside class="caveat-stack" aria-label="Duel caveats">
+    <p><strong>Weekday mapping needs confirmation.</strong> Day 1 is shown here as Monday through Day 6 as Saturday. That mapping is marked “to confirm” in the source.</p>
+    <p><strong>Day change.</strong> The FAQ says the duel day changes at 00:00 UTC according to a player wiki. Check the in-game timer.</p>
+    <p><strong>Points can vary.</strong> The AvA notes say these values can change with each player’s research. Treat the tables as a guide.</p>
+  </aside>
+
+  {% for day in days %}
+  <article class="day-block {% if today_number == day.number %}is-today{% endif %}" data-home-day="{{ day.number }}" {% if today_number != day.number %}hidden{% endif %}>
+    <header class="day-head">
+      <p class="eyebrow" data-home-day-label>Day {{ day.number }} · {{ day.weekday }} · provisional today</p>
+      <h3>{{ day.theme }}</h3>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <caption>Tasks and points for Day {{ day.number }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Task</th>
+            <th scope="col" class="num">Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in day.tasks %}
+          <tr>
+            <td>{{ row.task }}</td>
+            <td class="num">{{ row.points }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if day.number == 5 %}
+    <h3>Train 1 soldier</h3>
+    <div class="table-wrap compact">
+      <table>
+        <caption>Training points by soldier level</caption>
+        <thead>
+          <tr>
+            <th scope="col">Level</th>
+            <th scope="col" class="num">Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in train %}
+          <tr>
+            <td>{{ row.level }}</td>
+            <td class="num">{{ row.points }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if day.number == 6 %}
+    <h3>Points per soldier</h3>
+    <div class="table-wrap">
+      <table class="combat-table">
+        <caption>Combat points by soldier level. Swipe sideways if a column is cut off.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Level</th>
+            <th scope="col" class="num">Defeated<br><span class="th-sub">specific match</span></th>
+            <th scope="col" class="num">Defeated<br><span class="th-sub">other</span></th>
+            <th scope="col" class="num">Lost</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in combat %}
+          <tr>
+            <td>{{ row.level }}</td>
+            <td class="num">{{ row.matched }}</td>
+            <td class="num">{{ row.other }}</td>
+            <td class="num">{{ row.lost }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+
+  <article class="day-block rest" data-home-rest {% if today_number != 0 %}hidden{% endif %}>
+    <p class="eyebrow">Sunday · UTC</p>
+    <h3>Rest day</h3>
+    <p>The uploaded duel notes treat Sunday as rest: prepare for next week. There is no duel task table for Sunday. Confirm the in-game timer, because the weekday mapping still needs checking.</p>
+  </article>
+
+  <p><a class="text-link" href="/ava">Open the full duel guide →</a></p>
 </section>
 <div hidden id="today-data">
   {% for day in days %}

@@ -76,17 +76,40 @@ if (todayCard) {
     if (detail) {
       detail.textContent = "The uploaded duel notes treat Sunday as rest: prepare for next week. Confirm the in-game timer, because the weekday mapping still needs checking.";
     }
-    if (cta) cta.textContent = "Open the duel guide →";
+    if (cta) {
+      cta.textContent = "Open the duel guide →";
+      cta.setAttribute("href", "/ava");
+    }
   } else {
     const source = document.querySelector(`#today-data [data-day="${dayNumber}"]`);
     if (source) {
       if (kicker) kicker.textContent = "Provisional mapping · UTC";
       if (title) title.textContent = source.getAttribute("data-theme") || "";
       if (detail) detail.textContent = source.getAttribute("data-blurb") || "";
-      if (cta) cta.textContent = "See today’s point table →";
+      if (cta) {
+        cta.textContent = "See today’s point table →";
+        cta.setAttribute("href", "#today-duel");
+      }
     }
   }
 }
+
+const homeDuel = document.querySelector("[data-home-duel]");
+function showHomeDuelDay() {
+  if (!homeDuel) return;
+  const current = utcDuelDay();
+  homeDuel.querySelectorAll("[data-home-day]").forEach((block) => {
+    const isToday = current !== null && block.getAttribute("data-home-day") === String(current);
+    block.hidden = !isToday;
+    block.classList.toggle("is-today", isToday);
+  });
+  const rest = homeDuel.querySelector("[data-home-rest]");
+  if (rest) rest.hidden = current !== null;
+  homeDuel.querySelectorAll(".table-wrap").forEach((wrap) => {
+    if (typeof wrap._updateScrollHint === "function") wrap._updateScrollHint();
+  });
+}
+showHomeDuelDay();
 
 const dayNumber = utcDuelDay();
 document.querySelectorAll("[data-day]").forEach((node) => {
