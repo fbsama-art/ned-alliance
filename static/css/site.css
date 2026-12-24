@@ -12,7 +12,7 @@
   --danger: #ff6b4a;
   --radius: 8px;
   --wrap: 1180px;
-  --header: 88px;
+  --header: 64px;
   --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -86,8 +86,8 @@ a { color: var(--text); }
 
 .brand-mark {
   display: block;
-  width: 72px;
-  height: 72px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   object-fit: contain;
 }
@@ -584,7 +584,7 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
 }
 
 @media (max-width: 760px) {
-  :root { --header: 76px; }
+  :root { --header: 60px; }
   .wrap { width: min(var(--wrap), calc(100% - 28px)); }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .site-header {
@@ -620,7 +620,7 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   }
   .site-nav a[aria-current="page"] { color: var(--gold-strong); background: transparent; }
   .brand-text span { display: none; }
-  .brand-mark { width: 60px; height: 60px; }
+  .brand-mark { width: 40px; height: 40px; }
   h1 { max-width: none; }
   .hero { padding: 28px 0 20px; }
   .today-card,
