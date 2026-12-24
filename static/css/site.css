@@ -12,7 +12,7 @@
   --danger: #ff6b4a;
   --radius: 8px;
   --wrap: 1180px;
-  --header: 196px;
+  --header: 96px;
   --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -86,8 +86,8 @@ a { color: var(--text); }
 
 .brand-mark {
   display: block;
-  width: 176px;
-  height: 176px;
+  width: 80px;
+  height: 80px;
   flex-shrink: 0;
   object-fit: contain;
 }
@@ -583,8 +583,9 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   .card-grid { grid-auto-columns: minmax(220px, 70vw); }
 }
 
-@media (max-width: 1140px) {
-  :root { --header: 168px; }
+@media (max-width: 760px) {
+  :root { --header: 84px; }
+  .wrap { width: min(var(--wrap), calc(100% - 28px)); }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .site-header {
     backdrop-filter: none;
@@ -619,13 +620,7 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   }
   .site-nav a[aria-current="page"] { color: var(--gold-strong); background: transparent; }
   .brand-text span { display: none; }
-  .brand { min-width: 0; }
-  .brand-text strong { font-size: 0.92rem; }
-  .brand-mark { width: 148px; height: 148px; }
-}
-
-@media (max-width: 760px) {
-  .wrap { width: min(var(--wrap), calc(100% - 28px)); }
+  .brand-mark { width: 68px; height: 68px; }
   h1 { max-width: none; }
   .hero { padding: 28px 0 20px; }
   .today-card,
