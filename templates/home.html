@@ -10,13 +10,18 @@
   </div>
 </section>
 
-<section class="today-card" aria-labelledby="today-heading">
-  <p class="eyebrow">{{ today.kicker }}</p>
-  <h2 id="today-heading">{{ today.title }}</h2>
-  <p>{{ today.detail }}</p>
+<section class="today-card" aria-labelledby="today-heading" data-today-card>
+  <p class="eyebrow" data-today-kicker>{{ today.kicker }}</p>
+  <h2 id="today-heading" data-today-title>{{ today.title }}</h2>
+  <p data-today-detail>{{ today.detail }}</p>
   <p class="caveat">Weekday mapping for the duel still needs confirmation. The FAQ says the day may change at 00:00 UTC; check the in-game timer.</p>
-  <a class="text-link" href="{{ today.href }}">{{ today.cta }} →</a>
+  <a class="text-link" href="{{ today.href }}" data-today-cta>{{ today.cta }} →</a>
 </section>
+<div hidden id="today-data">
+  {% for day in days %}
+  <span data-day="{{ day.number }}" data-theme="{{ day.theme }}" data-blurb="{{ day.today_blurb }}"></span>
+  {% endfor %}
+</div>
 
 <section>
   <div class="section-head">

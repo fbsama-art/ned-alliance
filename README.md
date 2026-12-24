@@ -20,6 +20,13 @@ The server listens on `0.0.0.0:3000` by default. Override the port with `PORT`:
 PORT=8080 cargo run
 ```
 
+The same Rust templates can be exported as a static site for hosts that serve HTML files:
+
+```bash
+cargo run -- --export public
+npm run build
+```
+
 ## Pages
 
 | Path | Content |

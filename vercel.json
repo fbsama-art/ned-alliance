@@ -1,0 +1,13 @@
+{
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/ava", "destination": "/ava/index.html" },
+    { "source": "/revival", "destination": "/revival/index.html" },
+    { "source": "/frozen", "destination": "/frozen/index.html" },
+    { "source": "/elixir", "destination": "/elixir/index.html" },
+    { "source": "/sanctuary", "destination": "/sanctuary/index.html" },
+    { "source": "/faq", "destination": "/faq/index.html" }
+  ]
+}

@@ -3,11 +3,25 @@ mod pages;
 use std::net::SocketAddr;
 
 use axum::{routing::get, Router};
-use tower_http::{services::ServeDir, trace::TraceLayer};
+use tower_http::{
+    services::{ServeDir, ServeFile},
+    trace::TraceLayer,
+};
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 
 #[tokio::main]
 async fn main() {
+    let mut args = std::env::args().skip(1);
+    if args.next().as_deref() == Some("--export") {
+        let out = args.next().unwrap_or_else(|| "public".to_string());
+        pages::export_site(std::path::Path::new(&out)).unwrap_or_else(|err| {
+            eprintln!("static export failed: {err}");
+            std::process::exit(1);
+        });
+        println!("exported static site to {out}");
+        return;
+    }
+
     tracing_subscriber::registry()
         .with(
             tracing_subscriber::EnvFilter::try_from_default_env()
@@ -25,6 +39,7 @@ async fn main() {
         .route("/sanctuary", get(pages::sanctuary))
         .route("/faq", get(pages::faq))
         .fallback(pages::not_found)
+        .route_service("/og.jpg", ServeFile::new("public/og.jpg"))
         .nest_service("/static", ServeDir::new("static"))
         .layer(TraceLayer::new_for_http());
 

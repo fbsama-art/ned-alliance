@@ -1,0 +1,8 @@
+{
+  "name": "ned-alliance",
+  "private": true,
+  "description": "Public English guide site for the NED alliance",
+  "scripts": {
+    "build": "node scripts/build-static.js"
+  }
+}

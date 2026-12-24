@@ -1,3 +1,8 @@
+use std::{
+    fs,
+    path::{Path, PathBuf},
+};
+
 use askama::Template;
 use axum::{
     http::StatusCode,
@@ -32,7 +37,7 @@ fn nav(current: &str) -> Vec<NavItem> {
 }
 
 fn render<T: Template>(template: T) -> Response {
-    match template.render() {
+    match render_html(template) {
         Ok(html) => Html(html).into_response(),
         Err(err) => {
             tracing::error!("template render failed: {err}");
@@ -45,12 +50,21 @@ fn render<T: Template>(template: T) -> Response {
     }
 }
 
-pub async fn home() -> Response {
-    render(HomeTemplate {
+fn render_html<T: Template>(template: T) -> Result<String, askama::Error> {
+    template.render()
+}
+
+fn home_template() -> HomeTemplate {
+    HomeTemplate {
         title: "NED · Noble Elite Destroyers",
         nav: nav("/"),
         today: today_brief(),
-    })
+        days: DUEL_DAYS,
+    }
+}
+
+pub async fn home() -> Response {
+    render(home_template())
 }
 
 pub async fn ava() -> Response {
@@ -152,6 +166,7 @@ struct HomeTemplate {
     title: &'static str,
     nav: Vec<NavItem>,
     today: TodayBrief,
+    days: &'static [DuelDay],
 }
 
 #[derive(Template)]
@@ -841,3 +856,105 @@ const FAQ: &[FaqGroup] = &[
         ],
     },
 ];
+
+pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
+    if out_dir.exists() {
+        for entry in fs::read_dir(out_dir)? {
+            let path = entry?.path();
+            if path.file_name().and_then(|name| name.to_str()) == Some("og.jpg") {
+                continue;
+            }
+            if path.is_dir() {
+                fs::remove_dir_all(&path)?;
+            } else {
+                fs::remove_file(&path)?;
+            }
+        }
+    }
+    fs::create_dir_all(out_dir)?;
+
+    write_page(out_dir.join("index.html"), render_html(home_template())?)?;
+    write_page(
+        out_dir.join("ava/index.html"),
+        render_html(AvaTemplate {
+            title: "Alliance Duel · NED",
+            nav: nav("/ava"),
+            days: duel_day_views(),
+            train: TRAIN_SOLDIER,
+            combat: COMBAT_SOLDIER,
+        })?,
+    )?;
+    write_page(
+        out_dir.join("revival/index.html"),
+        render_html(SimpleTemplate {
+            title: "Era of Revival · NED",
+            nav: nav("/revival"),
+            page: "revival",
+        })?,
+    )?;
+    write_page(
+        out_dir.join("frozen/index.html"),
+        render_html(SimpleTemplate {
+            title: "Frozen Era · NED",
+            nav: nav("/frozen"),
+            page: "frozen",
+        })?,
+    )?;
+    write_page(
+        out_dir.join("elixir/index.html"),
+        render_html(SimpleTemplate {
+            title: "Elixir Scramble · NED",
+            nav: nav("/elixir"),
+            page: "elixir",
+        })?,
+    )?;
+    write_page(
+        out_dir.join("sanctuary/index.html"),
+        render_html(SanctuaryTemplate {
+            title: "Sanctuary levels · NED",
+            nav: nav("/sanctuary"),
+            rows: SANCTUARY,
+        })?,
+    )?;
+    write_page(
+        out_dir.join("faq/index.html"),
+        render_html(FaqTemplate {
+            title: "FAQ · NED",
+            nav: nav("/faq"),
+            groups: FAQ,
+        })?,
+    )?;
+    write_page(
+        out_dir.join("404.html"),
+        render_html(SimpleTemplate {
+            title: "Page not found · NED",
+            nav: nav(""),
+            page: "missing",
+        })?,
+    )?;
+
+    copy_dir(Path::new("static"), &out_dir.join("static"))?;
+    Ok(())
+}
+
+fn write_page(path: PathBuf, html: String) -> Result<(), Box<dyn std::error::Error>> {
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    fs::write(path, html)?;
+    Ok(())
+}
+
+fn copy_dir(from: &Path, to: &Path) -> Result<(), Box<dyn std::error::Error>> {
+    fs::create_dir_all(to)?;
+    for entry in fs::read_dir(from)? {
+        let entry = entry?;
+        let dest = to.join(entry.file_name());
+        if entry.file_type()?.is_dir() {
+            copy_dir(&entry.path(), &dest)?;
+        } else {
+            fs::copy(entry.path(), dest)?;
+        }
+    }
+    Ok(())
+}

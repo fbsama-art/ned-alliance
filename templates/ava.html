@@ -15,7 +15,7 @@
 
   <nav class="day-jump" aria-label="Duel days">
     {% for day in days %}
-      <a href="#{{ day.id }}" class="{% if day.is_today %}is-today{% endif %}">
+      <a href="#{{ day.id }}" data-day="{{ day.number }}" class="{% if day.is_today %}is-today{% endif %}">
         <span>Day {{ day.number }}</span>
         {{ day.weekday }}
       </a>
@@ -24,9 +24,9 @@
   </nav>
 
   {% for day in days %}
-  <section class="day-block {% if day.is_today %}is-today{% endif %}" id="{{ day.id }}">
+  <section class="day-block {% if day.is_today %}is-today{% endif %}" id="{{ day.id }}" data-day="{{ day.number }}">
     <header class="day-head">
-      <p class="eyebrow">Day {{ day.number }} · {{ day.weekday }}{% if day.is_today %} · provisional today{% endif %}</p>
+      <p class="eyebrow" data-day-label>Day {{ day.number }} · {{ day.weekday }}{% if day.is_today %} · provisional today{% endif %}</p>
       <h2>{{ day.theme }}</h2>
     </header>
     <div class="table-wrap">
