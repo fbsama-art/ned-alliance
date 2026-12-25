@@ -1,0 +1,173 @@
+{% extends "layout.html" %}
+{% block content %}
+<article class="page">
+  <header class="page-hero">
+    <p class="eyebrow">Events guide</p>
+    <h1>Alliance, kingdom, and solo events</h1>
+    <p class="lede">Based on player wikis (unofficial). Times and rules can differ by server. Check the Event Center in game.</p>
+  </header>
+
+  <section>
+    <h2>Weekly rhythm</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Day</th><th scope="col">What runs</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Monday</td><td>Duel Day 1. Elixir Scramble registration opens (00:00 server time).</td></tr>
+          <tr><td>Tuesday</td><td>Duel Day 2.</td></tr>
+          <tr><td>Wednesday</td><td>Duel Day 3. Demon King (per one guide).</td></tr>
+          <tr><td>Thursday</td><td>Duel Day 4.</td></tr>
+          <tr><td>Friday</td><td>Duel Day 5. Kingdom War tally sets attacker and defender.</td></tr>
+          <tr><td>Saturday</td><td>Duel Day 6. Royal City fight (12:00–16:00). Demon King (per one guide).</td></tr>
+          <tr><td>Sunday</td><td>Duel matchmaking. New Kingdom War point cycle.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Alliance Duel resets at <strong>00:00 UTC</strong>. Kingdom War, Survival Battle, and Arena use server time. The <a href="/calendar">weekly calendar</a> shows those clocks in your local time.</p>
+    <p class="caveat">The week calendar treats Sunday as duel rest. This events note lists Sunday duel matchmaking. Both lines are kept.</p>
+  </section>
+
+  <section>
+    <h2>Alliance events</h2>
+
+    <h3>Alliance Duel (AvA)</h3>
+    <ul>
+      <li><strong>When:</strong> Monday to Saturday.</li>
+      <li><strong>Prepare:</strong> save each resource for its day. See the <a href="/ava">duel point tables</a>.</li>
+      <li><strong>Strategy:</strong> act only on the day’s theme.</li>
+    </ul>
+
+    <h3>Elixir Scramble</h3>
+    <ul>
+      <li><strong>What:</strong> 30-minute battle between two alliances. Sanctuary 15+.</li>
+      <li><strong>Prepare:</strong> R4/R5 register players and time.</li>
+      <li><strong>Strategy:</strong> Portal first, then Workshops, Castle at minute 10. See the <a href="/elixir">battle plan</a>.</li>
+    </ul>
+
+    <h3>Undead Siege</h3>
+    <ul>
+      <li><strong>What:</strong> defend your Territory through 20 waves. Started by R4/R5.</li>
+      <li><strong>Prepare:</strong> find the Death Prison with Falcon Quests.</li>
+      <li><strong>Strategy:</strong> pick a time when many members are online.</li>
+    </ul>
+
+    <h3>Alliance Expedition</h3>
+    <ul>
+      <li><strong>What:</strong> attack Blight Camps. Started by R4/R5 (more than 10 members at Sanctuary 6+). 3 attacks per day.</li>
+      <li><strong>Prepare:</strong> use the camp’s buff hero.</li>
+      <li><strong>Strategy:</strong> use all 3 attacks. The top single hit raises the bonus for other members. Rewards include Study Scrolls.</li>
+    </ul>
+
+    <h3>Canyon Conquest</h3>
+    <ul>
+      <li><strong>What:</strong> six alliances, five rounds, three lanes and three flags. Troops do not die.</li>
+      <li><strong>Strategy:</strong> split players across lanes before the start.</li>
+    </ul>
+
+    <h3>Cheese Trap</h3>
+    <ul>
+      <li><strong>What:</strong> 30-minute trap rallies, difficulty I or II. Needs at least 20 members.</li>
+      <li><strong>Strategy:</strong> agree on a time and join every rally.</li>
+    </ul>
+
+    <h3>Hunt Battle</h3>
+    <ul>
+      <li><strong>What:</strong> five Blight waves on alliance territory, several difficulties, Gearstone chests.</li>
+      <li><strong>Strategy:</strong> choose a difficulty the alliance can finish.</li>
+    </ul>
+
+    <h3>Pandemic Experience</h3>
+    <ul>
+      <li><strong>What:</strong> Hell Nurse levels (11 difficulties), then an Alliance Boss.</li>
+      <li><strong>Strategy:</strong> clear your levels early so the boss can be summoned.</li>
+    </ul>
+
+    <h3>Thief Hunt</h3>
+    <ul>
+      <li><strong>What:</strong> chase Gold Thieves for Lion Coins and rally the Thief Leader.</li>
+      <li><strong>Strategy:</strong> ranking counts damage on the Leader, so join those rallies.</li>
+    </ul>
+
+    <h3>Alliance Caravan</h3>
+    <ul>
+      <li><strong>When:</strong> daily (00:00 server time).</li>
+      <li><strong>What:</strong> a Coachman and passengers escort cargo that others can plunder.</li>
+    </ul>
+
+    <h3>Alliance Excavation and Alliance League</h3>
+    <ul>
+      <li><strong>Excavation:</strong> digging together is much faster.</li>
+      <li><strong>League:</strong> rewards depend on the alliance rank and your rank inside it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Kingdom events</h2>
+
+    <h3>Kingdom War (KvK)</h3>
+    <ul>
+      <li><strong>When:</strong> points Sunday to Friday, battle Saturday.</li>
+      <li><strong>Points sources:</strong> Elixir Scramble win (50,000), Duel win (30,000), Duel MVP (6,000), Survival Battle No. 1 (2,200), enemy caravan plunder (120, 4 per day).</li>
+      <li><strong>Strategy:</strong> win the duel and Elixir Scramble, use the 4 plunder attempts.</li>
+    </ul>
+
+    <h3>Royal City Scramble</h3>
+    <ul>
+      <li><strong>What:</strong> fight for the Royal City. Ends at 100% occupation.</li>
+      <li><strong>Strategy:</strong> non-fighters farm Honor Points on Red Hammer tiles. Stop at 100,000 points and heal in small batches (200–300 troops).</li>
+    </ul>
+
+    <h3>Demon King</h3>
+    <ul>
+      <li><strong>What:</strong> world boss attacked solo (no rallies). Sanctuary 8+.</li>
+      <li><strong>Strategy:</strong> counter the boss: Ranger vs Warrior, Warlock vs Ranger, Warrior vs Warlock. Do at least 3 attacks.</li>
+    </ul>
+
+    <h3>Golden Egg</h3>
+    <ul>
+      <li><strong>What:</strong> eggs members can claim, including after a Kingdom War win.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Individual events</h2>
+
+    <h3>Survival Battle</h3>
+    <ul>
+      <li><strong>When:</strong> daily, 6 rounds of 4 hours.</li>
+      <li><strong>Strategy:</strong> do the current round’s actions. Aim for all reward boxes.</li>
+    </ul>
+
+    <h3>Crystal Cluster Valley</h3>
+    <ul>
+      <li><strong>What:</strong> 30-minute PvP crystal collection, free troops.</li>
+    </ul>
+
+    <h3>Arena</h3>
+    <ul>
+      <li><strong>What:</strong> duel modes. Apex Arena runs Monday to Sunday.</li>
+    </ul>
+
+    <h3>Rat Swarm</h3>
+    <ul>
+      <li><strong>What:</strong> tower defense with up to 5 heroes and a Rat King boss.</li>
+      <li><strong>Strategy:</strong> upgrade towers at choke points (damage, then slow, then area). Save abilities for the boss.</li>
+    </ul>
+
+    <h3>Moon Shadow Secret</h3>
+    <ul>
+      <li><strong>What:</strong> card-matching game, 20 stages, Sanctuary 6+.</li>
+    </ul>
+
+    <h3>Final Dawn</h3>
+    <ul>
+      <li><strong>What:</strong> 7-day Might race for new players.</li>
+    </ul>
+
+    <h3>Other</h3>
+    <p>Wandering Phantom (frequent Blight attacks, first-kill rewards) and seasonal holiday events.</p>
+  </section>
+</article>
+{% endblock %}
