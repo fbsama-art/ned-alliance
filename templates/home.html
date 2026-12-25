@@ -23,20 +23,25 @@
     <h2 id="today-duel-heading">Today’s Alliance Duel</h2>
     <p>Tasks and points from the same schedule as the duel guide. The day follows the current UTC date.</p>
   </div>
-  <aside class="caveat-stack" aria-label="Duel caveats">
+  <aside class="caveat-stack" id="duel-caveats" aria-label="Duel caveats">
     <p><strong>Weekday mapping needs confirmation.</strong> Day 1 is shown here as Monday through Day 6 as Saturday. That mapping is marked “to confirm” in the source.</p>
     <p><strong>Day change.</strong> The FAQ says the duel day changes at 00:00 UTC according to a player wiki. Check the in-game timer.</p>
     <p><strong>Points can vary.</strong> The AvA notes say these values can change with each player’s research. Treat the tables as a guide.</p>
   </aside>
 
   {% for day in days %}
-  <article class="day-block {% if today_number == day.number %}is-today{% endif %}" data-home-day="{{ day.number }}" {% if today_number != day.number %}hidden{% endif %}>
-    <header class="day-head">
-      <p class="eyebrow" data-home-day-label>Day {{ day.number }} · {{ day.weekday }} · provisional today</p>
-      <h3>{{ day.theme }}</h3>
+  <article class="day-block duel-panel {% if today_number == day.number %}is-today{% endif %}" data-home-day="{{ day.number }}" {% if today_number != day.number %}hidden{% endif %}>
+    <header class="duel-bar">
+      <p class="duel-bar-title">Day theme</p>
     </header>
-    <div class="table-wrap">
-      <table>
+    <div class="duel-body">
+      <div class="duel-dayline">
+        <h3 class="duel-day">Day {{ day.number }}</h3>
+        <a class="duel-info" href="#duel-caveats" aria-label="Points and day notes">!</a>
+      </div>
+      <p class="duel-meta" data-home-day-label>Day {{ day.number }} · {{ day.weekday }} · provisional today</p>
+      <p class="duel-theme">{{ day.theme }}</p>
+      <table class="duel-task-table">
         <caption>Tasks and points for Day {{ day.number }}</caption>
         <thead>
           <tr>
@@ -48,38 +53,35 @@
           {% for row in day.tasks %}
           <tr>
             <td>{{ row.task }}</td>
-            <td class="num">{{ row.points }}</td>
+            <td class="num duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
-    </div>
 
     {% if day.number == 5 %}
-    <h3>Train 1 soldier</h3>
-    <div class="table-wrap compact">
-      <table>
-        <caption>Training points by soldier level</caption>
-        <thead>
-          <tr>
-            <th scope="col">Level</th>
-            <th scope="col" class="num">Points</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for row in train %}
-          <tr>
-            <td>{{ row.level }}</td>
-            <td class="num">{{ row.points }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
+    <h3 class="duel-subhead">Train 1 soldier</h3>
+    <table class="duel-task-table">
+      <caption>Training points by soldier level</caption>
+      <thead>
+        <tr>
+          <th scope="col">Level</th>
+          <th scope="col" class="num">Points</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in train %}
+        <tr>
+          <td>Level {{ row.level }}</td>
+          <td class="num duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
     {% endif %}
 
     {% if day.number == 6 %}
-    <h3>Points per soldier</h3>
+    <h3 class="duel-subhead">Points per soldier</h3>
     <div class="table-wrap">
       <table class="combat-table">
         <caption>Combat points by soldier level. Swipe sideways if a column is cut off.</caption>
@@ -104,13 +106,23 @@
       </table>
     </div>
     {% endif %}
+    </div>
   </article>
   {% endfor %}
 
-  <article class="day-block rest" data-home-rest {% if today_number != 0 %}hidden{% endif %}>
-    <p class="eyebrow">Sunday · UTC</p>
-    <h3>Rest day</h3>
-    <p>The uploaded duel notes treat Sunday as rest: prepare for next week. There is no duel task table for Sunday. Confirm the in-game timer, because the weekday mapping still needs checking.</p>
+  <article class="day-block duel-panel rest" data-home-rest {% if today_number != 0 %}hidden{% endif %}>
+    <header class="duel-bar">
+      <p class="duel-bar-title">Day theme</p>
+    </header>
+    <div class="duel-body">
+      <div class="duel-dayline">
+        <h3 class="duel-day">Sunday</h3>
+        <a class="duel-info" href="#duel-caveats" aria-label="Points and day notes">!</a>
+      </div>
+      <p class="duel-meta">Sunday · UTC</p>
+      <p class="duel-theme">Rest day</p>
+      <p>The uploaded duel notes treat Sunday as rest: prepare for next week. There is no duel task table for Sunday. Confirm the in-game timer, because the weekday mapping still needs checking.</p>
+    </div>
   </article>
 
   <p><a class="text-link" href="/ava">Open the full duel guide →</a></p>
