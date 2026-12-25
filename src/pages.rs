@@ -23,7 +23,6 @@ fn nav(current: &str) -> Vec<NavItem> {
         ("/ava", "Alliance Duel"),
         ("/eras", "Eras"),
         ("/elixir", "Elixir Scramble"),
-        ("/#sanctuary", "Sanctuary"),
         ("/faq", "FAQ"),
     ]
     .into_iter()
@@ -62,7 +61,7 @@ fn home_template() -> HomeTemplate {
         days: DUEL_DAYS,
         train: TRAIN_SOLDIER,
         combat: COMBAT_SOLDIER,
-        sanctuary: SANCTUARY,
+        sanctuary: sanctuary_choices(),
     }
 }
 
@@ -173,7 +172,7 @@ struct HomeTemplate {
     days: &'static [DuelDay],
     train: &'static [TrainRow],
     combat: &'static [CombatRow],
-    sanctuary: &'static [SanctuaryRow],
+    sanctuary: Vec<SanctuaryChoice>,
 }
 
 #[derive(Template)]
@@ -276,6 +275,48 @@ pub struct SanctuaryRow {
     pub buildings: &'static str,
     pub stars: &'static str,
     pub note: &'static str,
+}
+
+pub struct SanctuaryChoice {
+    pub current: u8,
+    pub next_level: u8,
+    pub buildings: Vec<&'static str>,
+    pub stars_label: String,
+    pub note: &'static str,
+    pub has_next: bool,
+}
+
+fn sanctuary_buildings(buildings: &'static str) -> Vec<&'static str> {
+    if buildings.starts_with("None") {
+        vec![buildings]
+    } else {
+        buildings.split(", ").collect()
+    }
+}
+
+fn sanctuary_choices() -> Vec<SanctuaryChoice> {
+    SANCTUARY
+        .iter()
+        .enumerate()
+        .map(|(index, row)| {
+            let next = SANCTUARY.get(index + 1);
+            let stars = next.map(|item| item.stars).unwrap_or("");
+            SanctuaryChoice {
+                current: row.level,
+                next_level: next.map(|item| item.level).unwrap_or(0),
+                buildings: next
+                    .map(|item| sanctuary_buildings(item.buildings))
+                    .unwrap_or_default(),
+                stars_label: if stars.is_empty() || stars == "—" {
+                    "Clinic stars: none listed".to_string()
+                } else {
+                    format!("Clinic stars: {stars}")
+                },
+                note: next.map(|item| item.note).unwrap_or(""),
+                has_next: next.is_some(),
+            }
+        })
+        .collect()
 }
 
 pub struct FaqItem {

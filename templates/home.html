@@ -1,4 +1,13 @@
 {% extends "layout.html" %}
+{% block head %}
+<style>
+  .home-sanctuary .sanctuary-choice { display: none; }
+  {% for choice in sanctuary %}
+  .home-sanctuary:has(#sanctuary-level option[value="{{ choice.current }}"]:checked) .sanctuary-prompt { display: none; }
+  .home-sanctuary:has(#sanctuary-level option[value="{{ choice.current }}"]:checked) .sanctuary-choice[data-current="{{ choice.current }}"] { display: block; }
+  {% endfor %}
+</style>
+{% endblock %}
 {% block content %}
 <section class="hero">
   <p class="eyebrow">Alliance guide · public · English</p>
@@ -138,24 +147,30 @@
     <label for="sanctuary-level">Your Sanctuary level</label>
     <select id="sanctuary-level">
       <option value="">Choose a level</option>
-      {% for row in sanctuary %}
-      <option value="{{ row.level }}">Sanctuary {{ row.level }}</option>
+      {% for choice in sanctuary %}
+      <option value="{{ choice.current }}">Sanctuary {{ choice.current }}</option>
       {% endfor %}
     </select>
   </div>
-  <p id="sanctuary-prompt" class="empty-state">Choose your Sanctuary level to see the next buildings.</p>
-  <div id="sanctuary-result" class="sanctuary-result" hidden>
-    <p class="sanctuary-target">To reach <strong data-sanctuary-target></strong></p>
-    <ul class="sanctuary-buildings" data-sanctuary-buildings></ul>
-    <p class="sanctuary-stars" data-sanctuary-stars></p>
-    <p class="sanctuary-note" data-sanctuary-note hidden></p>
+  <p class="empty-state sanctuary-prompt">Choose your Sanctuary level to see the next buildings.</p>
+  {% for choice in sanctuary %}
+  {% if choice.has_next %}
+  <div class="sanctuary-result sanctuary-choice" data-current="{{ choice.current }}">
+    <p class="sanctuary-target">To reach <strong>Sanctuary {{ choice.next_level }}</strong></p>
+    <ul class="sanctuary-buildings">
+      {% for building in choice.buildings %}
+      <li>{{ building }}</li>
+      {% endfor %}
+    </ul>
+    <p class="sanctuary-stars">{{ choice.stars_label }}</p>
+    {% if choice.note != "" %}
+    <p class="sanctuary-note">{{ choice.note }}</p>
+    {% endif %}
   </div>
-  <p id="sanctuary-max" class="empty-state" hidden>Sanctuary <span data-current-level></span> is the last level in the notes. There is no next building list.</p>
-  <div hidden id="sanctuary-data">
-    {% for row in sanctuary %}
-    <span data-target="{{ row.level }}" data-buildings="{{ row.buildings }}" data-stars="{{ row.stars }}" data-note="{{ row.note }}"></span>
-    {% endfor %}
-  </div>
+  {% else %}
+  <p class="empty-state sanctuary-choice" data-current="{{ choice.current }}">Sanctuary {{ choice.current }} is the last level in the notes. There is no next building list.</p>
+  {% endif %}
+  {% endfor %}
   <div class="note-panel">
     <h3>Upgrade tips</h3>
     <ul>
