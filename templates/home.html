@@ -10,22 +10,24 @@
 {% endblock %}
 {% block content %}
 <section class="hero">
-  <p class="eyebrow">Alliance guide · public · English</p>
-  <h1>Daily help for NED on server 315</h1>
-  <p class="lede">Noble Elite Destroyers play Last Plague Asylum on server 315. Use this site during the week for Alliance Duel tasks and points, then for Sanctuary upgrades and the upcoming era notes.</p>
-  <div class="hero-actions">
-    <a class="btn primary" href="#today-duel">Today’s duel tasks</a>
-    <a class="btn" href="#sanctuary">Sanctuary buildings</a>
-    <a class="btn" href="/faq">Open the FAQ</a>
+  <div class="hero-copy">
+    <p class="eyebrow">Alliance guide · public · English</p>
+    <h1>Daily help for NED on server 315</h1>
+    <p class="lede">Noble Elite Destroyers play Last Plague Asylum on server 315. Use this site during the week for Alliance Duel tasks and points, then for Sanctuary upgrades and the upcoming era notes.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#today-duel">Today’s duel tasks</a>
+      <a class="btn" href="#sanctuary">Sanctuary buildings</a>
+      <a class="btn" href="/faq">Open the FAQ</a>
+    </div>
   </div>
-</section>
 
-<section class="today-card" aria-labelledby="today-heading" data-today-card>
-  <p class="eyebrow" data-today-kicker>{{ today.kicker }}</p>
-  <h2 id="today-heading" data-today-title>{{ today.title }}</h2>
-  <p data-today-detail>{{ today.detail }}</p>
-  <p class="caveat">Weekday mapping for the duel still needs confirmation. The FAQ says the day may change at 00:00 UTC; check the in-game timer.</p>
-  <a class="text-link" href="{{ today.href }}" data-today-cta>{{ today.cta }} →</a>
+  <section class="today-card" aria-labelledby="today-heading" data-today-card>
+    <p class="eyebrow" data-today-kicker>{{ today.kicker }}</p>
+    <h2 id="today-heading" data-today-title>{{ today.title }}</h2>
+    <p data-today-detail>{{ today.detail }}</p>
+    <p class="caveat">Weekday mapping for the duel still needs confirmation. The FAQ says the day may change at 00:00 UTC; check the in-game timer.</p>
+    <a class="text-link" href="{{ today.href }}" data-today-cta>{{ today.cta }} →</a>
+  </section>
 </section>
 
 <section class="home-duel" id="today-duel" data-home-duel aria-labelledby="today-duel-heading">

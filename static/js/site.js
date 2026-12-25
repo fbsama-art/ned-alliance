@@ -43,7 +43,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 if (!reduceMotion && "IntersectionObserver" in window) {
   document.documentElement.classList.add("motion");
   const nodes = document.querySelectorAll(
-    ".hero, .page-hero, .today-card, .home-duel, .home-sanctuary, .day-jump, .day-block, .era-list, .faq-group, .page > section, .note-panel, .caveat-stack, .site-footer"
+    ".hero, .page-hero, .home-duel, .home-sanctuary, .day-jump, .day-block, .era-list, .faq-group, .page > section, .note-panel, .caveat-stack, .site-footer"
   );
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
