@@ -39,6 +39,34 @@ if (header) {
   syncHeader();
 }
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("motion");
+  const nodes = document.querySelectorAll(
+    ".hero, .page-hero, .today-card, .home-duel, .home-sanctuary, .day-jump, .day-block, .era-list, .faq-group, .page > section, .note-panel, .caveat-stack, .site-footer"
+  );
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0, rootMargin: "0px 0px -24px 0px" });
+
+  const watch = (node, index) => {
+    if (node.classList.contains("reveal") || node.getClientRects().length === 0) return;
+    node.classList.add("reveal");
+    node.style.setProperty("--reveal-delay", `${Math.min(index, 6) * 40}ms`);
+    observer.observe(node);
+  };
+
+  nodes.forEach(watch);
+
+  const watchVisible = () => nodes.forEach(watch);
+  window.addEventListener("hashchange", watchVisible);
+  window.addEventListener("load", watchVisible);
+}
+
 document.querySelectorAll(".table-wrap").forEach((wrap) => {
   const hint = document.createElement("p");
   hint.className = "scroll-hint";
