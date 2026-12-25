@@ -336,7 +336,7 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
   justify-content: flex-start;
   background-color: #101820;
   background-image: url("/static/eras/era-of-revival.jpg");
-  background-size: 159% auto;
+  background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
 }
@@ -346,15 +346,32 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
 }
 
 .era-list .era-card-frozen {
-  background-color: #101820;
-  background-image: url("/static/eras/frozen-era.webp");
-  background-size: 380% auto;
-  background-position: 100% 0%;
-  background-repeat: no-repeat;
+  background-color: #071526;
+  background-image: none;
+}
+
+.era-list .era-card-frozen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 0;
+  width: 112%;
+  aspect-ratio: 1024 / 461;
+  transform: translateX(-50%);
+  background: url("/static/eras/frozen-era.jpg") center / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+  pointer-events: none;
 }
 
 .era-list .era-card-frozen::before {
-  background: linear-gradient(180deg, rgba(7, 7, 7, 0.08) 0%, rgba(7, 7, 7, 0.18) 42%, rgba(7, 7, 7, 0.78) 68%, rgba(7, 7, 7, 0.94) 100%);
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(7, 7, 7, 0.08) 0%, rgba(7, 7, 7, 0.16) 46%, rgba(7, 7, 7, 0.78) 70%, rgba(7, 7, 7, 0.94) 100%);
+}
+
+.era-list .era-card-frozen > * {
+  z-index: 2;
 }
 
 .era-list .guide-card:hover,
@@ -365,15 +382,14 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
 .era-list .era-card-revival:hover,
 .era-list .era-card-revival:focus-visible {
   background-image: url("/static/eras/era-of-revival.jpg");
-  background-size: 159% auto;
+  background-size: cover;
   background-position: center bottom;
 }
 
 .era-list .era-card-frozen:hover,
 .era-list .era-card-frozen:focus-visible {
-  background-image: url("/static/eras/frozen-era.webp");
-  background-size: 380% auto;
-  background-position: 100% 0%;
+  background-color: #071526;
+  background-image: none;
 }
 
 .era-list h2 {
@@ -698,20 +714,11 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   .card-grid { grid-auto-columns: minmax(220px, 70vw); }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 900px) {
   .era-list .era-card-revival,
   .era-list .era-card-revival:hover,
   .era-list .era-card-revival:focus-visible {
-    background-size: 148% auto;
-    background-position: center bottom;
-  }
-}
-
-@media (max-width: 980px) {
-  .era-list .era-card-revival,
-  .era-list .era-card-revival:hover,
-  .era-list .era-card-revival:focus-visible {
-    background-size: 170% auto;
+    background-size: 205% auto;
     background-position: center bottom;
   }
 }
@@ -761,13 +768,12 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   .era-list .era-card-frozen,
   .era-list .era-card-frozen:hover,
   .era-list .era-card-frozen:focus-visible {
-    background-size: 400% auto;
-    background-position: 100% 0%;
+    background-image: none;
   }
   .era-list .era-card-revival,
   .era-list .era-card-revival:hover,
   .era-list .era-card-revival:focus-visible {
-    background-size: 180% auto;
+    background-size: 205% auto;
     background-position: center bottom;
   }
   .today-card,
