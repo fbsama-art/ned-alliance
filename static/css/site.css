@@ -333,16 +333,33 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
 }
 
 .era-list .era-card-revival {
-  justify-content: flex-start;
-  background-color: #101820;
-  background-image: url("/static/eras/era-of-revival.jpg");
-  background-size: cover;
-  background-position: center bottom;
-  background-repeat: no-repeat;
+  justify-content: flex-end;
+  background-color: #120c08;
+  background-image: none;
+}
+
+.era-list .era-card-revival::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 0;
+  width: 100%;
+  aspect-ratio: 1024 / 460;
+  transform: translateX(-50%);
+  background: url("/static/eras/era-of-revival.jpg") center / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 94%, transparent 100%);
+  pointer-events: none;
 }
 
 .era-list .era-card-revival::before {
-  background: linear-gradient(180deg, rgba(7, 7, 7, 0.82) 0%, rgba(7, 7, 7, 0.55) 28%, rgba(7, 7, 7, 0.18) 52%, rgba(7, 7, 7, 0.28) 100%);
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(7, 7, 7, 0.04) 0%, rgba(7, 7, 7, 0.08) 48%, rgba(7, 7, 7, 0.55) 68%, rgba(7, 7, 7, 0.92) 100%);
+}
+
+.era-list .era-card-revival > * {
+  z-index: 2;
 }
 
 .era-list .era-card-frozen {
@@ -381,9 +398,8 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
 
 .era-list .era-card-revival:hover,
 .era-list .era-card-revival:focus-visible {
-  background-image: url("/static/eras/era-of-revival.jpg");
-  background-size: cover;
-  background-position: center bottom;
+  background-color: #120c08;
+  background-image: none;
 }
 
 .era-list .era-card-frozen:hover,
@@ -718,8 +734,7 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   .era-list .era-card-revival,
   .era-list .era-card-revival:hover,
   .era-list .era-card-revival:focus-visible {
-    background-size: 205% auto;
-    background-position: center bottom;
+    background-image: none;
   }
 }
 
@@ -773,8 +788,7 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   .era-list .era-card-revival,
   .era-list .era-card-revival:hover,
   .era-list .era-card-revival:focus-visible {
-    background-size: 205% auto;
-    background-position: center bottom;
+    background-image: none;
   }
   .today-card,
   .note-panel,
