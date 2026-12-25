@@ -37,7 +37,7 @@
         
           <a href="/elixir" >Elixir Scramble</a>
         
-          <a href="/sanctuary" >Sanctuary</a>
+          <a href="/#sanctuary" >Sanctuary</a>
         
           <a href="/faq" >FAQ</a>
         
@@ -52,6 +52,7 @@
   <p class="lede">Noble Elite Destroyers play Last Plague Asylum on server 315. Use this site during the week for Alliance Duel tasks and points, then for Sanctuary upgrades and the upcoming era notes.</p>
   <div class="hero-actions">
     <a class="btn primary" href="#today-duel">Today’s duel tasks</a>
+    <a class="btn" href="#sanctuary">Next Sanctuary buildings</a>
     <a class="btn" href="/faq">Open the FAQ</a>
   </div>
 </section>
@@ -671,6 +672,160 @@
 
   <p><a class="text-link" href="/ava">Open the full duel guide →</a></p>
 </section>
+
+<section class="home-sanctuary" id="sanctuary" aria-labelledby="sanctuary-heading">
+  <div class="section-head">
+    <h2 id="sanctuary-heading">Next Sanctuary buildings</h2>
+    <p>Choose your current Sanctuary level. The list shows the buildings and clinic stars required to reach the next level.</p>
+  </div>
+  <div class="sanctuary-picker">
+    <label for="sanctuary-level">Your Sanctuary level</label>
+    <select id="sanctuary-level">
+      <option value="">Choose a level</option>
+      
+      <option value="1">Sanctuary 1</option>
+      
+      <option value="2">Sanctuary 2</option>
+      
+      <option value="3">Sanctuary 3</option>
+      
+      <option value="4">Sanctuary 4</option>
+      
+      <option value="5">Sanctuary 5</option>
+      
+      <option value="6">Sanctuary 6</option>
+      
+      <option value="7">Sanctuary 7</option>
+      
+      <option value="8">Sanctuary 8</option>
+      
+      <option value="9">Sanctuary 9</option>
+      
+      <option value="10">Sanctuary 10</option>
+      
+      <option value="11">Sanctuary 11</option>
+      
+      <option value="12">Sanctuary 12</option>
+      
+      <option value="13">Sanctuary 13</option>
+      
+      <option value="14">Sanctuary 14</option>
+      
+      <option value="15">Sanctuary 15</option>
+      
+      <option value="16">Sanctuary 16</option>
+      
+      <option value="17">Sanctuary 17</option>
+      
+      <option value="18">Sanctuary 18</option>
+      
+      <option value="19">Sanctuary 19</option>
+      
+      <option value="20">Sanctuary 20</option>
+      
+      <option value="21">Sanctuary 21</option>
+      
+      <option value="22">Sanctuary 22</option>
+      
+      <option value="23">Sanctuary 23</option>
+      
+      <option value="24">Sanctuary 24</option>
+      
+      <option value="25">Sanctuary 25</option>
+      
+      <option value="26">Sanctuary 26</option>
+      
+      <option value="27">Sanctuary 27</option>
+      
+      <option value="28">Sanctuary 28</option>
+      
+      <option value="29">Sanctuary 29</option>
+      
+      <option value="30">Sanctuary 30</option>
+      
+    </select>
+  </div>
+  <p id="sanctuary-prompt" class="empty-state">Choose your Sanctuary level to see the next buildings.</p>
+  <div id="sanctuary-result" class="sanctuary-result" hidden>
+    <p class="sanctuary-target">To reach <strong data-sanctuary-target></strong></p>
+    <ul class="sanctuary-buildings" data-sanctuary-buildings></ul>
+    <p class="sanctuary-stars" data-sanctuary-stars></p>
+    <p class="sanctuary-note" data-sanctuary-note hidden></p>
+  </div>
+  <p id="sanctuary-max" class="empty-state" hidden>Sanctuary <span data-current-level></span> is the last level in the notes. There is no next building list.</p>
+  <div hidden id="sanctuary-data">
+    
+    <span data-target="1" data-buildings="None (already built)" data-stars="—" data-note=""></span>
+    
+    <span data-target="2" data-buildings="None" data-stars="—" data-note=""></span>
+    
+    <span data-target="3" data-buildings="None" data-stars="17" data-note=""></span>
+    
+    <span data-target="4" data-buildings="Timber Depot 1, Granary 1, Herb Warehouse 1" data-stars="19" data-note=""></span>
+    
+    <span data-target="5" data-buildings="Walls 3" data-stars="28" data-note=""></span>
+    
+    <span data-target="6" data-buildings="Walls 5" data-stars="47" data-note=""></span>
+    
+    <span data-target="7" data-buildings="Training Grounds 4, Alliance Hall 3" data-stars="61" data-note=""></span>
+    
+    <span data-target="8" data-buildings="Training Grounds 6, Alliance Hall 5" data-stars="80" data-note=""></span>
+    
+    <span data-target="9" data-buildings="Walls 8, Alliance Hall 7" data-stars="96" data-note=""></span>
+    
+    <span data-target="10" data-buildings="Walls 9, Infirmary 7" data-stars="112" data-note=""></span>
+    
+    <span data-target="11" data-buildings="Training Grounds 10, Research Lab 7" data-stars="142" data-note=""></span>
+    
+    <span data-target="12" data-buildings="Research Lab 11, Walls 10, Antitoxin Workshop 7" data-stars="155" data-note="Lab rule starts"></span>
+    
+    <span data-target="13" data-buildings="Research Lab 12, Alliance Hall 11, Farm 7" data-stars="173" data-note=""></span>
+    
+    <span data-target="14" data-buildings="Research Lab 13, Warrior Statue 12, Sawmill 7" data-stars="193" data-note="Lord Statue · Era of Revival"></span>
+    
+    <span data-target="15" data-buildings="Research Lab 14, Training Grounds 14, Herb Garden 7" data-stars="201" data-note="Elixir Scramble"></span>
+    
+    <span data-target="16" data-buildings="Research Lab 15, Warrior Statue 14, Granary 7" data-stars="215" data-note=""></span>
+    
+    <span data-target="17" data-buildings="Research Lab 16, Barracks 15, Timber Depot 7" data-stars="225" data-note=""></span>
+    
+    <span data-target="18" data-buildings="Research Lab 17, Training Grounds 17, Herb Warehouse 7" data-stars="231" data-note=""></span>
+    
+    <span data-target="19" data-buildings="Research Lab 18, Warrior Statue 17, Antitoxin Workshop 10" data-stars="237" data-note=""></span>
+    
+    <span data-target="20" data-buildings="Research Lab 19, Alliance Hall 18, Farm 10" data-stars="247" data-note=""></span>
+    
+    <span data-target="21" data-buildings="Research Lab 20, Training Grounds 20, Sawmill 10" data-stars="254" data-note=""></span>
+    
+    <span data-target="22" data-buildings="Research Lab 21, Warrior Statue 21, Herb Garden 10" data-stars="260" data-note=""></span>
+    
+    <span data-target="23" data-buildings="Research Lab 22, Infirmary 22, Granary 10" data-stars="270" data-note=""></span>
+    
+    <span data-target="24" data-buildings="Research Lab 23, Walls 23, Timber Depot 10" data-stars="282" data-note=""></span>
+    
+    <span data-target="25" data-buildings="Research Lab 24, Training Grounds 24, Herb Warehouse 10" data-stars="292" data-note=""></span>
+    
+    <span data-target="26" data-buildings="Research Lab 25, Warrior Statue 25, Antitoxin Workshop 13" data-stars="304" data-note=""></span>
+    
+    <span data-target="27" data-buildings="Research Lab 26, Training Grounds 26, Farm 13" data-stars="314" data-note=""></span>
+    
+    <span data-target="28" data-buildings="Research Lab 27, Barracks 27, Sawmill 13" data-stars="326" data-note="Stars stay 326"></span>
+    
+    <span data-target="29" data-buildings="Research Lab 28, Alliance Hall 28, Herb Garden 13" data-stars="326" data-note="Stars stay 326"></span>
+    
+    <span data-target="30" data-buildings="Research Lab 29, Training Grounds 29, Antitoxin Workshop 15" data-stars="326" data-note="Stars stay 326"></span>
+    
+  </div>
+  <div class="note-panel">
+    <h3>Upgrade tips</h3>
+    <ul>
+      <li>From Sanctuary 12, the <strong>Research Lab</strong> must always be one level below your target. Keep it moving.</li>
+      <li><strong>Sanctuary 14:</strong> Lord Statue (Era of Revival).</li>
+      <li><strong>Sanctuary 15:</strong> Elixir Scramble.</li>
+    </ul>
+    <p class="caveat">The source table lists 326 clinic stars for Sanctuary 28, 29, and 30. The notes do not say whether that plateau is intended. How to earn clinic stars is still unfinished in the FAQ.</p>
+  </div>
+</section>
 <div hidden id="today-data">
   
   <span data-day="1" data-theme="Raven and resources" data-blurb="If the provisional weekday map holds, today is Day 1: Falcon Quest, Raven Essence, stamina, and gathering. Points can vary with research."></span>
@@ -699,10 +854,10 @@
       <h3>Alliance Duel</h3>
       <p>Six weekday themes, task tables, training points, and combat points per soldier.</p>
     </a>
-    <a class="guide-card" href="/sanctuary">
+    <a class="guide-card" href="#sanctuary">
       <span class="card-kicker">Account growth</span>
       <h3>Sanctuary levels</h3>
-      <p>Buildings and clinic stars for Sanctuary 1–30, plus the Research Lab rule from level 12.</p>
+      <p>Pick your Sanctuary level to see the buildings and clinic stars for the next upgrade.</p>
     </a>
     <a class="guide-card" href="/eras">
       <span class="card-kicker">Seasons</span>

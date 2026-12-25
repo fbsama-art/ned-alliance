@@ -123,23 +123,64 @@ document.querySelectorAll("[data-day]").forEach((node) => {
   }
 });
 
-const filter = document.querySelector("#sanctuary-filter");
-const empty = document.querySelector("#sanctuary-empty");
+const sanctuarySelect = document.querySelector("#sanctuary-level");
+if (sanctuarySelect) {
+  const prompt = document.querySelector("#sanctuary-prompt");
+  const result = document.querySelector("#sanctuary-result");
+  const maxed = document.querySelector("#sanctuary-max");
+  const targetLabel = result && result.querySelector("[data-sanctuary-target]");
+  const buildingList = result && result.querySelector("[data-sanctuary-buildings]");
+  const starsLabel = result && result.querySelector("[data-sanctuary-stars]");
+  const noteLabel = result && result.querySelector("[data-sanctuary-note]");
+  const currentLevel = maxed && maxed.querySelector("[data-current-level]");
+  const rows = new Map();
+  document.querySelectorAll("#sanctuary-data [data-target]").forEach((node) => {
+    rows.set(node.getAttribute("data-target"), node);
+  });
 
-if (filter) {
-  const rows = Array.from(document.querySelectorAll("[data-level]"));
-  const apply = () => {
-    const query = filter.value.trim();
-    let visible = 0;
-    rows.forEach((row) => {
-      const match = query === "" || row.getAttribute("data-level") === query || row.getAttribute("data-level").startsWith(query);
-      row.hidden = !match;
-      if (match) visible += 1;
-    });
-    if (empty) empty.hidden = visible !== 0;
-    document.querySelectorAll(".table-wrap").forEach((wrap) => {
-      if (typeof wrap._updateScrollHint === "function") wrap._updateScrollHint();
-    });
+  const showNextBuildings = () => {
+    const current = sanctuarySelect.value;
+    if (prompt) prompt.hidden = current !== "";
+    if (result) result.hidden = true;
+    if (maxed) maxed.hidden = true;
+    if (!current) return;
+
+    const source = rows.get(String(Number(current) + 1));
+    if (!source) {
+      if (maxed) {
+        if (currentLevel) currentLevel.textContent = current;
+        maxed.hidden = false;
+      }
+      return;
+    }
+
+    const buildings = source.getAttribute("data-buildings") || "";
+    const stars = source.getAttribute("data-stars") || "";
+    const note = source.getAttribute("data-note") || "";
+    if (targetLabel) targetLabel.textContent = `Sanctuary ${source.getAttribute("data-target")}`;
+    if (buildingList) {
+      buildingList.replaceChildren();
+      const items = buildings.startsWith("None")
+        ? [buildings]
+        : buildings.split(", ").filter(Boolean);
+      items.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        buildingList.append(li);
+      });
+    }
+    if (starsLabel) {
+      starsLabel.textContent = stars === "—" || stars === ""
+        ? "Clinic stars: none listed"
+        : `Clinic stars: ${stars}`;
+    }
+    if (noteLabel) {
+      noteLabel.textContent = note;
+      noteLabel.hidden = note === "";
+    }
+    if (result) result.hidden = false;
   };
-  filter.addEventListener("input", apply);
+
+  sanctuarySelect.addEventListener("change", showNextBuildings);
+  showNextBuildings();
 }

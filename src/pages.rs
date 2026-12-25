@@ -23,7 +23,7 @@ fn nav(current: &str) -> Vec<NavItem> {
         ("/ava", "Alliance Duel"),
         ("/eras", "Eras"),
         ("/elixir", "Elixir Scramble"),
-        ("/sanctuary", "Sanctuary"),
+        ("/#sanctuary", "Sanctuary"),
         ("/faq", "FAQ"),
     ]
     .into_iter()
@@ -62,6 +62,7 @@ fn home_template() -> HomeTemplate {
         days: DUEL_DAYS,
         train: TRAIN_SOLDIER,
         combat: COMBAT_SOLDIER,
+        sanctuary: SANCTUARY,
     }
 }
 
@@ -106,12 +107,8 @@ pub async fn elixir() -> Response {
     })
 }
 
-pub async fn sanctuary() -> Response {
-    render(SanctuaryTemplate {
-        title: "Sanctuary levels · NED",
-        nav: nav("/sanctuary"),
-        rows: SANCTUARY,
-    })
+pub async fn sanctuary() -> Redirect {
+    Redirect::permanent("/#sanctuary")
 }
 
 pub async fn faq() -> Response {
@@ -176,6 +173,7 @@ struct HomeTemplate {
     days: &'static [DuelDay],
     train: &'static [TrainRow],
     combat: &'static [CombatRow],
+    sanctuary: &'static [SanctuaryRow],
 }
 
 #[derive(Template)]
@@ -201,14 +199,6 @@ struct SimpleTemplate {
     title: &'static str,
     nav: Vec<NavItem>,
     page: &'static str,
-}
-
-#[derive(Template)]
-#[template(path = "sanctuary.html")]
-struct SanctuaryTemplate {
-    title: &'static str,
-    nav: Vec<NavItem>,
-    rows: &'static [SanctuaryRow],
 }
 
 #[derive(Template)]
@@ -922,11 +912,7 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     )?;
     write_page(
         out_dir.join("sanctuary/index.html"),
-        render_html(SanctuaryTemplate {
-            title: "Sanctuary levels · NED",
-            nav: nav("/sanctuary"),
-            rows: SANCTUARY,
-        })?,
+        sanctuary_redirect_page(),
     )?;
     write_page(
         out_dir.join("faq/index.html"),
@@ -947,6 +933,13 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
 
     copy_dir(Path::new("static"), &out_dir.join("static"))?;
     Ok(())
+}
+
+fn sanctuary_redirect_page() -> String {
+    let target = "/#sanctuary";
+    format!(
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"refresh\" content=\"0; url={target}\">\n  <link rel=\"canonical\" href=\"{target}\">\n  <title>Sanctuary · NED</title>\n  <script>location.replace({target:?});</script>\n</head>\n<body>\n  <p><a href=\"{target}\">Open the Sanctuary level picker on the home page</a></p>\n</body>\n</html>\n"
+    )
 }
 
 fn era_redirect_page(name: &str, target: &str) -> String {

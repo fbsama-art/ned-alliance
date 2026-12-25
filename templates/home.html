@@ -6,6 +6,7 @@
   <p class="lede">Noble Elite Destroyers play Last Plague Asylum on server 315. Use this site during the week for Alliance Duel tasks and points, then for Sanctuary upgrades and the upcoming era notes.</p>
   <div class="hero-actions">
     <a class="btn primary" href="#today-duel">Today’s duel tasks</a>
+    <a class="btn" href="#sanctuary">Next Sanctuary buildings</a>
     <a class="btn" href="/faq">Open the FAQ</a>
   </div>
 </section>
@@ -127,6 +128,44 @@
 
   <p><a class="text-link" href="/ava">Open the full duel guide →</a></p>
 </section>
+
+<section class="home-sanctuary" id="sanctuary" aria-labelledby="sanctuary-heading">
+  <div class="section-head">
+    <h2 id="sanctuary-heading">Next Sanctuary buildings</h2>
+    <p>Choose your current Sanctuary level. The list shows the buildings and clinic stars required to reach the next level.</p>
+  </div>
+  <div class="sanctuary-picker">
+    <label for="sanctuary-level">Your Sanctuary level</label>
+    <select id="sanctuary-level">
+      <option value="">Choose a level</option>
+      {% for row in sanctuary %}
+      <option value="{{ row.level }}">Sanctuary {{ row.level }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <p id="sanctuary-prompt" class="empty-state">Choose your Sanctuary level to see the next buildings.</p>
+  <div id="sanctuary-result" class="sanctuary-result" hidden>
+    <p class="sanctuary-target">To reach <strong data-sanctuary-target></strong></p>
+    <ul class="sanctuary-buildings" data-sanctuary-buildings></ul>
+    <p class="sanctuary-stars" data-sanctuary-stars></p>
+    <p class="sanctuary-note" data-sanctuary-note hidden></p>
+  </div>
+  <p id="sanctuary-max" class="empty-state" hidden>Sanctuary <span data-current-level></span> is the last level in the notes. There is no next building list.</p>
+  <div hidden id="sanctuary-data">
+    {% for row in sanctuary %}
+    <span data-target="{{ row.level }}" data-buildings="{{ row.buildings }}" data-stars="{{ row.stars }}" data-note="{{ row.note }}"></span>
+    {% endfor %}
+  </div>
+  <div class="note-panel">
+    <h3>Upgrade tips</h3>
+    <ul>
+      <li>From Sanctuary 12, the <strong>Research Lab</strong> must always be one level below your target. Keep it moving.</li>
+      <li><strong>Sanctuary 14:</strong> Lord Statue (Era of Revival).</li>
+      <li><strong>Sanctuary 15:</strong> Elixir Scramble.</li>
+    </ul>
+    <p class="caveat">The source table lists 326 clinic stars for Sanctuary 28, 29, and 30. The notes do not say whether that plateau is intended. How to earn clinic stars is still unfinished in the FAQ.</p>
+  </div>
+</section>
 <div hidden id="today-data">
   {% for day in days %}
   <span data-day="{{ day.number }}" data-theme="{{ day.theme }}" data-blurb="{{ day.today_blurb }}"></span>
@@ -145,10 +184,10 @@
       <h3>Alliance Duel</h3>
       <p>Six weekday themes, task tables, training points, and combat points per soldier.</p>
     </a>
-    <a class="guide-card" href="/sanctuary">
+    <a class="guide-card" href="#sanctuary">
       <span class="card-kicker">Account growth</span>
       <h3>Sanctuary levels</h3>
-      <p>Buildings and clinic stars for Sanctuary 1–30, plus the Research Lab rule from level 12.</p>
+      <p>Pick your Sanctuary level to see the buildings and clinic stars for the next upgrade.</p>
     </a>
     <a class="guide-card" href="/eras">
       <span class="card-kicker">Seasons</span>

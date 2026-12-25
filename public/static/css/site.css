@@ -283,6 +283,68 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
 .home-duel .table-wrap + h3 { margin-top: 22px; }
 .home-duel .rest p { color: var(--muted); margin-bottom: 0; }
 
+.home-sanctuary {
+  margin: 0 0 40px;
+  scroll-margin-top: calc(var(--header) + 16px);
+}
+
+.sanctuary-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.sanctuary-picker label {
+  font-weight: 700;
+}
+
+.sanctuary-picker select {
+  min-height: 48px;
+  min-width: 180px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--text);
+  padding: 0 16px;
+}
+
+.sanctuary-picker select:focus {
+  outline: none;
+  border-color: #fff;
+}
+
+.sanctuary-result {
+  margin: 0 0 18px;
+  padding: 18px 18px 8px;
+  border-radius: 12px;
+  background: var(--bg-elev);
+}
+
+.sanctuary-target { margin: 0 0 10px; }
+
+.sanctuary-buildings {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.sanctuary-buildings li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  font-weight: 650;
+}
+
+.sanctuary-buildings li + li { margin-top: 6px; }
+
+.sanctuary-stars,
+.sanctuary-note { margin: 0 0 10px; color: var(--muted); }
+
+.home-sanctuary .note-panel { margin-top: 18px; }
+.home-sanctuary .note-panel h3 { margin-top: 0; }
+
 .caveat,
 .muted { color: var(--muted); }
 
@@ -827,11 +889,6 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
 
 .num { text-align: right; white-space: nowrap; font-weight: 700; }
 
-.sanctuary-table tbody th {
-  color: #fff;
-  font-weight: 800;
-}
-
 tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
 
 .toolbar {
@@ -1007,6 +1064,4 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   table { font-size: 0.92rem; }
   .combat-table th,
   .combat-table td { padding: 8px 7px; }
-  .sanctuary-table th,
-  .sanctuary-table td { padding: 8px; }
 }
