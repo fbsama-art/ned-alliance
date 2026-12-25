@@ -31,12 +31,10 @@ body {
   min-height: 100vh;
   font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
   background:
-    linear-gradient(180deg, rgba(8, 14, 24, 0.62), rgba(12, 21, 36, 0.9) 42%, rgba(8, 14, 24, 0.96)),
     radial-gradient(720px 380px at 88% 8%, rgba(224, 177, 90, 0.16), transparent 58%),
     radial-gradient(640px 320px at 12% 100%, rgba(62, 168, 112, 0.12), transparent 62%),
-    url("/static/art/asylum-night.jpg") center 12% / cover no-repeat,
+    radial-gradient(900px 520px at 0% 0%, rgba(58, 92, 140, 0.38), transparent 55%),
     linear-gradient(180deg, #101b2e 0%, var(--bg) 42%, #0a1220 100%);
-  background-attachment: fixed;
   color: var(--text);
   line-height: 1.5;
   letter-spacing: -0.01em;
@@ -194,32 +192,6 @@ main.wrap { padding: 28px 0 80px; }
 .hero {
   padding: 48px 0 36px;
   margin-bottom: 12px;
-}
-
-.hero-asylum {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 320px);
-  gap: 28px;
-  align-items: center;
-}
-
-.hero-asylum h1 { max-width: 18ch; }
-
-.hero-art {
-  margin: 0;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid rgba(224, 177, 90, 0.35);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 22px 48px rgba(0, 0, 0, 0.42),
-    0 0 48px rgba(224, 177, 90, 0.18);
-}
-
-.hero-art img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .duel-panel .combat-table tbody tr:nth-child(even) {
@@ -1267,11 +1239,6 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   .brand-mark { width: 40px; height: 40px; }
   h1 { max-width: none; }
   .hero { padding: 28px 0 20px; }
-  .hero-asylum {
-    grid-template-columns: 1fr;
-  }
-  .hero-art { max-width: 280px; margin-inline: auto; }
-  body { background-attachment: scroll; }
   .era-list { grid-template-columns: 1fr; }
   .era-list .guide-card { min-height: 340px; }
   .era-list .era-card-frozen,
@@ -1324,21 +1291,6 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   82% { filter: brightness(1.28); }
 }
 
-@keyframes lantern-glow {
-  0%, 100% {
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.04),
-      0 22px 48px rgba(0, 0, 0, 0.42),
-      0 0 36px rgba(224, 177, 90, 0.16);
-  }
-  50% {
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.06),
-      0 22px 48px rgba(0, 0, 0, 0.42),
-      0 0 56px rgba(240, 176, 72, 0.34);
-  }
-}
-
 @keyframes menu-in {
   from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
   to { opacity: 1; transform: translateX(-50%); }
@@ -1360,10 +1312,6 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   }
 
   .duel-coin { animation: coin-gleam 4.8s ease-in-out infinite; }
-
-  .hero-art {
-    animation: lantern-glow 5.6s ease-in-out infinite;
-  }
 
   .faq-item[open] .faq-answer {
     animation: rise-in 0.28s var(--ease) both;
