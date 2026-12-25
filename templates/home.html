@@ -140,10 +140,10 @@
 
 <section class="home-sanctuary" id="sanctuary" aria-labelledby="sanctuary-heading">
   <div class="section-head">
-    <h2 id="sanctuary-heading">Upcoming Sanctuary buildings</h2>
-    <p>Choose your current Sanctuary level. The list shows the buildings and clinic stars required for every later level.</p>
+    <h2 id="sanctuary-heading">Sanctuary upgrades</h2>
+    <p>Pick your current level. The next upgrade is shown first, then every later level through Sanctuary 30.</p>
   </div>
-  <div class="sanctuary-picker">
+  <div class="sanctuary-toolbar">
     <label for="sanctuary-level">Your Sanctuary level</label>
     <select id="sanctuary-level">
       <option value="">Choose a level</option>
@@ -152,30 +152,33 @@
       {% endfor %}
     </select>
   </div>
-  <p class="empty-state sanctuary-prompt">Choose your Sanctuary level to see the later buildings.</p>
+  <p class="sanctuary-prompt">Choose a level to see what to build next.</p>
   {% for choice in sanctuary %}
   {% if choice.has_next %}
   <div class="sanctuary-choice" data-current="{{ choice.current }}">
+    <p class="sanctuary-status">From Sanctuary {{ choice.current }} · {{ choice.later_count }} later {% if choice.later_count == 1 %}level{% else %}levels{% endif %}</p>
     {% for step in choice.later %}
-    <div class="sanctuary-result">
-      <p class="sanctuary-target">To reach <strong>Sanctuary {{ step.level }}</strong></p>
-      <ul class="sanctuary-buildings">
+    <article class="sanctuary-step {% if step.is_next %}is-next{% endif %}">
+      <div class="sanctuary-step-head">
+        <h3>{% if step.is_next %}Next · {% endif %}Sanctuary {{ step.level }}</h3>
+        <p class="sanctuary-stars">{{ step.stars_label }}</p>
+      </div>
+      <ul class="sanctuary-chips">
         {% for building in step.buildings %}
         <li>{{ building }}</li>
         {% endfor %}
       </ul>
-      <p class="sanctuary-stars">{{ step.stars_label }}</p>
       {% if step.note != "" %}
       <p class="sanctuary-note">{{ step.note }}</p>
       {% endif %}
-    </div>
+    </article>
     {% endfor %}
   </div>
   {% else %}
-  <p class="empty-state sanctuary-choice" data-current="{{ choice.current }}">Sanctuary {{ choice.current }} is the last level in the notes. There is no later building list.</p>
+  <p class="sanctuary-choice sanctuary-done" data-current="{{ choice.current }}">Sanctuary 30 is the last level in the notes. There is no later upgrade.</p>
   {% endif %}
   {% endfor %}
-  <div class="note-panel">
+  <div class="note-panel sanctuary-tips">
     <h3>Upgrade tips</h3>
     <ul>
       <li>From Sanctuary 12, the <strong>Research Lab</strong> must always be one level below your target. Keep it moving.</li>
@@ -206,7 +209,7 @@
     <a class="guide-card" href="#sanctuary">
       <span class="card-kicker">Account growth</span>
       <h3>Sanctuary levels</h3>
-      <p>Pick your Sanctuary level to see the buildings and clinic stars for every later level.</p>
+      <p>Pick your Sanctuary level to see the next upgrade and every later level.</p>
     </a>
     <a class="guide-card" href="/eras">
       <span class="card-kicker">Seasons</span>

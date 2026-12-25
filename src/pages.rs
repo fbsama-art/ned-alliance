@@ -282,11 +282,13 @@ pub struct SanctuaryStep {
     pub buildings: Vec<&'static str>,
     pub stars_label: String,
     pub note: &'static str,
+    pub is_next: bool,
 }
 
 pub struct SanctuaryChoice {
     pub current: u8,
     pub later: Vec<SanctuaryStep>,
+    pub later_count: usize,
     pub has_next: bool,
 }
 
@@ -300,9 +302,9 @@ fn sanctuary_buildings(buildings: &'static str) -> Vec<&'static str> {
 
 fn sanctuary_stars_label(stars: &str) -> String {
     if stars.is_empty() || stars == "—" {
-        "Clinic stars: none listed".to_string()
+        "No clinic stars listed".to_string()
     } else {
-        format!("Clinic stars: {stars}")
+        format!("{stars} clinic stars")
     }
 }
 
@@ -314,15 +316,18 @@ fn sanctuary_choices() -> Vec<SanctuaryChoice> {
             let later = SANCTUARY
                 .iter()
                 .skip(index + 1)
-                .map(|item| SanctuaryStep {
+                .enumerate()
+                .map(|(later_index, item)| SanctuaryStep {
                     level: item.level,
                     buildings: sanctuary_buildings(item.buildings),
                     stars_label: sanctuary_stars_label(item.stars),
                     note: item.note,
+                    is_next: later_index == 0,
                 })
                 .collect::<Vec<_>>();
             SanctuaryChoice {
                 current: row.level,
+                later_count: later.len(),
                 has_next: !later.is_empty(),
                 later,
             }

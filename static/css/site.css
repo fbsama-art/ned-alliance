@@ -288,21 +288,24 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
   scroll-margin-top: calc(var(--header) + 16px);
 }
 
-.sanctuary-picker {
+.sanctuary-toolbar {
+  position: sticky;
+  top: var(--header);
+  z-index: 4;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
+  padding: 10px 0;
+  background: var(--bg);
 }
 
-.sanctuary-picker label {
-  font-weight: 700;
-}
+.sanctuary-toolbar label { font-weight: 700; }
 
-.sanctuary-picker select {
+.sanctuary-toolbar select {
   min-height: 48px;
-  min-width: 180px;
+  min-width: min(100%, 220px);
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--bg-elev);
@@ -310,43 +313,78 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
   padding: 0 16px;
 }
 
-.sanctuary-picker select:focus {
+.sanctuary-toolbar select:focus {
   outline: none;
   border-color: #fff;
 }
 
-.sanctuary-choice .sanctuary-result {
-  margin: 0 0 12px;
+.sanctuary-prompt,
+.sanctuary-status,
+.sanctuary-done {
+  margin: 0 0 14px;
+  color: var(--muted);
 }
 
-.sanctuary-result {
-  margin: 0 0 18px;
-  padding: 18px 18px 8px;
+.sanctuary-status {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.sanctuary-step {
+  margin: 0 0 8px;
+  padding: 12px 14px;
   border-radius: 12px;
   background: var(--bg-elev);
 }
 
-.sanctuary-target { margin: 0 0 10px; }
+.sanctuary-step.is-next {
+  margin-bottom: 16px;
+  padding: 16px;
+  box-shadow: inset 3px 0 0 var(--gold);
+}
 
-.sanctuary-buildings {
-  margin: 0 0 12px;
+.sanctuary-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+}
+
+.sanctuary-step h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.sanctuary-step.is-next h3 { font-size: 1.2rem; }
+
+.sanctuary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.sanctuary-buildings li {
-  padding: 10px 12px;
-  border-radius: 8px;
+.sanctuary-chips li {
+  padding: 6px 10px;
+  border-radius: 999px;
   background: var(--bg-soft);
   font-weight: 650;
 }
 
-.sanctuary-buildings li + li { margin-top: 6px; }
-
 .sanctuary-stars,
-.sanctuary-note { margin: 0 0 10px; color: var(--muted); }
+.sanctuary-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
 
-.home-sanctuary .note-panel { margin-top: 18px; }
+.sanctuary-note { margin-top: 8px; }
+
+.home-sanctuary .sanctuary-tips { margin-top: 18px; }
 .home-sanctuary .note-panel h3 { margin-top: 0; }
 
 .caveat,
@@ -1003,6 +1041,14 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   .era-list .era-card-revival:focus-visible {
     background-image: none;
   }
+}
+
+@media (max-width: 760px) {
+  .sanctuary-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .sanctuary-toolbar select { width: 100%; }
 }
 
 @media (max-width: 760px) {
