@@ -39,6 +39,34 @@ if (header) {
   syncHeader();
 }
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("motion");
+  const nodes = document.querySelectorAll(
+    ".hero, .page-hero, .home-duel, .home-sanctuary, .day-jump, .day-block, .era-list, .faq-group, .page > section, .note-panel, .caveat-stack, .site-footer"
+  );
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0, rootMargin: "0px 0px -24px 0px" });
+
+  const watch = (node, index) => {
+    if (node.classList.contains("reveal") || node.getClientRects().length === 0) return;
+    node.classList.add("reveal");
+    node.style.setProperty("--reveal-delay", `${Math.min(index, 6) * 40}ms`);
+    observer.observe(node);
+  };
+
+  nodes.forEach(watch);
+
+  const watchVisible = () => nodes.forEach(watch);
+  window.addEventListener("hashchange", watchVisible);
+  window.addEventListener("load", watchVisible);
+}
+
 document.querySelectorAll(".table-wrap").forEach((wrap) => {
   const hint = document.createElement("p");
   hint.className = "scroll-hint";
@@ -111,6 +139,13 @@ function showHomeDuelDay() {
 }
 showHomeDuelDay();
 
+document.querySelectorAll('.duel-info[href="#duel-caveats"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    const notes = document.querySelector("#duel-caveats");
+    if (notes && notes.tagName === "DETAILS") notes.open = true;
+  });
+});
+
 const dayNumber = utcDuelDay();
 document.querySelectorAll("[data-day]").forEach((node) => {
   if (!node.closest(".day-jump") && !node.classList.contains("day-block")) return;
@@ -123,23 +158,3 @@ document.querySelectorAll("[data-day]").forEach((node) => {
   }
 });
 
-const filter = document.querySelector("#sanctuary-filter");
-const empty = document.querySelector("#sanctuary-empty");
-
-if (filter) {
-  const rows = Array.from(document.querySelectorAll("[data-level]"));
-  const apply = () => {
-    const query = filter.value.trim();
-    let visible = 0;
-    rows.forEach((row) => {
-      const match = query === "" || row.getAttribute("data-level") === query || row.getAttribute("data-level").startsWith(query);
-      row.hidden = !match;
-      if (match) visible += 1;
-    });
-    if (empty) empty.hidden = visible !== 0;
-    document.querySelectorAll(".table-wrap").forEach((wrap) => {
-      if (typeof wrap._updateScrollHint === "function") wrap._updateScrollHint();
-    });
-  };
-  filter.addEventListener("input", apply);
-}

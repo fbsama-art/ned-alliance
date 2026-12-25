@@ -23,7 +23,6 @@ fn nav(current: &str) -> Vec<NavItem> {
         ("/ava", "Alliance Duel"),
         ("/eras", "Eras"),
         ("/elixir", "Elixir Scramble"),
-        ("/sanctuary", "Sanctuary"),
         ("/faq", "FAQ"),
     ]
     .into_iter()
@@ -62,6 +61,8 @@ fn home_template() -> HomeTemplate {
         days: DUEL_DAYS,
         train: TRAIN_SOLDIER,
         combat: COMBAT_SOLDIER,
+        chests: RAVEN_CHESTS,
+        sanctuary: sanctuary_choices(),
     }
 }
 
@@ -76,6 +77,7 @@ pub async fn ava() -> Response {
         days: duel_day_views(),
         train: TRAIN_SOLDIER,
         combat: COMBAT_SOLDIER,
+        chests: RAVEN_CHESTS,
     })
 }
 
@@ -106,12 +108,8 @@ pub async fn elixir() -> Response {
     })
 }
 
-pub async fn sanctuary() -> Response {
-    render(SanctuaryTemplate {
-        title: "Sanctuary levels · NED",
-        nav: nav("/sanctuary"),
-        rows: SANCTUARY,
-    })
+pub async fn sanctuary() -> Redirect {
+    Redirect::permanent("/#sanctuary")
 }
 
 pub async fn faq() -> Response {
@@ -176,6 +174,8 @@ struct HomeTemplate {
     days: &'static [DuelDay],
     train: &'static [TrainRow],
     combat: &'static [CombatRow],
+    chests: &'static [TrainRow],
+    sanctuary: Vec<SanctuaryChoice>,
 }
 
 #[derive(Template)]
@@ -186,6 +186,7 @@ struct AvaTemplate {
     days: Vec<DuelDayView>,
     train: &'static [TrainRow],
     combat: &'static [CombatRow],
+    chests: &'static [TrainRow],
 }
 
 #[derive(Template)]
@@ -201,14 +202,6 @@ struct SimpleTemplate {
     title: &'static str,
     nav: Vec<NavItem>,
     page: &'static str,
-}
-
-#[derive(Template)]
-#[template(path = "sanctuary.html")]
-struct SanctuaryTemplate {
-    title: &'static str,
-    nav: Vec<NavItem>,
-    rows: &'static [SanctuaryRow],
 }
 
 #[derive(Template)]
@@ -230,6 +223,12 @@ pub struct TodayBrief {
 pub struct TaskRow {
     pub task: &'static str,
     pub points: &'static str,
+}
+
+impl TaskRow {
+    pub fn is_raven_chest(&self) -> bool {
+        self.task.starts_with("Open 1 Raven Gear Chest")
+    }
 }
 
 pub struct DuelDay {
@@ -286,6 +285,64 @@ pub struct SanctuaryRow {
     pub buildings: &'static str,
     pub stars: &'static str,
     pub note: &'static str,
+}
+
+pub struct SanctuaryStep {
+    pub level: u8,
+    pub buildings: Vec<&'static str>,
+    pub stars_label: String,
+    pub note: &'static str,
+    pub is_next: bool,
+}
+
+pub struct SanctuaryChoice {
+    pub current: u8,
+    pub later: Vec<SanctuaryStep>,
+    pub later_count: usize,
+    pub has_next: bool,
+}
+
+fn sanctuary_buildings(buildings: &'static str) -> Vec<&'static str> {
+    if buildings.starts_with("None") {
+        vec![buildings]
+    } else {
+        buildings.split(", ").collect()
+    }
+}
+
+fn sanctuary_stars_label(stars: &str) -> String {
+    if stars.is_empty() || stars == "—" {
+        "No clinic stars listed".to_string()
+    } else {
+        format!("{stars} clinic stars")
+    }
+}
+
+fn sanctuary_choices() -> Vec<SanctuaryChoice> {
+    SANCTUARY
+        .iter()
+        .enumerate()
+        .map(|(index, row)| {
+            let later = SANCTUARY
+                .iter()
+                .skip(index + 1)
+                .enumerate()
+                .map(|(later_index, item)| SanctuaryStep {
+                    level: item.level,
+                    buildings: sanctuary_buildings(item.buildings),
+                    stars_label: sanctuary_stars_label(item.stars),
+                    note: item.note,
+                    is_next: later_index == 0,
+                })
+                .collect::<Vec<_>>();
+            SanctuaryChoice {
+                current: row.level,
+                later_count: later.len(),
+                has_next: !later.is_empty(),
+                later,
+            }
+        })
+        .collect()
 }
 
 pub struct FaqItem {
@@ -403,6 +460,37 @@ const DUEL_DAYS: &[DuelDay] = &[
             TaskRow { task: "Use 1 min of healing speedup", points: "125" },
             TaskRow { task: "Buy a pack containing diamonds (per diamond)", points: "30" },
         ],
+    },
+];
+
+const RAVEN_CHESTS: &[TrainRow] = &[
+    TrainRow {
+        level: 7,
+        points: "1,620,000",
+    },
+    TrainRow {
+        level: 6,
+        points: "540,000",
+    },
+    TrainRow {
+        level: 5,
+        points: "180,000",
+    },
+    TrainRow {
+        level: 4,
+        points: "60,000",
+    },
+    TrainRow {
+        level: 3,
+        points: "20,000",
+    },
+    TrainRow {
+        level: 2,
+        points: "6,600",
+    },
+    TrainRow {
+        level: 1,
+        points: "2,200",
     },
 ];
 
@@ -898,6 +986,7 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             days: duel_day_views(),
             train: TRAIN_SOLDIER,
             combat: COMBAT_SOLDIER,
+            chests: RAVEN_CHESTS,
         })?,
     )?;
     write_page(
@@ -922,11 +1011,7 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     )?;
     write_page(
         out_dir.join("sanctuary/index.html"),
-        render_html(SanctuaryTemplate {
-            title: "Sanctuary levels · NED",
-            nav: nav("/sanctuary"),
-            rows: SANCTUARY,
-        })?,
+        sanctuary_redirect_page(),
     )?;
     write_page(
         out_dir.join("faq/index.html"),
@@ -947,6 +1032,13 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
 
     copy_dir(Path::new("static"), &out_dir.join("static"))?;
     Ok(())
+}
+
+fn sanctuary_redirect_page() -> String {
+    let target = "/#sanctuary";
+    format!(
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"refresh\" content=\"0; url={target}\">\n  <link rel=\"canonical\" href=\"{target}\">\n  <title>Sanctuary · NED</title>\n  <script>location.replace({target:?});</script>\n</head>\n<body>\n  <p><a href=\"{target}\">Open the Sanctuary level picker on the home page</a></p>\n</body>\n</html>\n"
+    )
 }
 
 fn era_redirect_page(name: &str, target: &str) -> String {

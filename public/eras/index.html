@@ -13,7 +13,10 @@
   <title>Eras · NED</title>
   <link rel="icon" href="/static/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/static/ned-logo.png">
-  <link rel="stylesheet" href="/static/css/site.css">
+  <link rel="preload" href="/static/fonts/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/site.css?v=asylum-forge">
+  
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -37,8 +40,6 @@
         
           <a href="/elixir" >Elixir Scramble</a>
         
-          <a href="/sanctuary" >Sanctuary</a>
-        
           <a href="/faq" >FAQ</a>
         
       </nav>
@@ -60,7 +61,7 @@
         <p>Lord Statue, Specialty, Resistance, the eight-week plan, and Marlena first.</p>
       </a>
       <a class="guide-card era-card-frozen" href="#frozen">
-        <span class="card-kicker">Season 2</span>
+        <span class="card-kicker">Era guide</span>
         <h2>Frozen Era</h2>
         <p>Coal, temperature, the Blazing Furnace, Strongholds, Fire Crystal wars, and the faction clash.</p>
       </a>
@@ -418,10 +419,10 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p><strong>NED</strong> · Noble Elite Destroyers · Server 315</p>
+      <p class="footer-brand"><strong>NED</strong> · Noble Elite Destroyers · Server 315</p>
       <p>Guide pages for alliance players. Confirm changing rules in game. Live tracker data is not on this site yet.</p>
     </div>
   </footer>
-  <script src="/static/js/site.js" defer></script>
+  <script src="/static/js/site.js?v=asylum-forge" defer></script>
 </body>
 </html>

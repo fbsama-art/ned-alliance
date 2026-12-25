@@ -13,7 +13,10 @@
   <title>FAQ · NED</title>
   <link rel="icon" href="/static/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/static/ned-logo.png">
-  <link rel="stylesheet" href="/static/css/site.css">
+  <link rel="preload" href="/static/fonts/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/site.css?v=asylum-forge">
+  
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -36,8 +39,6 @@
           <a href="/eras" >Eras</a>
         
           <a href="/elixir" >Elixir Scramble</a>
-        
-          <a href="/sanctuary" >Sanctuary</a>
         
           <a href="/faq" aria-current="page">FAQ</a>
         
@@ -116,7 +117,7 @@
       <div class="faq-answer">
         <p>See the NED Sanctuary requirements list.</p>
         
-          <p><a href="/sanctuary">Open the Sanctuary table</a></p>
+          <p><a href="/#sanctuary">Choose your Sanctuary level on the home page</a></p>
         
         
         
@@ -478,10 +479,10 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p><strong>NED</strong> · Noble Elite Destroyers · Server 315</p>
+      <p class="footer-brand"><strong>NED</strong> · Noble Elite Destroyers · Server 315</p>
       <p>Guide pages for alliance players. Confirm changing rules in game. Live tracker data is not on this site yet.</p>
     </div>
   </footer>
-  <script src="/static/js/site.js" defer></script>
+  <script src="/static/js/site.js?v=asylum-forge" defer></script>
 </body>
 </html>
