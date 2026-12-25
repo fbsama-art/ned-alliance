@@ -31,13 +31,14 @@
 <section class="home-duel" id="today-duel" data-home-duel aria-labelledby="today-duel-heading">
   <div class="section-head">
     <h2 id="today-duel-heading">Today’s Alliance Duel</h2>
-    <p>Tasks and points from the same schedule as the duel guide. The day follows the current UTC date.</p>
+    <p>Today’s tasks and points. The day follows the UTC date.</p>
   </div>
-  <aside class="caveat-stack" id="duel-caveats" aria-label="Duel caveats">
+  <details class="duel-notes" id="duel-caveats">
+    <summary>Day notes</summary>
     <p><strong>Weekday mapping needs confirmation.</strong> Day 1 is shown here as Monday through Day 6 as Saturday. That mapping is marked “to confirm” in the source.</p>
     <p><strong>Day change.</strong> The FAQ says the duel day changes at 00:00 UTC according to a player wiki. Check the in-game timer.</p>
     <p><strong>Points can vary.</strong> The AvA notes say these values can change with each player’s research. Treat the tables as a guide.</p>
-  </aside>
+  </details>
 
   {% for day in days %}
   <article class="day-block duel-panel {% if today_number == day.number %}is-today{% endif %}" data-home-day="{{ day.number }}" {% if today_number != day.number %}hidden{% endif %}>
@@ -49,7 +50,7 @@
         <h3 class="duel-day">Day {{ day.number }}</h3>
         <a class="duel-info" href="#duel-caveats" aria-label="Points and day notes">!</a>
       </div>
-      <p class="duel-meta" data-home-day-label>Day {{ day.number }} · {{ day.weekday }} · provisional today</p>
+      <p class="duel-meta" data-home-day-label>{{ day.weekday }} · provisional today</p>
       <p class="duel-theme">{{ day.theme }}</p>
       <table class="duel-task-table">
         <caption>Tasks and points for Day {{ day.number }}</caption>
@@ -71,35 +72,26 @@
 
     {% if day.number == 5 %}
     <h3 class="duel-subhead">Train 1 soldier</h3>
-    <table class="duel-task-table">
-      <caption>Training points by soldier level</caption>
-      <thead>
-        <tr>
-          <th scope="col">Level</th>
-          <th scope="col" class="num">Points</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for row in train %}
-        <tr>
-          <td>Level {{ row.level }}</td>
-          <td class="num duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <ul class="duel-level-grid">
+      {% for row in train %}
+      <li>
+        <span>Lv {{ row.level }}</span>
+        <strong>{{ row.points }}</strong>
+      </li>
+      {% endfor %}
+    </ul>
     {% endif %}
 
     {% if day.number == 6 %}
     <h3 class="duel-subhead">Points per soldier</h3>
     <div class="table-wrap">
-      <table class="combat-table">
-        <caption>Combat points by soldier level. Swipe sideways if a column is cut off.</caption>
+      <table class="combat-table duel-combat-compact">
+        <caption>Combat points by soldier level</caption>
         <thead>
           <tr>
-            <th scope="col">Level</th>
-            <th scope="col" class="num">Defeated<br><span class="th-sub">specific match</span></th>
-            <th scope="col" class="num">Defeated<br><span class="th-sub">other</span></th>
+            <th scope="col">Lv</th>
+            <th scope="col" class="num">Match</th>
+            <th scope="col" class="num">Other</th>
             <th scope="col" class="num">Lost</th>
           </tr>
         </thead>
@@ -115,6 +107,7 @@
         </tbody>
       </table>
     </div>
+    <p class="duel-combat-hint">Match: defeated soldier from the specific match. Other: any other defeated soldier.</p>
     {% endif %}
     </div>
   </article>

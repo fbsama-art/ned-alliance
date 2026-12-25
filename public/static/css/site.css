@@ -283,6 +283,87 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
 .home-duel .table-wrap + h3 { margin-top: 22px; }
 .home-duel .rest p { color: var(--muted); margin-bottom: 0; }
 
+.home-duel .section-head { margin-bottom: 10px; }
+.home-duel .section-head p { margin-top: 4px; }
+
+.duel-notes {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg-elev);
+}
+
+.duel-notes summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.duel-notes p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.home-duel .duel-bar { padding: 8px 12px; }
+.home-duel .duel-bar-title { font-size: 1rem; }
+.home-duel .duel-body { padding: 8px 10px 10px; }
+.home-duel .duel-dayline { min-height: 30px; margin: 0; }
+.home-duel .duel-theme { margin-bottom: 6px; }
+.home-duel .duel-task-table { border-spacing: 0 3px; }
+.home-duel .duel-task-table td { padding: 6px 10px; }
+.home-duel .duel-subhead { margin: 10px 2px 6px; }
+
+.duel-level-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.duel-level-grid li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #d5e0ea;
+  color: #243140;
+}
+
+.duel-level-grid li:nth-child(odd) { background: #a9bbcd; }
+
+.duel-level-grid span {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.duel-level-grid strong {
+  color: #3f8f16;
+  font-size: 0.95rem;
+}
+
+.duel-combat-compact caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.duel-combat-compact th,
+.duel-combat-compact td { padding: 5px 6px; }
+
+.duel-combat-hint {
+  margin: 6px 2px 0;
+  color: #3c4b5c;
+  font-size: 0.82rem;
+}
+
 .home-sanctuary {
   margin: 0 0 40px;
   scroll-margin-top: calc(var(--header) + 16px);
@@ -1110,6 +1191,10 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   .day-block.duel-panel { padding: 0; }
   .duel-body { padding: 12px 10px 14px; }
   .duel-task-table td { padding: 9px 10px; }
+  .home-duel .duel-body { padding: 8px; }
+  .home-duel .duel-task-table td { padding: 6px 8px; }
+  .duel-level-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .duel-level-grid li { padding: 5px 4px; }
   th, td { padding: 10px; }
   table { font-size: 0.92rem; }
   .combat-table th,

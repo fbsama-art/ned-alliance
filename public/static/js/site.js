@@ -111,6 +111,13 @@ function showHomeDuelDay() {
 }
 showHomeDuelDay();
 
+document.querySelectorAll('.home-duel .duel-info[href="#duel-caveats"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    const notes = document.querySelector("#duel-caveats");
+    if (notes && notes.tagName === "DETAILS") notes.open = true;
+  });
+});
+
 const dayNumber = utcDuelDay();
 document.querySelectorAll("[data-day]").forEach((node) => {
   if (!node.closest(".day-jump") && !node.classList.contains("day-block")) return;
