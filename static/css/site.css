@@ -315,6 +315,10 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
   border-color: #fff;
 }
 
+.sanctuary-choice .sanctuary-result {
+  margin: 0 0 12px;
+}
+
 .sanctuary-result {
   margin: 0 0 18px;
   padding: 18px 18px 8px;

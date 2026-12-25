@@ -277,12 +277,16 @@ pub struct SanctuaryRow {
     pub note: &'static str,
 }
 
-pub struct SanctuaryChoice {
-    pub current: u8,
-    pub next_level: u8,
+pub struct SanctuaryStep {
+    pub level: u8,
     pub buildings: Vec<&'static str>,
     pub stars_label: String,
     pub note: &'static str,
+}
+
+pub struct SanctuaryChoice {
+    pub current: u8,
+    pub later: Vec<SanctuaryStep>,
     pub has_next: bool,
 }
 
@@ -294,26 +298,33 @@ fn sanctuary_buildings(buildings: &'static str) -> Vec<&'static str> {
     }
 }
 
+fn sanctuary_stars_label(stars: &str) -> String {
+    if stars.is_empty() || stars == "—" {
+        "Clinic stars: none listed".to_string()
+    } else {
+        format!("Clinic stars: {stars}")
+    }
+}
+
 fn sanctuary_choices() -> Vec<SanctuaryChoice> {
     SANCTUARY
         .iter()
         .enumerate()
         .map(|(index, row)| {
-            let next = SANCTUARY.get(index + 1);
-            let stars = next.map(|item| item.stars).unwrap_or("");
+            let later = SANCTUARY
+                .iter()
+                .skip(index + 1)
+                .map(|item| SanctuaryStep {
+                    level: item.level,
+                    buildings: sanctuary_buildings(item.buildings),
+                    stars_label: sanctuary_stars_label(item.stars),
+                    note: item.note,
+                })
+                .collect::<Vec<_>>();
             SanctuaryChoice {
                 current: row.level,
-                next_level: next.map(|item| item.level).unwrap_or(0),
-                buildings: next
-                    .map(|item| sanctuary_buildings(item.buildings))
-                    .unwrap_or_default(),
-                stars_label: if stars.is_empty() || stars == "—" {
-                    "Clinic stars: none listed".to_string()
-                } else {
-                    format!("Clinic stars: {stars}")
-                },
-                note: next.map(|item| item.note).unwrap_or(""),
-                has_next: next.is_some(),
+                has_next: !later.is_empty(),
+                later,
             }
         })
         .collect()
