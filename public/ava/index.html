@@ -13,7 +13,7 @@
   <title>Alliance Duel · NED</title>
   <link rel="icon" href="/static/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/static/ned-logo.png">
-  <link rel="stylesheet" href="/static/css/site.css?v=duel-compact">
+  <link rel="stylesheet" href="/static/css/site.css?v=duel-page">
   
 </head>
 <body>
@@ -52,11 +52,12 @@
     <p class="lede">Tasks and points recorded from alliance duel screenshots. Use them to decide what to spend today, then confirm the live values in game.</p>
   </header>
 
-  <aside class="caveat-stack" id="duel-caveats" aria-label="Source caveats">
+  <details class="duel-notes" id="duel-caveats">
+    <summary>Day notes</summary>
     <p><strong>Points can vary.</strong> The AvA notes say these values can change with each player’s research. The FAQ lists some of the same totals as if they were fixed. Treat the tables as a guide.</p>
     <p><strong>Weekday mapping needs confirmation.</strong> Day 1 is shown here as Monday through Day 6 as Saturday, matching the uploaded notes. That mapping is marked “to confirm” in the source.</p>
     <p><strong>Day change.</strong> The FAQ says the duel day changes at 00:00 UTC according to a player wiki. Check the in-game timer.</p>
-  </aside>
+  </details>
 
   <nav class="day-jump" aria-label="Duel days">
     
@@ -103,7 +104,7 @@
         <h2 class="duel-day">Day 1</h2>
         <a class="duel-info" href="#duel-caveats" aria-label="Points and day notes">!</a>
       </div>
-      <p class="duel-meta" data-day-label>Day 1 · Monday</p>
+      <p class="duel-meta" data-day-label>Monday</p>
       <p class="duel-theme">Raven and resources</p>
       <table class="duel-task-table">
         <caption>Tasks and points for Day 1</caption>
@@ -183,7 +184,7 @@
         <h2 class="duel-day">Day 2</h2>
         <a class="duel-info" href="#duel-caveats" aria-label="Points and day notes">!</a>
       </div>
-      <p class="duel-meta" data-day-label>Day 2 · Tuesday</p>
+      <p class="duel-meta" data-day-label>Tuesday</p>
       <p class="duel-theme">Construction and operations</p>
       <table class="duel-task-table">
         <caption>Tasks and points for Day 2</caption>
@@ -243,7 +244,7 @@
         <h2 class="duel-day">Day 3</h2>
         <a class="duel-info" href="#duel-caveats" aria-label="Points and day notes">!</a>
       </div>
-      <p class="duel-meta" data-day-label>Day 3 · Wednesday</p>
+      <p class="duel-meta" data-day-label>Wednesday</p>
       <p class="duel-theme">Research and equipment</p>
       <table class="duel-task-table">
         <caption>Tasks and points for Day 3</caption>
@@ -333,7 +334,7 @@
         <h2 class="duel-day">Day 4</h2>
         <a class="duel-info" href="#duel-caveats" aria-label="Points and day notes">!</a>
       </div>
-      <p class="duel-meta" data-day-label>Day 4 · Thursday</p>
+      <p class="duel-meta" data-day-label>Thursday</p>
       <p class="duel-theme">Heroes</p>
       <table class="duel-task-table">
         <caption>Tasks and points for Day 4</caption>
@@ -398,7 +399,7 @@
         <h2 class="duel-day">Day 5</h2>
         <a class="duel-info" href="#duel-caveats" aria-label="Points and day notes">!</a>
       </div>
-      <p class="duel-meta" data-day-label>Day 5 · Friday · provisional today</p>
+      <p class="duel-meta" data-day-label>Friday · provisional today</p>
       <p class="duel-theme">Training</p>
       <table class="duel-task-table">
         <caption>Tasks and points for Day 5</caption>
@@ -450,68 +451,59 @@
 
     
     <h3 class="duel-subhead">Train 1 soldier</h3>
-    <table class="duel-task-table">
-      <caption>Training points by soldier level</caption>
-      <thead>
-        <tr>
-          <th scope="col">Level</th>
-          <th scope="col" class="num">Points</th>
-        </tr>
-      </thead>
-      <tbody>
-        
-        <tr>
-          <td>Level 1</td>
-          <td class="num duel-score"><span>46</span><span class="duel-coin" aria-hidden="true"></span></td>
-        </tr>
-        
-        <tr>
-          <td>Level 2</td>
-          <td class="num duel-score"><span>69</span><span class="duel-coin" aria-hidden="true"></span></td>
-        </tr>
-        
-        <tr>
-          <td>Level 3</td>
-          <td class="num duel-score"><span>92</span><span class="duel-coin" aria-hidden="true"></span></td>
-        </tr>
-        
-        <tr>
-          <td>Level 4</td>
-          <td class="num duel-score"><span>115</span><span class="duel-coin" aria-hidden="true"></span></td>
-        </tr>
-        
-        <tr>
-          <td>Level 5</td>
-          <td class="num duel-score"><span>138</span><span class="duel-coin" aria-hidden="true"></span></td>
-        </tr>
-        
-        <tr>
-          <td>Level 6</td>
-          <td class="num duel-score"><span>161</span><span class="duel-coin" aria-hidden="true"></span></td>
-        </tr>
-        
-        <tr>
-          <td>Level 7</td>
-          <td class="num duel-score"><span>184</span><span class="duel-coin" aria-hidden="true"></span></td>
-        </tr>
-        
-        <tr>
-          <td>Level 8</td>
-          <td class="num duel-score"><span>207</span><span class="duel-coin" aria-hidden="true"></span></td>
-        </tr>
-        
-        <tr>
-          <td>Level 9</td>
-          <td class="num duel-score"><span>230</span><span class="duel-coin" aria-hidden="true"></span></td>
-        </tr>
-        
-        <tr>
-          <td>Level 10</td>
-          <td class="num duel-score"><span>253</span><span class="duel-coin" aria-hidden="true"></span></td>
-        </tr>
-        
-      </tbody>
-    </table>
+    <ul class="duel-level-grid">
+      
+      <li>
+        <span>Lv 1</span>
+        <strong>46</strong>
+      </li>
+      
+      <li>
+        <span>Lv 2</span>
+        <strong>69</strong>
+      </li>
+      
+      <li>
+        <span>Lv 3</span>
+        <strong>92</strong>
+      </li>
+      
+      <li>
+        <span>Lv 4</span>
+        <strong>115</strong>
+      </li>
+      
+      <li>
+        <span>Lv 5</span>
+        <strong>138</strong>
+      </li>
+      
+      <li>
+        <span>Lv 6</span>
+        <strong>161</strong>
+      </li>
+      
+      <li>
+        <span>Lv 7</span>
+        <strong>184</strong>
+      </li>
+      
+      <li>
+        <span>Lv 8</span>
+        <strong>207</strong>
+      </li>
+      
+      <li>
+        <span>Lv 9</span>
+        <strong>230</strong>
+      </li>
+      
+      <li>
+        <span>Lv 10</span>
+        <strong>253</strong>
+      </li>
+      
+    </ul>
     
 
     
@@ -527,7 +519,7 @@
         <h2 class="duel-day">Day 6</h2>
         <a class="duel-info" href="#duel-caveats" aria-label="Points and day notes">!</a>
       </div>
-      <p class="duel-meta" data-day-label>Day 6 · Saturday</p>
+      <p class="duel-meta" data-day-label>Saturday</p>
       <p class="duel-theme">Combat</p>
       <table class="duel-task-table">
         <caption>Tasks and points for Day 6</caption>
@@ -582,13 +574,13 @@
     
     <h3 class="duel-subhead">Points per soldier</h3>
     <div class="table-wrap">
-      <table class="combat-table">
-        <caption>Combat points by soldier level. Swipe sideways if a column is cut off.</caption>
+      <table class="combat-table duel-combat-compact">
+        <caption>Combat points by soldier level</caption>
         <thead>
           <tr>
-            <th scope="col">Level</th>
-            <th scope="col" class="num">Defeated<br><span class="th-sub">specific match</span></th>
-            <th scope="col" class="num">Defeated<br><span class="th-sub">other</span></th>
+            <th scope="col">Lv</th>
+            <th scope="col" class="num">Match</th>
+            <th scope="col" class="num">Other</th>
             <th scope="col" class="num">Lost</th>
           </tr>
         </thead>
@@ -667,6 +659,7 @@
         </tbody>
       </table>
     </div>
+    <p class="duel-combat-hint">Match: defeated soldier from the specific match. Other: any other defeated soldier.</p>
     
     </div>
   </section>
@@ -699,6 +692,6 @@
       <p>Guide pages for alliance players. Confirm changing rules in game. Live tracker data is not on this site yet.</p>
     </div>
   </footer>
-  <script src="/static/js/site.js?v=duel-compact" defer></script>
+  <script src="/static/js/site.js?v=duel-page" defer></script>
 </body>
 </html>

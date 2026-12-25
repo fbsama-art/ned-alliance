@@ -303,14 +303,18 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
   color: var(--muted);
 }
 
-.home-duel .duel-bar { padding: 8px 12px; }
-.home-duel .duel-bar-title { font-size: 1rem; }
-.home-duel .duel-body { padding: 8px 10px 10px; }
-.home-duel .duel-dayline { min-height: 30px; margin: 0; }
-.home-duel .duel-theme { margin-bottom: 6px; }
-.home-duel .duel-task-table { border-spacing: 0 3px; }
-.home-duel .duel-task-table td { padding: 6px 10px; }
-.home-duel .duel-subhead { margin: 10px 2px 6px; }
+.duel-panel .duel-bar { padding: 8px 12px; }
+.duel-panel .duel-bar-title { font-size: 1rem; }
+.duel-panel .duel-body { padding: 8px 10px 10px; }
+.duel-panel .duel-dayline { min-height: 30px; margin: 0; }
+.duel-panel .duel-theme { margin-bottom: 6px; }
+.duel-panel .duel-task-table { border-spacing: 0 3px; }
+.duel-panel .duel-task-table td { padding: 6px 10px; }
+.duel-panel .duel-subhead { margin: 10px 2px 6px; }
+
+.page .duel-notes { margin-top: 16px; }
+.page section.duel-panel,
+.page .day-block.duel-panel { margin-top: 12px; }
 
 .duel-level-grid {
   display: grid;
@@ -947,8 +951,8 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
   margin-bottom: 0;
 }
 
-.home-duel .duel-panel h3.duel-subhead {
-  margin: 16px 2px 8px;
+.duel-panel h3.duel-subhead {
+  margin: 10px 2px 6px;
 }
 
 .table-wrap {
@@ -1191,8 +1195,8 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   .day-block.duel-panel { padding: 0; }
   .duel-body { padding: 12px 10px 14px; }
   .duel-task-table td { padding: 9px 10px; }
-  .home-duel .duel-body { padding: 8px; }
-  .home-duel .duel-task-table td { padding: 6px 8px; }
+  .duel-panel .duel-body { padding: 8px; }
+  .duel-panel .duel-task-table td { padding: 6px 8px; }
   .duel-level-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
   .duel-level-grid li { padding: 5px 4px; }
   th, td { padding: 10px; }
