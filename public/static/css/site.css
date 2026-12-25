@@ -347,6 +347,13 @@ h3 { font-size: 1.15rem; margin: 22px 0 10px; }
   font-size: 0.95rem;
 }
 
+.duel-chest-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.duel-chest-grid strong { font-size: 0.82rem; }
+.duel-panel .duel-chest-grid + .duel-task-table { margin-top: 8px; }
+
 .duel-combat-compact caption {
   position: absolute;
   width: 1px;
@@ -1199,6 +1206,8 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   .duel-panel .duel-task-table td { padding: 6px 8px; }
   .duel-level-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
   .duel-level-grid li { padding: 5px 4px; }
+  .duel-chest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .duel-chest-grid strong { font-size: 0.9rem; }
   th, td { padding: 10px; }
   table { font-size: 0.92rem; }
   .combat-table th,

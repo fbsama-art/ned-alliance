@@ -36,6 +36,17 @@
       </div>
       <p class="duel-meta" data-day-label>{{ day.weekday }}{% if day.is_today %} · provisional today{% endif %}</p>
       <p class="duel-theme">{{ day.theme }}</p>
+    {% if day.number == 3 %}
+    <h3 class="duel-subhead">Open 1 Raven Gear Chest</h3>
+    <ul class="duel-level-grid duel-chest-grid">
+      {% for row in chests %}
+      <li>
+        <span>Lv {{ row.level }}</span>
+        <strong>{{ row.points }}</strong>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
       <table class="duel-task-table">
         <caption>Tasks and points for Day {{ day.number }}</caption>
         <thead>
@@ -46,10 +57,12 @@
         </thead>
         <tbody>
           {% for row in day.tasks %}
+          {% if !row.is_raven_chest() %}
           <tr>
             <td>{{ row.task }}</td>
             <td class="num duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></td>
           </tr>
+          {% endif %}
           {% endfor %}
         </tbody>
       </table>

@@ -61,6 +61,7 @@ fn home_template() -> HomeTemplate {
         days: DUEL_DAYS,
         train: TRAIN_SOLDIER,
         combat: COMBAT_SOLDIER,
+        chests: RAVEN_CHESTS,
         sanctuary: sanctuary_choices(),
     }
 }
@@ -76,6 +77,7 @@ pub async fn ava() -> Response {
         days: duel_day_views(),
         train: TRAIN_SOLDIER,
         combat: COMBAT_SOLDIER,
+        chests: RAVEN_CHESTS,
     })
 }
 
@@ -172,6 +174,7 @@ struct HomeTemplate {
     days: &'static [DuelDay],
     train: &'static [TrainRow],
     combat: &'static [CombatRow],
+    chests: &'static [TrainRow],
     sanctuary: Vec<SanctuaryChoice>,
 }
 
@@ -183,6 +186,7 @@ struct AvaTemplate {
     days: Vec<DuelDayView>,
     train: &'static [TrainRow],
     combat: &'static [CombatRow],
+    chests: &'static [TrainRow],
 }
 
 #[derive(Template)]
@@ -219,6 +223,12 @@ pub struct TodayBrief {
 pub struct TaskRow {
     pub task: &'static str,
     pub points: &'static str,
+}
+
+impl TaskRow {
+    pub fn is_raven_chest(&self) -> bool {
+        self.task.starts_with("Open 1 Raven Gear Chest")
+    }
 }
 
 pub struct DuelDay {
@@ -450,6 +460,37 @@ const DUEL_DAYS: &[DuelDay] = &[
             TaskRow { task: "Use 1 min of healing speedup", points: "125" },
             TaskRow { task: "Buy a pack containing diamonds (per diamond)", points: "30" },
         ],
+    },
+];
+
+const RAVEN_CHESTS: &[TrainRow] = &[
+    TrainRow {
+        level: 7,
+        points: "1,620,000",
+    },
+    TrainRow {
+        level: 6,
+        points: "540,000",
+    },
+    TrainRow {
+        level: 5,
+        points: "180,000",
+    },
+    TrainRow {
+        level: 4,
+        points: "60,000",
+    },
+    TrainRow {
+        level: 3,
+        points: "20,000",
+    },
+    TrainRow {
+        level: 2,
+        points: "6,600",
+    },
+    TrainRow {
+        level: 1,
+        points: "2,200",
     },
 ];
 
@@ -945,6 +986,7 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             days: duel_day_views(),
             train: TRAIN_SOLDIER,
             combat: COMBAT_SOLDIER,
+            chests: RAVEN_CHESTS,
         })?,
     )?;
     write_page(
