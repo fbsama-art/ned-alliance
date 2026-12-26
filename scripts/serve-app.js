@@ -5,9 +5,12 @@ import { GET as adminGet, POST as adminPost } from "../api/admin.js";
 import { GET as rankingsGet } from "../api/rankings.js";
 import { GET as rosterGet } from "../api/roster.js";
 import { GET as imageGet } from "../api/tracker-image.js";
+import { GET as refreshGet } from "../api/tracker-refresh.js";
+import { refreshTrackerSnapshot } from "../lib/tracker-refresh.js";
 
 const root = join(process.cwd(), "public");
 const port = Number(process.env.PORT || 4173);
+const HOUR_MS = 60 * 60 * 1000;
 
 const types = {
   ".css": "text/css; charset=utf-8",
@@ -75,6 +78,16 @@ async function writeWebResponse(response, web) {
   response.end(body);
 }
 
+async function runRefresh(label) {
+  try {
+    const result = await refreshTrackerSnapshot();
+    console.log(`tracker refresh (${label}): ${result.reason}`);
+  } catch (error) {
+    console.error(`tracker refresh (${label}) failed`);
+    console.error(error);
+  }
+}
+
 const server = createServer(async (request, response) => {
   try {
     const path = (request.url || "/").split("?")[0];
@@ -92,6 +105,10 @@ const server = createServer(async (request, response) => {
       await writeWebResponse(response, await rosterGet(await toWebRequest(request)));
       return;
     }
+    if (path === "/api/tracker-refresh") {
+      await writeWebResponse(response, await refreshGet(await toWebRequest(request)));
+      return;
+    }
     if (path === "/tracker-image" || path === "/api/tracker-image") {
       await writeWebResponse(response, await imageGet(await toWebRequest(request)));
       return;
@@ -106,4 +123,8 @@ const server = createServer(async (request, response) => {
 
 server.listen(port, "127.0.0.1", () => {
   console.log(`NED site listening on http://127.0.0.1:${port}`);
+  void runRefresh("startup");
+  setInterval(() => {
+    void runRefresh("hourly");
+  }, HOUR_MS);
 });

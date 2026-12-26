@@ -21,15 +21,15 @@
     <dl class="stat-grid hero-stats">
       <div>
         <dt>Leader</dt>
-        <dd>{{ alliance.leader }}</dd>
+        <dd data-home-leader>{{ alliance.leader }}</dd>
       </div>
       <div>
         <dt>Power</dt>
-        <dd>{{ alliance.power }}</dd>
+        <dd data-home-power>{{ alliance.power }}</dd>
       </div>
       <div>
         <dt>Members</dt>
-        <dd>{{ alliance.members }}</dd>
+        <dd data-home-members>{{ alliance.members }}</dd>
       </div>
     </dl>
     {% if alliance.note != "" -%}

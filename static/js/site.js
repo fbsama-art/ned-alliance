@@ -242,14 +242,21 @@ function renderRoster(roster) {
   bindMemberSearch();
 }
 
-async function loadLiveRoster() {
+async function loadSavedRoster() {
   const page = document.querySelector("[data-members-page]");
-  if (!page) return;
+  const homeLeader = document.querySelector("[data-home-leader]");
+  const homePower = document.querySelector("[data-home-power]");
+  const homeMembers = document.querySelector("[data-home-members]");
+  if (!page && !homeLeader && !homePower && !homeMembers) return;
   try {
     const response = await fetch("/api/roster", { credentials: "same-origin" });
     if (!response.ok) return;
     const roster = await response.json();
-    if (!roster || !roster.live || !Array.isArray(roster.rows) || !roster.rows.length) return;
+    if (!roster || !roster.live) return;
+    if (homeLeader) homeLeader.textContent = roster.leader || homeLeader.textContent;
+    if (homePower) homePower.textContent = roster.power || homePower.textContent;
+    if (homeMembers) homeMembers.textContent = roster.members || homeMembers.textContent;
+    if (!page || !Array.isArray(roster.rows) || !roster.rows.length) return;
     const lede = document.querySelector("[data-members-lede]");
     const leader = document.querySelector("[data-members-leader]");
     const power = document.querySelector("[data-members-power]");
@@ -265,12 +272,12 @@ async function loadLiveRoster() {
     page.setAttribute("data-roster-live", "1");
     renderRoster(roster);
   } catch (_err) {
-    // Keep the page already rendered when the tracker route is unavailable.
+    // Keep the page already rendered when the saved roster route is unavailable.
   }
 }
 
 bindMemberSearch();
-loadLiveRoster();
+loadSavedRoster();
 
 const toggles = [...document.querySelectorAll(".nav-toggle")];
 const nav = document.querySelector("#site-nav");

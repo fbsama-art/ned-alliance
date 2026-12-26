@@ -3,8 +3,9 @@
   "private": true,
   "description": "Public English guide site for the NED alliance",
   "scripts": {
-    "build": "node scripts/build-static.js && node scripts/migrate.mjs",
-    "dev": "node scripts/serve-app.js"
+    "build": "node scripts/build-static.js && node scripts/migrate.mjs && node scripts/refresh-tracker.mjs",
+    "dev": "node scripts/serve-app.js",
+    "refresh-tracker": "node scripts/refresh-tracker.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
