@@ -1,16 +1,17 @@
 {% extends "layout.html" %}
 {% block content %}
-<article class="page page-members">
+<article class="page page-members" data-members-page data-roster-live="{% if roster.live %}1{% else %}0{% endif %}">
   <header class="page-hero page-hero-members">
     <p class="eyebrow">Alliance snapshot</p>
     <h1>Members</h1>
     {% if roster.live %}
-    <p class="lede">{{ roster.members }} · Leader {{ roster.leader }} · Server 315. Open a name for the squads the tracker last recorded.</p>
+    <p class="lede" data-members-lede>{{ roster.members }} · Leader {{ roster.leader }} · Server 315. Open a name for the squads the tracker last recorded.</p>
     {% else %}
-    <p class="lede">Public alliance totals from the NED notes, dated 24 December 2026. A live roster is not on this page.</p>
+    <p class="lede" data-members-lede>Public alliance totals from the NED notes, dated 24 December 2026. A live roster is not on this page.</p>
     {% endif %}
   </header>
 
+  <div data-members-roster>
   {% if roster.live %}
   <section class="member-roster" aria-labelledby="roster-heading">
     <h2 id="roster-heading" class="visually-hidden">Roster</h2>
@@ -122,6 +123,7 @@
     </div>
   </section>
   {% endif %}
+  </div>
 
   <dl class="stat-grid">
     <div>
@@ -134,7 +136,7 @@
     </div>
     <div>
       <dt>Leader</dt>
-      <dd>{{ roster.leader }}</dd>
+      <dd data-members-leader>{{ roster.leader }}</dd>
     </div>
     <div>
       <dt>Language</dt>
@@ -142,14 +144,14 @@
     </div>
     <div>
       <dt>Power</dt>
-      <dd>{{ roster.power }}</dd>
+      <dd data-members-power>{{ roster.power }}</dd>
     </div>
     <div>
       <dt>Members</dt>
-      <dd>{{ roster.members }}</dd>
+      <dd data-members-count>{{ roster.members }}</dd>
     </div>
   </dl>
-  <p class="caveat">{{ roster.note }}</p>
+  <p class="caveat" data-members-note>{{ roster.note }}</p>
 
   <section class="note-panel">
     <h2>What is not published here</h2>

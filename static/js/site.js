@@ -1,8 +1,10 @@
-const memberSearch = document.querySelector("[data-member-search]");
-if (memberSearch) {
-  const cards = [...document.querySelectorAll("[data-member-card]")];
+function bindMemberSearch() {
+  const memberSearch = document.querySelector("[data-member-search]");
+  if (!memberSearch || memberSearch.dataset.bound === "1") return;
+  memberSearch.dataset.bound = "1";
   const empty = document.querySelector("[data-member-empty]");
   const apply = () => {
+    const cards = [...document.querySelectorAll("[data-member-card]")];
     const query = memberSearch.value.trim().toLowerCase();
     let shown = 0;
     cards.forEach((card) => {
@@ -15,6 +17,227 @@ if (memberSearch) {
   };
   memberSearch.addEventListener("input", apply);
 }
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function renderMemberCard(member) {
+  const card = document.createElement("details");
+  card.className = "member-card";
+  card.setAttribute("data-member-card", "");
+  card.setAttribute("data-search", member.search || "");
+
+  const summary = document.createElement("summary");
+  const face = el("span", "member-face");
+  if (member.avatar) {
+    const avatar = document.createElement("img");
+    avatar.className = "member-avatar";
+    avatar.src = member.avatar;
+    avatar.alt = "";
+    avatar.width = 40;
+    avatar.height = 40;
+    avatar.loading = "lazy";
+    face.append(avatar);
+  } else {
+    face.append(el("span", "member-avatar is-letter", member.initial || "?"));
+  }
+  if (member.frame) {
+    const frame = document.createElement("img");
+    frame.className = "member-frame";
+    frame.src = member.frame;
+    frame.alt = "";
+    frame.width = 48;
+    frame.height = 48;
+    frame.loading = "lazy";
+    face.append(frame);
+  }
+  summary.append(
+    face,
+    el("span", "member-rank", member.rank || "—"),
+    el("span", "member-name", member.name || "Unknown"),
+    el("span", "member-meta", `Sanctuary ${member.sanctuary || "—"}`),
+    el("span", "member-power", member.power || "—"),
+    el("span", "member-kills", `${member.kills || "—"} kills`),
+  );
+  card.append(summary);
+
+  const squads = Array.isArray(member.squads) ? member.squads : [];
+  if (!squads.length) {
+    card.append(el("p", "member-nosquad", "No squad recording is stored for this player."));
+    return card;
+  }
+
+  if (member.hasTopHero && member.topHero && member.topHero.hero) {
+    const top = member.topHero;
+    const wrap = el("div", "top-hero");
+    const heroFace = el("span", `hero-face is-big ${top.hero.quality || ""}`.trim());
+    if (top.hero.image) {
+      const image = document.createElement("img");
+      image.src = top.hero.image;
+      image.alt = "";
+      image.width = 64;
+      image.height = 64;
+      image.loading = "lazy";
+      heroFace.append(image);
+    } else {
+      heroFace.append(el("span", "hero-letter", top.hero.initial || "?"));
+    }
+    heroFace.append(el("span", "hero-lv", top.hero.level || "—"));
+    const copy = el("span", "top-hero-copy");
+    copy.append(
+      el("small", "", "Top hero"),
+      el("strong", "", top.hero.name || "Hero"),
+      el("span", "", top.detail || ""),
+    );
+    wrap.append(heroFace, copy);
+    card.append(wrap);
+  }
+
+  const list = el("ul", "squad-list");
+  squads.forEach((squad) => {
+    const item = el("li", "squad-card");
+    const head = el("header", "squad-top");
+    const power = el("span", "squad-power");
+    power.append(el("small", "", "Power"), el("b", "", squad.power || "—"));
+    head.append(
+      el("span", "squad-no", squad.number || ""),
+      el("span", "squad-title", squad.label || ""),
+      power,
+    );
+    item.append(head);
+
+    const heroes = Array.isArray(squad.heroes) ? squad.heroes : [];
+    if (!heroes.length) {
+      item.append(el("p", "", "No heroes recorded"));
+    } else {
+      const heroList = el("ul", "squad-heroes");
+      heroes.forEach((hero) => {
+        const row = document.createElement("li");
+        const heroFaceNode = el("span", `hero-face ${hero.quality || ""}`.trim());
+        if (hero.image) {
+          const image = document.createElement("img");
+          image.src = hero.image;
+          image.alt = "";
+          image.width = 52;
+          image.height = 52;
+          image.loading = "lazy";
+          heroFaceNode.append(image);
+        } else {
+          heroFaceNode.append(el("span", "hero-letter", hero.initial || "?"));
+        }
+        heroFaceNode.append(el("span", "hero-lv", hero.level || "—"));
+        if (hero.awaken) heroFaceNode.append(el("span", "hero-awaken", hero.awaken));
+        row.append(heroFaceNode, el("span", "hero-name", hero.name || "Hero"));
+        row.append(hero.stars ? el("span", "hero-stars", `★${hero.stars}`) : el("span", "hero-stars is-none", "·"));
+        heroList.append(row);
+      });
+      item.append(heroList);
+    }
+
+    const troops = el("div", "squad-troops");
+    troops.append(el("span", "squad-troops-label", "Troops"));
+    if (squad.hasLoad) {
+      const bar = el("span", "squad-bar");
+      bar.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("i");
+      fill.style.width = `${squad.troopPct || 0}%`;
+      bar.append(fill);
+      troops.append(bar);
+    }
+    troops.append(el("span", "squad-troops-value", squad.troopText || "—"));
+    item.append(troops);
+
+    const troopRows = Array.isArray(squad.troops) ? squad.troops : [];
+    if (troopRows.length) {
+      const troopList = el("ul", "troop-list");
+      troopRows.forEach((troop) => {
+        const chip = document.createElement("li");
+        chip.className = "troop-chip";
+        const troopFace = el("span", "troop-face");
+        const image = document.createElement("img");
+        image.src = troop.image;
+        image.alt = "";
+        image.width = 36;
+        image.height = 36;
+        image.loading = "lazy";
+        troopFace.append(image, el("span", "troop-tier", `T${troop.tier}`));
+        chip.append(troopFace, el("span", "", troop.count || ""));
+        troopList.append(chip);
+      });
+      item.append(troopList);
+    }
+
+    item.append(el("p", "squad-seen", `Seen ${squad.seen || "date unknown"}`));
+    list.append(item);
+  });
+  card.append(list);
+  return card;
+}
+
+function renderRoster(roster) {
+  const slot = document.querySelector("[data-members-roster]");
+  if (!slot) return;
+  const section = document.createElement("section");
+  section.className = "member-roster";
+  section.setAttribute("aria-labelledby", "roster-heading");
+
+  const heading = el("h2", "visually-hidden", "Roster");
+  heading.id = "roster-heading";
+
+  const label = el("label", "member-search");
+  label.append(el("span", "", "Find a member"));
+  const input = document.createElement("input");
+  input.type = "search";
+  input.setAttribute("data-member-search", "");
+  input.placeholder = "Name, rank, or Sanctuary";
+  input.autocomplete = "off";
+  label.append(input);
+
+  const empty = el("p", "member-empty", "No member matches that search.");
+  empty.setAttribute("data-member-empty", "");
+  empty.hidden = true;
+
+  const list = el("div", "member-list");
+  (roster.rows || []).forEach((member) => list.append(renderMemberCard(member)));
+
+  section.append(heading, label, empty, list);
+  slot.replaceChildren(section);
+  bindMemberSearch();
+}
+
+async function loadLiveRoster() {
+  const page = document.querySelector("[data-members-page]");
+  if (!page) return;
+  try {
+    const response = await fetch("/api/roster", { credentials: "same-origin" });
+    if (!response.ok) return;
+    const roster = await response.json();
+    if (!roster || !roster.live || !Array.isArray(roster.rows) || !roster.rows.length) return;
+    const lede = document.querySelector("[data-members-lede]");
+    const leader = document.querySelector("[data-members-leader]");
+    const power = document.querySelector("[data-members-power]");
+    const count = document.querySelector("[data-members-count]");
+    const note = document.querySelector("[data-members-note]");
+    if (lede) {
+      lede.textContent = `${roster.members || ""} · Leader ${roster.leader || ""} · Server 315. Open a name for the squads the tracker last recorded.`;
+    }
+    if (leader) leader.textContent = roster.leader || "";
+    if (power) power.textContent = roster.power || "";
+    if (count) count.textContent = roster.members || "";
+    if (note) note.textContent = roster.note || "";
+    page.setAttribute("data-roster-live", "1");
+    renderRoster(roster);
+  } catch (_err) {
+    // Keep the page already rendered when the tracker route is unavailable.
+  }
+}
+
+bindMemberSearch();
+loadLiveRoster();
 
 const toggles = [...document.querySelectorAll(".nav-toggle")];
 const nav = document.querySelector("#site-nav");

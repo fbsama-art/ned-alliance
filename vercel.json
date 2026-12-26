@@ -12,6 +12,7 @@
     { "source": "/calendar", "destination": "/calendar/index.html" },
     { "source": "/codes", "destination": "/codes/index.html" },
     { "source": "/members", "destination": "/members/index.html" },
+    { "source": "/tracker-image", "destination": "/api/tracker-image" },
     { "source": "/sanctuary", "destination": "/sanctuary/index.html" },
     { "source": "/faq", "destination": "/faq/index.html" }
   ]
