@@ -204,7 +204,7 @@ if (todayCard) {
     }
     if (cta) {
       cta.textContent = "Open today’s tasks →";
-      cta.setAttribute("href", "/today");
+      cta.setAttribute("href", "#today-duel");
     }
   } else {
     const source = document.querySelector(`#today-data [data-day="${dayNumber}"]`);
@@ -214,7 +214,7 @@ if (todayCard) {
       if (detail) detail.textContent = source.getAttribute("data-blurb") || "";
       if (cta) {
         cta.textContent = "See today’s point table →";
-        cta.setAttribute("href", "/today");
+        cta.setAttribute("href", "#today-duel");
       }
     }
   }

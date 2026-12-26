@@ -30,7 +30,7 @@
     </dl>
     <p class="caveat">{{ alliance.note }}</p>
     <div class="hero-actions">
-      <a class="btn primary" href="/today">Today’s duel tasks</a>
+      <a class="btn primary" href="#today-duel">Today’s duel tasks</a>
       <a class="btn" href="#today-duel">Scroll down ↓</a>
       <a class="btn" href="/calendar">This week</a>
       <a class="btn" href="#sanctuary">Sanctuary buildings</a>
@@ -51,6 +51,17 @@
     <h2 id="today-duel-heading">Today’s Alliance Duel</h2>
     <p>Today’s tasks and points. The day follows the UTC date.</p>
   </div>
+  <section class="countdown" data-countdown aria-labelledby="countdown-heading">
+    <svg class="countdown-ring" viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+      <circle class="ring-value" cx="60" cy="60" r="52" data-countdown-ring></circle>
+    </svg>
+    <div class="countdown-copy">
+      <p class="eyebrow" id="countdown-heading">Until the duel day changes</p>
+      <strong data-countdown-label>--:--:--</strong>
+      <p>00:00 UTC. The ring empties as that reset gets closer.</p>
+    </div>
+  </section>
   <details class="duel-notes" id="duel-caveats">
     <summary>Day notes</summary>
     <p><strong>Weekday mapping needs confirmation.</strong> Day 1 is shown here as Monday through Day 6 as Saturday. That mapping is marked “to confirm” in the source.</p>

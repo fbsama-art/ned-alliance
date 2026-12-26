@@ -127,8 +127,6 @@
         
           <a href="/" aria-current="page">Home</a>
         
-          <a href="/today" >Today</a>
-        
           <a href="/calendar" >Calendar</a>
         
           <a href="/ava" >Duel</a>
@@ -169,7 +167,7 @@
     </dl>
     <p class="caveat">Tracker copy of the alliance card, updated 24 December 2026, 00:32 UTC. This is the stored reading, not a live lookup.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="/today">Today’s duel tasks</a>
+      <a class="btn primary" href="#today-duel">Today’s duel tasks</a>
       <a class="btn" href="#today-duel">Scroll down ↓</a>
       <a class="btn" href="/calendar">This week</a>
       <a class="btn" href="#sanctuary">Sanctuary buildings</a>
@@ -181,7 +179,7 @@
     <h2 id="today-heading" data-today-title>Combat</h2>
     <p data-today-detail>If the provisional weekday map holds, today is Day 6: UR Caravans, UR Covert Operations, speedups, and soldier combat points.</p>
     <p class="caveat">Weekday mapping for the duel still needs confirmation. The FAQ says the day may change at 00:00 UTC; check the in-game timer.</p>
-    <a class="text-link" href="/today" data-today-cta>See today’s point table →</a>
+    <a class="text-link" href="#today-duel" data-today-cta>See today’s point table →</a>
   </section>
 </section>
 
@@ -190,6 +188,17 @@
     <h2 id="today-duel-heading">Today’s Alliance Duel</h2>
     <p>Today’s tasks and points. The day follows the UTC date.</p>
   </div>
+  <section class="countdown" data-countdown aria-labelledby="countdown-heading">
+    <svg class="countdown-ring" viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+      <circle class="ring-value" cx="60" cy="60" r="52" data-countdown-ring></circle>
+    </svg>
+    <div class="countdown-copy">
+      <p class="eyebrow" id="countdown-heading">Until the duel day changes</p>
+      <strong data-countdown-label>--:--:--</strong>
+      <p>00:00 UTC. The ring empties as that reset gets closer.</p>
+    </div>
+  </section>
   <details class="duel-notes" id="duel-caveats">
     <summary>Day notes</summary>
     <p><strong>Weekday mapping needs confirmation.</strong> Day 1 is shown here as Monday through Day 6 as Saturday. That mapping is marked “to confirm” in the source.</p>
@@ -8785,6 +8794,6 @@
       <p>Guide pages for alliance players. Confirm changing rules in game. Member figures come from the tracker copy when the server key is configured. <a href="/members">Members</a></p>
     </div>
   </footer>
-  <script src="/static/js/site.js?v=header6" defer></script>
+  <script src="/static/js/site.js?v=home-today1" defer></script>
 </body>
 </html>

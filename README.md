@@ -33,8 +33,8 @@ npm run build
 
 | Path | Content |
 |---|---|
-| `/` | Alliance presentation, today’s duel tasks and point table, Sanctuary level picker for the next buildings, and links to the guides |
-| `/today` | Countdown to the next 00:00 UTC duel day change, then today’s task cards |
+| `/` | Alliance presentation, today’s duel countdown, day notes, task table, Sanctuary level picker for the next buildings, and links to the guides |
+| `/today` | Redirects to today’s Alliance Duel on the home page |
 | `/calendar` | Weekly duel and event calendar, with clocks converted to the visitor’s local time |
 | `/ava` | Weekday Alliance Duel themes and point tables |
 | `/events` | Alliance, kingdom, and solo events |
