@@ -70,6 +70,7 @@ async fn main() {
         .await
         .unwrap_or_else(|err| panic!("failed to bind {addr}: {err}"));
 
+    tracker::start_refresh_loop();
     tracing::info!("NED alliance site listening on http://{addr}");
     axum::serve(listener, app)
         .with_graceful_shutdown(shutdown_signal())
