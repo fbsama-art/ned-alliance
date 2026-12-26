@@ -29,7 +29,7 @@ body {
 .site-header,
 .site-header.is-scrolled {
   background:
-    url("/static/header-grain.png?v=1") repeat,
+    repeating-linear-gradient(118deg, transparent 0 11px, rgba(213, 226, 238, 0.055) 11px 12px),
     radial-gradient(900px 480px at 85% -40px, rgba(126, 154, 184, 0.16), transparent 58%),
     linear-gradient(180deg, #1a2129 0%, #161c22 100%);
   border-bottom: 1px solid transparent;
@@ -44,7 +44,7 @@ body {
 body:has(.hero) .site-header,
 body:has(.hero) .site-header.is-scrolled {
   background:
-    url("/static/header-grain.png?v=1") repeat,
+    repeating-linear-gradient(118deg, transparent 0 11px, rgba(255, 226, 196, 0.06) 11px 12px),
     radial-gradient(760px 280px at 12% 0%, rgba(196, 112, 62, 0.34), transparent 62%),
     radial-gradient(680px 240px at 88% 100%, rgba(92, 64, 48, 0.22), transparent 64%),
     linear-gradient(180deg, #241910 0%, #1c1511 100%);
@@ -1181,16 +1181,14 @@ select:focus {
   .site-header,
   .site-header.is-scrolled {
     background-color: #1a2129;
-    background-image: url("/static/header-grain.png?v=1");
-    background-repeat: repeat;
+    background-image: repeating-linear-gradient(118deg, transparent 0 11px, rgba(213, 226, 238, 0.055) 11px 12px);
     backdrop-filter: none;
   }
 
   body:has(.hero) .site-header,
   body:has(.hero) .site-header.is-scrolled {
     background-color: #241910;
-    background-image: url("/static/header-grain.png?v=1");
-    background-repeat: repeat;
+    background-image: repeating-linear-gradient(118deg, transparent 0 11px, rgba(255, 226, 196, 0.06) 11px 12px);
   }
 
   .site-nav {
