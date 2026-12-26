@@ -1055,8 +1055,36 @@ select:focus {
 
 .squad-seen { margin-top: 8px; }
 
-.era-countdown {
-  margin: 22px 0 28px;
+.era-list .guide-card > .era-card-countdown {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  max-width: calc(100% - 32px);
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  text-align: right;
+  pointer-events: none;
+}
+
+.era-card-countdown-kicker {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.era-card-countdown strong {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
 .countdown {

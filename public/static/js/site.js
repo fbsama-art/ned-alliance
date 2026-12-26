@@ -340,27 +340,8 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
   });
 });
 
-const eraCountdown = document.querySelector("[data-era-countdown]");
-if (eraCountdown) {
-  const start = Date.parse(eraCountdown.getAttribute("data-era-start") || "");
-  const end = Date.parse(eraCountdown.getAttribute("data-era-end") || "");
-  const heading = eraCountdown.querySelector("[data-era-countdown-heading]");
-  const label = eraCountdown.querySelector("[data-era-countdown-label]");
-  const ring = eraCountdown.querySelector("[data-era-countdown-ring]");
-  const startLabel = eraCountdown.querySelector("[data-era-start-label]");
-  const endLabel = eraCountdown.querySelector("[data-era-end-label]");
-  const circumference = 326.73;
-  const localTime = (value) => new Intl.DateTimeFormat("en-GB", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZoneName: "short",
-  }).format(new Date(value));
-  if (Number.isFinite(start) && startLabel) startLabel.textContent = localTime(start);
-  if (Number.isFinite(end) && endLabel) endLabel.textContent = localTime(end);
+const eraCards = document.querySelectorAll("[data-card-countdown]");
+if (eraCards.length) {
   const formatRemaining = (remaining) => {
     const days = Math.floor(remaining / 86400000);
     const hours = Math.floor((remaining % 86400000) / 3600000);
@@ -369,35 +350,39 @@ if (eraCountdown) {
     const clock = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
     return days > 0 ? `${days}d ${clock}` : clock;
   };
-  const setRing = (elapsed) => {
-    if (!ring) return;
-    const clamped = Math.min(1, Math.max(0, elapsed));
-    ring.style.strokeDashoffset = String(circumference * clamped);
-  };
-  const tickEra = () => {
-    if (!Number.isFinite(start) || !Number.isFinite(end)) return;
+  const tickCards = () => {
     const now = Date.now();
-    if (now < start) {
-      const remaining = start - now;
-      if (heading) heading.textContent = "Era of Revival starts in";
-      if (label) label.textContent = formatRemaining(remaining);
-      const windowMs = 2 * 86400000;
-      setRing(remaining >= windowMs ? 0 : 1 - remaining / windowMs);
-      return;
-    }
-    if (now < end) {
-      const remaining = end - now;
-      if (heading) heading.textContent = "Era of Revival ends in";
-      if (label) label.textContent = formatRemaining(remaining);
-      setRing((now - start) / (end - start));
-      return;
-    }
-    if (heading) heading.textContent = "Era of Revival is finished";
-    if (label) label.textContent = "Season 2 has started";
-    setRing(1);
+    eraCards.forEach((card) => {
+      const start = Date.parse(card.getAttribute("data-era-start") || "");
+      const end = Date.parse(card.getAttribute("data-era-end") || "");
+      const kicker = card.querySelector("[data-card-countdown-kicker]");
+      const label = card.querySelector("[data-card-countdown-label]");
+      if (!Number.isFinite(start) || !Number.isFinite(end) || !kicker || !label) return;
+      const kind = card.getAttribute("data-card-countdown");
+      if (kind === "revival") {
+        if (now < start) {
+          kicker.textContent = "Starts in";
+          label.textContent = formatRemaining(start - now);
+        } else if (now < end) {
+          kicker.textContent = "Ends in";
+          label.textContent = formatRemaining(end - now);
+        } else {
+          kicker.textContent = "Finished";
+          label.textContent = "Season 2 started";
+        }
+        return;
+      }
+      if (now < end) {
+        kicker.textContent = "Season 2 starts in";
+        label.textContent = formatRemaining(end - now);
+      } else {
+        kicker.textContent = "Season 2";
+        label.textContent = "Started";
+      }
+    });
   };
-  tickEra();
-  window.setInterval(tickEra, 1000);
+  tickCards();
+  window.setInterval(tickCards, 1000);
 }
 
 const countdown = document.querySelector("[data-countdown]");
