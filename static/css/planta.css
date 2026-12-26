@@ -29,13 +29,32 @@ body {
 .site-header,
 .site-header.is-scrolled {
   background:
-    repeating-linear-gradient(118deg, transparent 0 11px, rgba(255, 226, 196, 0.06) 11px 12px),
     radial-gradient(760px 280px at 12% 0%, rgba(196, 112, 62, 0.34), transparent 62%),
     radial-gradient(680px 240px at 88% 100%, rgba(92, 64, 48, 0.22), transparent 64%),
     linear-gradient(180deg, #241910 0%, #1c1511 100%);
   border-bottom: 1px solid transparent;
   box-shadow: none;
   backdrop-filter: none;
+}
+
+.header-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.header-lines line {
+  stroke: rgba(255, 226, 196, 0.06);
+  stroke-width: 1;
+}
+
+.site-header > .header-inner {
+  position: relative;
+  z-index: 1;
 }
 
 .site-header.is-scrolled {
@@ -45,7 +64,6 @@ body {
 body:has(.hero) .site-header,
 body:has(.hero) .site-header.is-scrolled {
   background:
-    repeating-linear-gradient(118deg, transparent 0 11px, rgba(255, 226, 196, 0.06) 11px 12px),
     radial-gradient(760px 280px at 12% 0%, rgba(196, 112, 62, 0.34), transparent 62%),
     radial-gradient(680px 240px at 88% 100%, rgba(92, 64, 48, 0.22), transparent 64%),
     linear-gradient(180deg, #241910 0%, #1c1511 100%);
@@ -1636,14 +1654,14 @@ select:focus {
   .site-header,
   .site-header.is-scrolled {
     background-color: #241910;
-    background-image: repeating-linear-gradient(118deg, transparent 0 11px, rgba(255, 226, 196, 0.06) 11px 12px);
+    background-image: none;
     backdrop-filter: none;
   }
 
   body:has(.hero) .site-header,
   body:has(.hero) .site-header.is-scrolled {
     background-color: #241910;
-    background-image: repeating-linear-gradient(118deg, transparent 0 11px, rgba(255, 226, 196, 0.06) 11px 12px);
+    background-image: none;
   }
 
   .site-nav {
