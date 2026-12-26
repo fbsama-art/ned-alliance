@@ -67,7 +67,19 @@ if (bottomNav) {
 }
 
 if (header) {
-  const syncHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  const brand = header.querySelector(".brand");
+  const syncHeader = () => {
+    const compact = document.documentElement.classList.contains("is-compact-header");
+    const hideLogo = compact ? window.scrollY > 72 : window.scrollY > 120;
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+    header.classList.toggle("is-compact", hideLogo);
+    document.documentElement.classList.toggle("is-compact-header", hideLogo);
+    if (brand) {
+      brand.setAttribute("aria-hidden", hideLogo ? "true" : "false");
+      if (hideLogo) brand.setAttribute("tabindex", "-1");
+      else brand.removeAttribute("tabindex");
+    }
+  };
   window.addEventListener("scroll", syncHeader, { passive: true });
   syncHeader();
 }

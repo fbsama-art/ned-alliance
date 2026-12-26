@@ -39,6 +39,44 @@ body {
   background: rgba(7, 7, 7, 0.94);
 }
 
+.site-header { overflow-anchor: none; }
+
+html.is-compact-header {
+  --header: 68px;
+}
+
+.site-header .brand {
+  max-height: 220px;
+  overflow: hidden;
+  transition: opacity 180ms ease, max-height 220ms ease, margin 220ms ease;
+}
+
+.site-header.is-compact .brand {
+  max-height: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.site-header.is-compact .header-inner {
+  min-height: var(--header);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+@media (max-width: 1100px) {
+  html.is-compact-header { --header: 60px; }
+
+  .site-header.is-compact .header-inner {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header .brand { transition: none; }
+}
+
 .brand-text {
   color: #f6f6f4;
   letter-spacing: -0.02em;
