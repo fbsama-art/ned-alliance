@@ -780,7 +780,13 @@ select:focus {
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.calendar-day li:last-child { border-bottom: 0; padding-bottom: 0; }
+.calendar-day li[hidden] { display: none; }
+
+.calendar-day li:last-child,
+.calendar-day li:not([hidden]):not(:has(~ li:not([hidden]))) {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
 
 .calendar-day li + li { margin-top: 0; }
 

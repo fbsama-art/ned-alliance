@@ -268,6 +268,15 @@ if (calendarWeek) {
   calendarWeek.querySelectorAll("[data-weekday]").forEach((day) => {
     day.classList.toggle("is-today", Number(day.getAttribute("data-weekday")) === today);
   });
+  const now = Date.now();
+  calendarWeek.querySelectorAll("[data-era-event]").forEach((item) => {
+    const start = Date.parse(item.getAttribute("data-era-start") || "");
+    const endAttr = item.getAttribute("data-era-end");
+    const end = endAttr ? Date.parse(endAttr) : NaN;
+    const started = Number.isFinite(start) && now >= start;
+    const finished = Number.isFinite(end) && now >= end;
+    item.hidden = !started || finished;
+  });
 }
 
 function copyCode(code) {
