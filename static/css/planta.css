@@ -635,6 +635,50 @@ body { padding-top: var(--header-space, var(--header)); }
   align-items: center;
 }
 
+.admin-login,
+.admin-logout {
+  display: grid;
+  gap: 12px;
+  max-width: 28rem;
+  margin: 0 0 24px;
+}
+
+.admin-login label {
+  display: grid;
+  gap: 6px;
+}
+
+.admin-login input {
+  width: 100%;
+  border: 1px solid var(--hairline);
+  background: #1c1c1c;
+  color: #f6f6f4;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.admin-page .rank-card {
+  margin: 0 0 16px;
+}
+
+.participation-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.participation-table th,
+.participation-table td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.participation-table .num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
 .rank-name {
   font-weight: 700;
   overflow-wrap: normal;
