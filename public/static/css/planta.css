@@ -1887,3 +1887,21 @@ select:focus {
     transition: none;
   }
 }
+
+/* Sideways strips stay swipeable. Hide the horizontal scrollbar track and thumb. */
+.day-jump,
+.table-wrap,
+.squad-list,
+.card-grid {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.day-jump::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar,
+.squad-list::-webkit-scrollbar,
+.card-grid::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
