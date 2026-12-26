@@ -25,6 +25,39 @@ function el(tag, className, text) {
   return node;
 }
 
+function faceFileName(absolute) {
+  let raw = "";
+  if (absolute.startsWith("https://phs-image.globallap.com/")) {
+    raw = "lap-" + absolute.slice("https://phs-image.globallap.com/".length);
+  } else if (absolute.startsWith("https://lastasylumtracker.com/static/")) {
+    raw = "trk-" + absolute.slice("https://lastasylumtracker.com/static/".length).replaceAll("/", "-");
+  }
+  return /^[A-Za-z0-9._-]+$/.test(raw) ? raw : "";
+}
+
+function faceSrc(src) {
+  if (!src) return "";
+  if (src.startsWith("/static/faces/")) return src;
+  const marker = "/tracker-image?src=";
+  if (!src.startsWith(marker)) return src;
+  try {
+    const name = faceFileName(decodeURIComponent(src.slice(marker.length)));
+    return name ? "/static/faces/" + name : src;
+  } catch (_err) {
+    return src;
+  }
+}
+
+function setFaceImage(image, src) {
+  const local = faceSrc(src);
+  image.src = local;
+  image.addEventListener("error", () => {
+    if (image.dataset.fallback === "1" || local === src) return;
+    image.dataset.fallback = "1";
+    image.src = src;
+  });
+}
+
 function renderMemberCard(member) {
   const card = document.createElement("details");
   card.className = "member-card";
@@ -36,7 +69,7 @@ function renderMemberCard(member) {
   if (member.avatar) {
     const avatar = document.createElement("img");
     avatar.className = "member-avatar";
-    avatar.src = member.avatar;
+    setFaceImage(avatar, member.avatar);
     avatar.alt = "";
     avatar.width = 40;
     avatar.height = 40;
@@ -48,7 +81,7 @@ function renderMemberCard(member) {
   if (member.frame) {
     const frame = document.createElement("img");
     frame.className = "member-frame";
-    frame.src = member.frame;
+    setFaceImage(frame, member.frame);
     frame.alt = "";
     frame.width = 48;
     frame.height = 48;
@@ -542,7 +575,7 @@ if (rankEntry) {
       if (player.avatar) {
         const image = document.createElement("img");
         image.className = "member-avatar";
-        image.src = player.avatar;
+        setFaceImage(image, player.avatar);
         image.alt = "";
         image.width = 40;
         image.height = 40;
@@ -556,7 +589,7 @@ if (rankEntry) {
       if (player.frame) {
         const frame = document.createElement("img");
         frame.className = "member-frame";
-        frame.src = player.frame;
+        setFaceImage(frame, player.frame);
         frame.alt = "";
         frame.width = 48;
         frame.height = 48;

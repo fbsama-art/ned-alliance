@@ -819,6 +819,12 @@ fn tracker_image(url: Option<String>) -> String {
     let Some(url) = url.map(|value| value.trim().to_string()).filter(|value| !value.is_empty()) else {
         return String::new();
     };
+    if url.starts_with("/static/faces/") {
+        return url;
+    }
+    if let Some(src) = url.strip_prefix("/tracker-image?src=") {
+        return tracker_image(Some(percent_decode(src)));
+    }
     let absolute = if url.starts_with("https://") {
         url
     } else if url.starts_with('/') && !url.starts_with("//") {
@@ -829,7 +835,68 @@ fn tracker_image(url: Option<String>) -> String {
     if !allowed_image(&absolute) {
         return String::new();
     }
+    if let Some(local) = local_face(&absolute) {
+        return local;
+    }
     format!("/tracker-image?src={}", urlencoding(&absolute))
+}
+
+fn local_face(absolute: &str) -> Option<String> {
+    let name = face_file_name(absolute)?;
+    let roots = [Path::new("static/faces"), Path::new("public/static/faces")];
+    if roots.iter().any(|root| root.join(&name).is_file()) {
+        Some(format!("/static/faces/{name}"))
+    } else {
+        None
+    }
+}
+
+fn face_file_name(absolute: &str) -> Option<String> {
+    let raw = if let Some(rest) = absolute.strip_prefix("https://phs-image.globallap.com/") {
+        format!("lap-{rest}")
+    } else if let Some(rest) = absolute.strip_prefix("https://lastasylumtracker.com/static/") {
+        format!("trk-{}", rest.replace('/', "-"))
+    } else {
+        return None;
+    };
+    if raw.is_empty()
+        || !raw
+            .chars()
+            .all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '.' | '_' | '-'))
+    {
+        return None;
+    }
+    Some(raw)
+}
+
+fn percent_decode(value: &str) -> String {
+    let bytes = value.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut index = 0;
+    while index < bytes.len() {
+        if bytes[index] == b'%' && index + 2 < bytes.len() {
+            let hex = &value[index + 1..index + 3];
+            if let Ok(byte) = u8::from_str_radix(hex, 16) {
+                out.push(byte);
+                index += 3;
+                continue;
+            }
+        }
+        out.push(bytes[index]);
+        index += 1;
+    }
+    String::from_utf8_lossy(&out).into_owned()
+}
+
+fn localize_roster(saved: &mut SavedRoster) {
+    for row in &mut saved.roster.rows {
+        row.avatar = tracker_image(Some(row.avatar.clone()));
+        row.frame = tracker_image(Some(row.frame.clone()));
+    }
+    for face in &mut saved.faces {
+        face.avatar = tracker_image(Some(face.avatar.clone()));
+        face.frame = tracker_image(Some(face.frame.clone()));
+    }
 }
 
 fn allowed_image(url: &str) -> bool {
@@ -974,14 +1041,16 @@ fn load_disk_locked(state: &mut Memory) {
         return;
     }
     state.loaded_disk = true;
-    if let Some(saved) = read_json::<SavedRoster>(&roster_cache_path()) {
+    if let Some(mut saved) = read_json::<SavedRoster>(&roster_cache_path()) {
         if saved.roster.live && !saved.roster.rows.is_empty() {
+            localize_roster(&mut saved);
             state.snapshot = Some(saved);
         }
     }
     if state.snapshot.is_none() {
-        if let Some(saved) = read_json::<SavedRoster>(&roster_public_path()) {
+        if let Some(mut saved) = read_json::<SavedRoster>(&roster_public_path()) {
             if saved.roster.live && !saved.roster.rows.is_empty() {
+                localize_roster(&mut saved);
                 state.snapshot = Some(saved);
             }
         }

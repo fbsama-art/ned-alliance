@@ -13,8 +13,8 @@
         "sanctuary": "27",
         "power": "49,652,207",
         "kills": "374,987",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329204990267_1790629761388.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5010.png",
+        "avatar": "/static/faces/lap-ASTC6_329204990267_1790629761388.jpg",
+        "frame": "/static/faces/trk-frames-frame_5010.png",
         "initial": "I",
         "squads": [
           {
@@ -312,8 +312,8 @@
         "sanctuary": "28",
         "power": "77,359,051",
         "kills": "36,782",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328359141691_1790669563218.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5010.png",
+        "avatar": "/static/faces/lap-ASTC6_328359141691_1790669563218.jpg",
+        "frame": "/static/faces/trk-frames-frame_5010.png",
         "initial": "N",
         "squads": [
           {
@@ -611,8 +611,8 @@
         "sanctuary": "28",
         "power": "76,641,083",
         "kills": "81,718",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "P",
         "squads": [
           {
@@ -842,8 +842,8 @@
         "sanctuary": "30",
         "power": "71,331,989",
         "kills": "1,271,413",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "J",
         "squads": [
           {
@@ -1073,8 +1073,8 @@
         "sanctuary": "29",
         "power": "60,341,659",
         "kills": "1,444,622",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328552481083_1793961467762.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5026.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_328552481083_1793961467762.jpg",
+        "frame": "/static/faces/trk-frames-frame_5026.png",
         "initial": "D",
         "squads": [
           {
@@ -1372,8 +1372,8 @@
         "sanctuary": "29",
         "power": "57,221,643",
         "kills": "2,263,522",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329173090619_1797597036794.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5026.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_329173090619_1797597036794.jpg",
+        "frame": "/static/faces/trk-frames-frame_5026.png",
         "initial": "L",
         "squads": [
           {
@@ -1603,8 +1603,8 @@
         "sanctuary": "26",
         "power": "45,121,702",
         "kills": "55,583",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_330460938555_1794256805965.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_330460938555_1794256805965.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "D",
         "squads": [
           {
@@ -1834,8 +1834,8 @@
         "sanctuary": "27",
         "power": "38,655,965",
         "kills": "277,443",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328685371707_1793350514973.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5026.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_328685371707_1793350514973.jpg",
+        "frame": "/static/faces/trk-frames-frame_5026.png",
         "initial": "G",
         "squads": [
           {
@@ -2085,8 +2085,8 @@
         "sanctuary": "26",
         "power": "32,867,697",
         "kills": "566,397",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328442700091_1788726925903.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_328442700091_1788726925903.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "4",
         "squads": [
           {
@@ -2321,8 +2321,8 @@
         "sanctuary": "29",
         "power": "85,447,298",
         "kills": "453,411",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_330113163579_1790659676416.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5010.png",
+        "avatar": "/static/faces/lap-ASTC6_330113163579_1790659676416.jpg",
+        "frame": "/static/faces/trk-frames-frame_5010.png",
         "initial": "W",
         "squads": [
           {
@@ -2620,8 +2620,8 @@
         "sanctuary": "29",
         "power": "82,754,027",
         "kills": "1,433,564",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329123004731_1797377019427.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5010.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_329123004731_1797377019427.jpg",
+        "frame": "/static/faces/trk-frames-frame_5010.png",
         "initial": "1",
         "squads": [
           {
@@ -2924,8 +2924,8 @@
         "sanctuary": "29",
         "power": "74,721,549",
         "kills": "682,510",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "I",
         "squads": [
           {
@@ -3155,8 +3155,8 @@
         "sanctuary": "27",
         "power": "62,562,861",
         "kills": "277,148",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328063713595_1788882100501.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_328063713595_1788882100501.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "P",
         "squads": [
           {
@@ -3459,8 +3459,8 @@
         "sanctuary": "27",
         "power": "62,552,047",
         "kills": "307,047",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329518178619_1791901725632.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_329518178619_1791901725632.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "J",
         "squads": [
           {
@@ -3758,8 +3758,8 @@
         "sanctuary": "28",
         "power": "60,885,130",
         "kills": "163,936",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328368742715_1788066433380.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_328368742715_1788066433380.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "M",
         "squads": [
           {
@@ -3989,8 +3989,8 @@
         "sanctuary": "28",
         "power": "60,857,811",
         "kills": "1,009,856",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329132056891_1795616936934.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_329132056891_1795616936934.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "D",
         "squads": [
           {
@@ -4220,8 +4220,8 @@
         "sanctuary": "26",
         "power": "60,299,627",
         "kills": "125,345",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328546435387_1795629467759.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_328546435387_1795629467759.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "D",
         "squads": [
           {
@@ -4451,8 +4451,8 @@
         "sanctuary": "24",
         "power": "59,988,651",
         "kills": "19,594",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "J",
         "squads": [
           {
@@ -4682,8 +4682,8 @@
         "sanctuary": "25",
         "power": "57,720,138",
         "kills": "67,161",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328785895739_1797342266814.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_328785895739_1797342266814.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "V",
         "squads": [
           {
@@ -4913,8 +4913,8 @@
         "sanctuary": "25",
         "power": "57,582,775",
         "kills": "22,355",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329100222779_1791047491958.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_329100222779_1791047491958.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "M",
         "squads": [
           {
@@ -5144,8 +5144,8 @@
         "sanctuary": "26",
         "power": "56,227,814",
         "kills": "111,385",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328888148283_1787434605871.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_328888148283_1787434605871.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "M",
         "squads": [
           {
@@ -5375,8 +5375,8 @@
         "sanctuary": "26",
         "power": "56,027,484",
         "kills": "433,481",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329389490491_1796761247168.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_329389490491_1796761247168.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "T",
         "squads": [
           {
@@ -5606,8 +5606,8 @@
         "sanctuary": "27",
         "power": "54,506,980",
         "kills": "85,204",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329243156795_1793158351587.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_329243156795_1793158351587.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "C",
         "squads": [
           {
@@ -5837,8 +5837,8 @@
         "sanctuary": "26",
         "power": "54,259,857",
         "kills": "455,804",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_327941447995_1793923213068.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_327941447995_1793923213068.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "P",
         "squads": [
           {
@@ -6068,8 +6068,8 @@
         "sanctuary": "27",
         "power": "53,587,481",
         "kills": "41,691",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329941696827_1791264594006.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_329941696827_1791264594006.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "M",
         "squads": [
           {
@@ -6367,8 +6367,8 @@
         "sanctuary": "27",
         "power": "53,356,861",
         "kills": "339,894",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328173363515_1797620250487.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5010.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_328173363515_1797620250487.jpg",
+        "frame": "/static/faces/trk-frames-frame_5010.png",
         "initial": "~",
         "squads": [
           {
@@ -6666,8 +6666,8 @@
         "sanctuary": "25",
         "power": "52,472,322",
         "kills": "9,452",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "X",
         "squads": [
           {
@@ -6902,8 +6902,8 @@
         "sanctuary": "24",
         "power": "52,113,323",
         "kills": "124,344",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_330626515259_1789715595712.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_330626515259_1789715595712.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "G",
         "squads": [
           {
@@ -7133,8 +7133,8 @@
         "sanctuary": "27",
         "power": "51,979,037",
         "kills": "30,808",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "D",
         "squads": [
           {
@@ -7364,8 +7364,8 @@
         "sanctuary": "27",
         "power": "51,085,122",
         "kills": "67,093",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328271405371_1794586576137.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_328271405371_1794586576137.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "H",
         "squads": [
           {
@@ -7595,8 +7595,8 @@
         "sanctuary": "28",
         "power": "50,839,014",
         "kills": "551,865",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329642549563_1794889735263.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_329642549563_1794889735263.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "C",
         "squads": [
           {
@@ -7894,8 +7894,8 @@
         "sanctuary": "22",
         "power": "50,723,746",
         "kills": "6,114",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "D",
         "squads": [
           {
@@ -8125,8 +8125,8 @@
         "sanctuary": "28",
         "power": "50,112,396",
         "kills": "463,128",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328643805499_1797261852521.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_328643805499_1797261852521.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "M",
         "squads": [
           {
@@ -8356,8 +8356,8 @@
         "sanctuary": "25",
         "power": "49,378,207",
         "kills": "75,950",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329184796987_1786479523827.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_329184796987_1786479523827.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "H",
         "squads": [
           {
@@ -8587,8 +8587,8 @@
         "sanctuary": "26",
         "power": "49,316,992",
         "kills": "26,799",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "J",
         "squads": [
           {
@@ -8818,8 +8818,8 @@
         "sanctuary": "25",
         "power": "49,122,143",
         "kills": "49,425",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5026.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5026.png",
         "initial": "O",
         "squads": [
           {
@@ -9059,8 +9059,8 @@
         "sanctuary": "25",
         "power": "48,591,036",
         "kills": "52,403",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "J",
         "squads": [
           {
@@ -9290,8 +9290,8 @@
         "sanctuary": "23",
         "power": "48,575,182",
         "kills": "33,767",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "M",
         "squads": [
           {
@@ -9521,8 +9521,8 @@
         "sanctuary": "27",
         "power": "44,440,275",
         "kills": "309,448",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328083964219_1791704774237.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_328083964219_1791704774237.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "S",
         "squads": [
           {
@@ -9762,8 +9762,8 @@
         "sanctuary": "25",
         "power": "44,365,062",
         "kills": "37,295",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "N",
         "squads": [
           {
@@ -9993,8 +9993,8 @@
         "sanctuary": "23",
         "power": "44,183,004",
         "kills": "133,377",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "S",
         "squads": [
           {
@@ -10224,8 +10224,8 @@
         "sanctuary": "27",
         "power": "42,892,853",
         "kills": "37,954",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328025555259_1797416688329.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_328025555259_1797416688329.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "J",
         "squads": [
           {
@@ -10528,8 +10528,8 @@
         "sanctuary": "26",
         "power": "42,720,550",
         "kills": "18,578",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "K",
         "squads": [
           {
@@ -10764,8 +10764,8 @@
         "sanctuary": "28",
         "power": "42,206,276",
         "kills": "14,883",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "J",
         "squads": [
           {
@@ -11010,8 +11010,8 @@
         "sanctuary": "24",
         "power": "41,615,134",
         "kills": "11,766",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "C",
         "squads": [
           {
@@ -11241,8 +11241,8 @@
         "sanctuary": "25",
         "power": "41,538,920",
         "kills": "65,150",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_330461159739_1796387585823.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_330461159739_1796387585823.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "L",
         "squads": [
           {
@@ -11472,8 +11472,8 @@
         "sanctuary": "23",
         "power": "41,450,591",
         "kills": "18,650",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "D",
         "squads": [
           {
@@ -11703,8 +11703,8 @@
         "sanctuary": "24",
         "power": "40,495,566",
         "kills": "18,033",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "K",
         "squads": [
           {
@@ -11934,8 +11934,8 @@
         "sanctuary": "24",
         "power": "40,062,146",
         "kills": "6,721",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "M",
         "squads": [
           {
@@ -12165,8 +12165,8 @@
         "sanctuary": "21",
         "power": "39,906,975",
         "kills": "14,097",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "M",
         "squads": [
           {
@@ -12396,8 +12396,8 @@
         "sanctuary": "23",
         "power": "39,885,981",
         "kills": "67,008",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328457003323_1788713885471.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_328457003323_1788713885471.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "C",
         "squads": [
           {
@@ -12627,8 +12627,8 @@
         "sanctuary": "22",
         "power": "37,810,021",
         "kills": "1,633",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "L",
         "squads": [
           {
@@ -12858,8 +12858,8 @@
         "sanctuary": "24",
         "power": "37,636,068",
         "kills": "7,077",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328355676475_1792224210140.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_328355676475_1792224210140.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "S",
         "squads": [
           {
@@ -13089,8 +13089,8 @@
         "sanctuary": "23",
         "power": "37,437,587",
         "kills": "21,927",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "C",
         "squads": [
           {
@@ -13320,8 +13320,8 @@
         "sanctuary": "25",
         "power": "36,952,636",
         "kills": "24,531",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "Q",
         "squads": [],
         "has_top_hero": false,
@@ -13346,8 +13346,8 @@
         "sanctuary": "25",
         "power": "36,863,120",
         "kills": "13,682",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "U",
         "squads": [
           {
@@ -13509,8 +13509,8 @@
         "sanctuary": "24",
         "power": "36,535,142",
         "kills": "82,583",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329231049019_1788724312485.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_329231049019_1788724312485.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "R",
         "squads": [
           {
@@ -13740,8 +13740,8 @@
         "sanctuary": "24",
         "power": "35,859,123",
         "kills": "119,344",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "N",
         "squads": [
           {
@@ -13976,8 +13976,8 @@
         "sanctuary": "24",
         "power": "34,610,257",
         "kills": "825",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "D",
         "squads": [
           {
@@ -14201,8 +14201,8 @@
         "sanctuary": "24",
         "power": "34,337,427",
         "kills": "33,829",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "N",
         "squads": [
           {
@@ -14432,8 +14432,8 @@
         "sanctuary": "25",
         "power": "34,294,042",
         "kills": "18,839",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "C",
         "squads": [
           {
@@ -14663,8 +14663,8 @@
         "sanctuary": "25",
         "power": "33,701,659",
         "kills": "149,511",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "B",
         "squads": [
           {
@@ -14977,8 +14977,8 @@
         "sanctuary": "23",
         "power": "33,548,487",
         "kills": "12,063",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "L",
         "squads": [
           {
@@ -15208,8 +15208,8 @@
         "sanctuary": "24",
         "power": "33,058,552",
         "kills": "123,678",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_330103447867_1788767672727.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_330103447867_1788767672727.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "E",
         "squads": [
           {
@@ -15449,8 +15449,8 @@
         "sanctuary": "26",
         "power": "32,613,423",
         "kills": "5,591",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "D",
         "squads": [
           {
@@ -15680,8 +15680,8 @@
         "sanctuary": "20",
         "power": "32,306,199",
         "kills": "7,166",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "F",
         "squads": [
           {
@@ -15911,8 +15911,8 @@
         "sanctuary": "20",
         "power": "31,594,642",
         "kills": "13,774",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_330131358011_1786303096224.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_330131358011_1786303096224.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "P",
         "squads": [
           {
@@ -16074,8 +16074,8 @@
         "sanctuary": "19",
         "power": "30,875,221",
         "kills": "7,899",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "M",
         "squads": [
           {
@@ -16237,8 +16237,8 @@
         "sanctuary": "22",
         "power": "30,327,525",
         "kills": "8,215",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "C",
         "squads": [
           {
@@ -16400,8 +16400,8 @@
         "sanctuary": "20",
         "power": "30,247,104",
         "kills": "19,058",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "×",
         "squads": [
           {
@@ -16636,8 +16636,8 @@
         "sanctuary": "25",
         "power": "30,069,103",
         "kills": "22,289",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328076075323_1795063538556.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_328076075323_1795063538556.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "I",
         "squads": [
           {
@@ -16867,8 +16867,8 @@
         "sanctuary": "23",
         "power": "29,316,237",
         "kills": "3,625",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_378039066939_1792099734539.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-ASTC6_378039066939_1792099734539.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "M",
         "squads": [
           {
@@ -17098,8 +17098,8 @@
         "sanctuary": "22",
         "power": "28,503,138",
         "kills": "574",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "H",
         "squads": [
           {
@@ -17319,8 +17319,8 @@
         "sanctuary": "23",
         "power": "27,107,480",
         "kills": "3,401",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "T",
         "squads": [
           {
@@ -17550,8 +17550,8 @@
         "sanctuary": "21",
         "power": "27,020,332",
         "kills": "7,162",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "S",
         "squads": [
           {
@@ -17786,8 +17786,8 @@
         "sanctuary": "22",
         "power": "26,262,964",
         "kills": "7,997",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "G",
         "squads": [
           {
@@ -18017,8 +18017,8 @@
         "sanctuary": "19",
         "power": "26,198,745",
         "kills": "24,904",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329162924347_1797278405908.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_329162924347_1797278405908.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "D",
         "squads": [
           {
@@ -18180,8 +18180,8 @@
         "sanctuary": "19",
         "power": "25,668,047",
         "kills": "2,761",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "O",
         "squads": [
           {
@@ -18343,8 +18343,8 @@
         "sanctuary": "19",
         "power": "25,370,469",
         "kills": "7,560",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "P",
         "squads": [
           {
@@ -18506,8 +18506,8 @@
         "sanctuary": "22",
         "power": "24,874,421",
         "kills": "7,440",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "N",
         "squads": [
           {
@@ -18669,8 +18669,8 @@
         "sanctuary": "23",
         "power": "23,037,871",
         "kills": "9,315",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "L",
         "squads": [
           {
@@ -18905,8 +18905,8 @@
         "sanctuary": "23",
         "power": "21,715,659",
         "kills": "2,888",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329859088699_1796858590336.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_329859088699_1796858590336.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "N",
         "squads": [
           {
@@ -19136,8 +19136,8 @@
         "sanctuary": "22",
         "power": "20,979,915",
         "kills": "9,238",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "F",
         "squads": [
           {
@@ -19299,8 +19299,8 @@
         "sanctuary": "23",
         "power": "20,335,497",
         "kills": "24,537",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "B",
         "squads": [
           {
@@ -19462,8 +19462,8 @@
         "sanctuary": "20",
         "power": "18,133,890",
         "kills": "157",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_473133474107_1794132022689.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_473133474107_1794132022689.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "Ä",
         "squads": [
           {
@@ -19693,8 +19693,8 @@
         "sanctuary": "22",
         "power": "16,083,257",
         "kills": "13,334",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "3",
         "squads": [
           {
@@ -19934,8 +19934,8 @@
         "sanctuary": "20",
         "power": "10,266,189",
         "kills": "37",
-        "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_539820589371_1796326459317.jpg",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/lap-V1_ASTC6_539820589371_1796326459317.jpg",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "¹",
         "squads": [
           {
@@ -20170,8 +20170,8 @@
         "sanctuary": "24",
         "power": "41,786,209",
         "kills": "64,049",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "O",
         "squads": [
           {
@@ -20401,8 +20401,8 @@
         "sanctuary": "25",
         "power": "24,658,109",
         "kills": "11,191",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "S",
         "squads": [
           {
@@ -20642,8 +20642,8 @@
         "sanctuary": "22",
         "power": "21,912,501",
         "kills": "3,797",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "T",
         "squads": [
           {
@@ -20805,8 +20805,8 @@
         "sanctuary": "24",
         "power": "13,869,265",
         "kills": "10,428",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "M",
         "squads": [
           {
@@ -20968,8 +20968,8 @@
         "sanctuary": "22",
         "power": "32,175,616",
         "kills": "31,340",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "B",
         "squads": [
           {
@@ -21199,8 +21199,8 @@
         "sanctuary": "22",
         "power": "13,532,128",
         "kills": "2,912",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90002.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "E",
         "squads": [
           {
@@ -21352,8 +21352,8 @@
         "sanctuary": "22",
         "power": "18,257,401",
         "kills": "23,513",
-        "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-        "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+        "avatar": "/static/faces/trk-avatars-head_90001.png",
+        "frame": "/static/faces/trk-frames-frame_5001.png",
         "initial": "B",
         "squads": [
           {
@@ -21585,8 +21585,8 @@
       "keys": [
         "1whocntbenamed"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329123004731_1797377019427.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5010.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_329123004731_1797377019427.jpg",
+      "frame": "/static/faces/trk-frames-frame_5010.png",
       "initial": "1"
     },
     {
@@ -21594,8 +21594,8 @@
       "keys": [
         "39cents"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "3"
     },
     {
@@ -21603,8 +21603,8 @@
       "keys": [
         "40cents"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328442700091_1788726925903.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_328442700091_1788726925903.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "4"
     },
     {
@@ -21612,8 +21612,8 @@
       "keys": [
         "beagae"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "B"
     },
     {
@@ -21621,8 +21621,8 @@
       "keys": [
         "boii96"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "B"
     },
     {
@@ -21630,8 +21630,8 @@
       "keys": [
         "bro-b"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "B"
     },
     {
@@ -21639,8 +21639,8 @@
       "keys": [
         "bronoz"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "B"
     },
     {
@@ -21648,8 +21648,8 @@
       "keys": [
         "candivicious"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329642549563_1794889735263.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_329642549563_1794889735263.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "C"
     },
     {
@@ -21657,8 +21657,8 @@
       "keys": [
         "ceerey"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329243156795_1793158351587.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_329243156795_1793158351587.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "C"
     },
     {
@@ -21666,8 +21666,8 @@
       "keys": [
         "chaz989"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "C"
     },
     {
@@ -21675,8 +21675,8 @@
       "keys": [
         "cooper1023"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328457003323_1788713885471.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_328457003323_1788713885471.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "C"
     },
     {
@@ -21684,8 +21684,8 @@
       "keys": [
         "croatoa"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "C"
     },
     {
@@ -21693,8 +21693,8 @@
       "keys": [
         "crowsfeeet"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "C"
     },
     {
@@ -21702,8 +21702,8 @@
       "keys": [
         "cuppasjors"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "C"
     },
     {
@@ -21711,8 +21711,8 @@
       "keys": [
         "destemona"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_330460938555_1794256805965.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_330460938555_1794256805965.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "D"
     },
     {
@@ -21720,8 +21720,8 @@
       "keys": [
         "dobryidocci"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "D"
     },
     {
@@ -21729,8 +21729,8 @@
       "keys": [
         "docambzie"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "D"
     },
     {
@@ -21738,8 +21738,8 @@
       "keys": [
         "doctorbrinkman"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "D"
     },
     {
@@ -21747,8 +21747,8 @@
       "keys": [
         "doctoreuan"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328552481083_1793961467762.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5026.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_328552481083_1793961467762.jpg",
+      "frame": "/static/faces/trk-frames-frame_5026.png",
       "initial": "D"
     },
     {
@@ -21756,8 +21756,8 @@
       "keys": [
         "dreesterr"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "D"
     },
     {
@@ -21765,8 +21765,8 @@
       "keys": [
         "drlydgate"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "D"
     },
     {
@@ -21774,8 +21774,8 @@
       "keys": [
         "drnio"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328546435387_1795629467759.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_328546435387_1795629467759.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "D"
     },
     {
@@ -21783,8 +21783,8 @@
       "keys": [
         "droopsies"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329132056891_1795616936934.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_329132056891_1795616936934.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "D"
     },
     {
@@ -21792,8 +21792,8 @@
       "keys": [
         "drwinchester91"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329162924347_1797278405908.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_329162924347_1797278405908.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "D"
     },
     {
@@ -21801,8 +21801,8 @@
       "keys": [
         "ellen86"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "E"
     },
     {
@@ -21810,8 +21810,8 @@
       "keys": [
         "elsb3t"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_330103447867_1788767672727.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_330103447867_1788767672727.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "E"
     },
     {
@@ -21819,8 +21819,8 @@
       "keys": [
         "fairsab"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "F"
     },
     {
@@ -21828,8 +21828,8 @@
       "keys": [
         "fien013"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "F"
     },
     {
@@ -21837,8 +21837,8 @@
       "keys": [
         "geleen"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_330626515259_1789715595712.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_330626515259_1789715595712.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "G"
     },
     {
@@ -21846,8 +21846,8 @@
       "keys": [
         "glow86"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328685371707_1793350514973.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5026.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_328685371707_1793350514973.jpg",
+      "frame": "/static/faces/trk-frames-frame_5026.png",
       "initial": "G"
     },
     {
@@ -21855,8 +21855,8 @@
       "keys": [
         "grindelia"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "G"
     },
     {
@@ -21864,8 +21864,8 @@
       "keys": [
         "h3llst0rm"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328271405371_1794586576137.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_328271405371_1794586576137.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "H"
     },
     {
@@ -21873,8 +21873,8 @@
       "keys": [
         "hasan490"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329184796987_1786479523827.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_329184796987_1786479523827.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "H"
     },
     {
@@ -21882,8 +21882,8 @@
       "keys": [
         "hollysheet"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "H"
     },
     {
@@ -21891,8 +21891,8 @@
       "keys": [
         "iamcess"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328076075323_1795063538556.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_328076075323_1795063538556.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "I"
     },
     {
@@ -21900,8 +21900,8 @@
       "keys": [
         "iks-hden"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329204990267_1790629761388.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5010.png",
+      "avatar": "/static/faces/lap-ASTC6_329204990267_1790629761388.jpg",
+      "frame": "/static/faces/trk-frames-frame_5010.png",
       "initial": "I"
     },
     {
@@ -21909,8 +21909,8 @@
       "keys": [
         "izzyleech"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "I"
     },
     {
@@ -21918,8 +21918,8 @@
       "keys": [
         "jackson7"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "J"
     },
     {
@@ -21927,8 +21927,8 @@
       "keys": [
         "jakikaki"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "J"
     },
     {
@@ -21936,8 +21936,8 @@
       "keys": [
         "jamespapa"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "J"
     },
     {
@@ -21945,8 +21945,8 @@
       "keys": [
         "jb777"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "J"
     },
     {
@@ -21954,8 +21954,8 @@
       "keys": [
         "jollybahls"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329518178619_1791901725632.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_329518178619_1791901725632.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "J"
     },
     {
@@ -21963,8 +21963,8 @@
       "keys": [
         "jonne-sonne"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328025555259_1797416688329.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_328025555259_1797416688329.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "J"
     },
     {
@@ -21972,8 +21972,8 @@
       "keys": [
         "julioextra"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "J"
     },
     {
@@ -21981,8 +21981,8 @@
       "keys": [
         "kahloo"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "K"
     },
     {
@@ -21990,8 +21990,8 @@
       "keys": [
         "kayaangel2"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "K"
     },
     {
@@ -21999,8 +21999,8 @@
       "keys": [
         "linzerr"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "L"
     },
     {
@@ -22008,8 +22008,8 @@
       "keys": [
         "livmooredieless"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329173090619_1797597036794.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5026.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_329173090619_1797597036794.jpg",
+      "frame": "/static/faces/trk-frames-frame_5026.png",
       "initial": "L"
     },
     {
@@ -22017,8 +22017,8 @@
       "keys": [
         "louki’s"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "L"
     },
     {
@@ -22026,8 +22026,8 @@
       "keys": [
         "lucyk89"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_330461159739_1796387585823.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_330461159739_1796387585823.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "L"
     },
     {
@@ -22035,8 +22035,8 @@
       "keys": [
         "lulu86"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "L"
     },
     {
@@ -22044,8 +22044,8 @@
       "keys": [
         "m8-osi"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328643805499_1797261852521.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_328643805499_1797261852521.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "M"
     },
     {
@@ -22053,8 +22053,8 @@
       "keys": [
         "mashiewap"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328368742715_1788066433380.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_328368742715_1788066433380.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "M"
     },
     {
@@ -22062,8 +22062,8 @@
       "keys": [
         "mia4x"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "M"
     },
     {
@@ -22071,8 +22071,8 @@
       "keys": [
         "michaeltjai"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328888148283_1787434605871.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_328888148283_1787434605871.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "M"
     },
     {
@@ -22080,8 +22080,8 @@
       "keys": [
         "mila5700"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329100222779_1791047491958.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_329100222779_1791047491958.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "M"
     },
     {
@@ -22089,8 +22089,8 @@
       "keys": [
         "mimi73"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329941696827_1791264594006.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_329941696827_1791264594006.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "M"
     },
     {
@@ -22098,8 +22098,8 @@
       "keys": [
         "minthral"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "M"
     },
     {
@@ -22107,8 +22107,8 @@
       "keys": [
         "mjholland"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "M"
     },
     {
@@ -22116,8 +22116,8 @@
       "keys": [
         "moxie11"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_378039066939_1792099734539.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_378039066939_1792099734539.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "M"
     },
     {
@@ -22125,8 +22125,8 @@
       "keys": [
         "mshazey"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "M"
     },
     {
@@ -22134,8 +22134,8 @@
       "keys": [
         "mulderke1982"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "M"
     },
     {
@@ -22143,8 +22143,8 @@
       "keys": [
         "nalapanda"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "N"
     },
     {
@@ -22152,8 +22152,8 @@
       "keys": [
         "nalieb"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "N"
     },
     {
@@ -22161,8 +22161,8 @@
       "keys": [
         "nielon"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329859088699_1796858590336.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_329859088699_1796858590336.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "N"
     },
     {
@@ -22170,8 +22170,8 @@
       "keys": [
         "nightsun"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328359141691_1790669563218.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5010.png",
+      "avatar": "/static/faces/lap-ASTC6_328359141691_1790669563218.jpg",
+      "frame": "/static/faces/trk-frames-frame_5010.png",
       "initial": "N"
     },
     {
@@ -22179,8 +22179,8 @@
       "keys": [
         "nova123"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "N"
     },
     {
@@ -22188,8 +22188,8 @@
       "keys": [
         "nursejess18"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "N"
     },
     {
@@ -22197,8 +22197,8 @@
       "keys": [
         "obsdottir"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "O"
     },
     {
@@ -22206,8 +22206,8 @@
       "keys": [
         "opaoma"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "O"
     },
     {
@@ -22215,8 +22215,8 @@
       "keys": [
         "outpost13"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5026.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5026.png",
       "initial": "O"
     },
     {
@@ -22224,8 +22224,8 @@
       "keys": [
         "phoenix-marle"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "P"
     },
     {
@@ -22233,8 +22233,8 @@
       "keys": [
         "pien81"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328063713595_1788882100501.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_328063713595_1788882100501.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "P"
     },
     {
@@ -22242,8 +22242,8 @@
       "keys": [
         "plivvy"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "P"
     },
     {
@@ -22251,8 +22251,8 @@
       "keys": [
         "princesbananahamok"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_327941447995_1793923213068.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_327941447995_1793923213068.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "P"
     },
     {
@@ -22260,8 +22260,8 @@
       "keys": [
         "psygic"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_330131358011_1786303096224.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_330131358011_1786303096224.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "P"
     },
     {
@@ -22269,8 +22269,8 @@
       "keys": [
         "qrqrqr"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "Q"
     },
     {
@@ -22278,8 +22278,8 @@
       "keys": [
         "ronsonson"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329231049019_1788724312485.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_329231049019_1788724312485.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "R"
     },
     {
@@ -22287,8 +22287,8 @@
       "keys": [
         "sailor9"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "S"
     },
     {
@@ -22296,8 +22296,8 @@
       "keys": [
         "samlovett"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328355676475_1792224210140.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_328355676475_1792224210140.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "S"
     },
     {
@@ -22305,8 +22305,8 @@
       "keys": [
         "sariav"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "S"
     },
     {
@@ -22314,8 +22314,8 @@
       "keys": [
         "sinned"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "S"
     },
     {
@@ -22323,8 +22323,8 @@
       "keys": [
         "sunnyyyyy"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328083964219_1791704774237.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-ASTC6_328083964219_1791704774237.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "S"
     },
     {
@@ -22332,8 +22332,8 @@
       "keys": [
         "th0rzn"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "T"
     },
     {
@@ -22341,8 +22341,8 @@
       "keys": [
         "thorzan"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329389490491_1796761247168.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_329389490491_1796761247168.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "T"
     },
     {
@@ -22350,8 +22350,8 @@
       "keys": [
         "thunderke"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "T"
     },
     {
@@ -22359,8 +22359,8 @@
       "keys": [
         "urmaster"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90001.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "U"
     },
     {
@@ -22368,8 +22368,8 @@
       "keys": [
         "valentina2110"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328785895739_1797342266814.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_328785895739_1797342266814.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "V"
     },
     {
@@ -22377,8 +22377,8 @@
       "keys": [
         "wjj"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_330113163579_1790659676416.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5010.png",
+      "avatar": "/static/faces/lap-ASTC6_330113163579_1790659676416.jpg",
+      "frame": "/static/faces/trk-frames-frame_5010.png",
       "initial": "W"
     },
     {
@@ -22386,8 +22386,8 @@
       "keys": [
         "ximang"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "X"
     },
     {
@@ -22395,8 +22395,8 @@
       "keys": [
         "~mighty-ice~"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328173363515_1797620250487.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5010.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_328173363515_1797620250487.jpg",
+      "frame": "/static/faces/trk-frames-frame_5010.png",
       "initial": "~"
     },
     {
@@ -22404,8 +22404,8 @@
       "keys": [
         "¹¹starfire¹¹"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_539820589371_1796326459317.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_539820589371_1796326459317.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "¹"
     },
     {
@@ -22413,8 +22413,8 @@
       "keys": [
         "×shelly×"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/trk-avatars-head_90002.png",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "×"
     },
     {
@@ -22422,8 +22422,8 @@
       "keys": [
         "äsculap"
       ],
-      "avatar": "/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_473133474107_1794132022689.jpg",
-      "frame": "/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png",
+      "avatar": "/static/faces/lap-V1_ASTC6_473133474107_1794132022689.jpg",
+      "frame": "/static/faces/trk-frames-frame_5001.png",
       "initial": "Ä"
     }
   ]
