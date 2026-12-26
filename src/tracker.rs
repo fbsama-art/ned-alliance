@@ -22,11 +22,19 @@ pub struct AllianceCard {
 }
 
 #[derive(Clone)]
+pub struct HeroView {
+    pub name: String,
+    pub level: String,
+    pub image: String,
+    pub initial: String,
+}
+
+#[derive(Clone)]
 pub struct SquadView {
     pub label: String,
     pub power: String,
     pub soldiers: String,
-    pub heroes: String,
+    pub heroes: Vec<HeroView>,
     pub seen: String,
 }
 
@@ -102,6 +110,7 @@ struct SquadResponse {
 
 #[derive(Deserialize)]
 struct HeroResponse {
+    id: Option<u64>,
     name: Option<String>,
     lv: Option<u64>,
 }
@@ -443,15 +452,8 @@ fn squad_view(squad: SquadResponse) -> SquadView {
         .heroes
         .unwrap_or_default()
         .into_iter()
-        .map(|hero| {
-            let name = hero.name.unwrap_or_else(|| "Hero".to_string());
-            match hero.lv {
-                Some(level) => format!("{name} {level}"),
-                None => name,
-            }
-        })
-        .collect::<Vec<_>>()
-        .join(", ");
+        .map(hero_view)
+        .collect::<Vec<_>>();
     SquadView {
         label: format!("Squad {}", squad.squad.unwrap_or(0)),
         power: squad
@@ -462,15 +464,41 @@ fn squad_view(squad: SquadResponse) -> SquadView {
             .soldiers
             .map(format_number)
             .unwrap_or_else(|| "—".to_string()),
-        heroes: if heroes.is_empty() {
-            "No heroes recorded".to_string()
-        } else {
-            heroes
-        },
+        heroes,
         seen: squad
             .seen_at
             .and_then(format_utc)
             .unwrap_or_else(|| "date unknown".to_string()),
+    }
+}
+
+fn hero_view(hero: HeroResponse) -> HeroView {
+    let name = hero.name.unwrap_or_else(|| "Hero".to_string());
+    let initial = name
+        .chars()
+        .next()
+        .map(|ch| ch.to_uppercase().to_string())
+        .unwrap_or_else(|| "?".to_string());
+    HeroView {
+        image: hero_image(hero.id),
+        level: hero
+            .lv
+            .map(|level| level.to_string())
+            .unwrap_or_else(|| "—".to_string()),
+        initial,
+        name,
+    }
+}
+
+fn hero_image(id: Option<u64>) -> String {
+    let Some(id) = id else {
+        return String::new();
+    };
+    let path = format!("static/heroes/{id}.png");
+    if std::path::Path::new(&path).is_file() {
+        format!("/static/heroes/{id}.png")
+    } else {
+        String::new()
     }
 }
 

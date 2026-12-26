@@ -67,7 +67,25 @@
           {% for squad in member.squads %}
           <li>
             <p class="squad-head"><strong>{{ squad.label }}</strong> · {{ squad.power }} power · {{ squad.soldiers }} soldiers</p>
-            <p>{{ squad.heroes }}</p>
+            {% if squad.heroes.is_empty() %}
+            <p>No heroes recorded</p>
+            {% else %}
+            <ul class="squad-heroes">
+              {% for hero in squad.heroes %}
+              <li>
+                <span class="hero-face">
+                  {% if hero.image != "" %}
+                  <img src="{{ hero.image }}" alt="" width="56" height="56" loading="lazy">
+                  {% else %}
+                  <span class="hero-letter">{{ hero.initial }}</span>
+                  {% endif %}
+                  <span class="hero-lv">{{ hero.level }}</span>
+                </span>
+                <span class="hero-name">{{ hero.name }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+            {% endif %}
             <p class="squad-seen">Seen {{ squad.seen }}</p>
           </li>
           {% endfor %}
