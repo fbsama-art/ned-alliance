@@ -181,11 +181,11 @@ body { padding-top: var(--header-space, var(--header)); }
   width: 100vw;
   transform: translateX(-50%);
   background:
-    linear-gradient(118deg, transparent 0 46%, rgba(186, 208, 228, 0.12) 46% 47.1%, transparent 47.1% 62%, rgba(186, 208, 228, 0.07) 62% 62.7%, transparent 62.7%),
-    radial-gradient(ellipse 78% 90% at -8% 36%, rgba(92, 124, 156, 0.42), transparent 62%),
-    radial-gradient(ellipse 54% 70% at 108% 88%, rgba(48, 72, 96, 0.40), transparent 64%),
-    radial-gradient(ellipse 36% 42% at 72% 8%, rgba(198, 216, 232, 0.10), transparent 70%),
-    linear-gradient(180deg, #243140 0%, #1a242e 58%, #141c24 100%);
+    linear-gradient(118deg, transparent 0 46%, rgba(240, 196, 154, 0.08) 46% 47.1%, transparent 47.1% 62%, rgba(240, 196, 154, 0.05) 62% 62.7%, transparent 62.7%),
+    radial-gradient(ellipse 78% 90% at -8% 36%, rgba(168, 96, 52, 0.28), transparent 62%),
+    radial-gradient(ellipse 54% 70% at 108% 88%, rgba(92, 58, 38, 0.26), transparent 64%),
+    radial-gradient(ellipse 36% 42% at 72% 8%, rgba(255, 214, 170, 0.06), transparent 70%),
+    linear-gradient(180deg, #1c1512 0%, #14100e 58%, #100d0b 100%);
 }
 
 .hero-stats {
