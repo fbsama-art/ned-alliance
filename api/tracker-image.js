@@ -1,7 +1,15 @@
 import { requireIdentity } from "../cursor/identity.js";
 import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 
-const require = createRequire(import.meta.url);
+function currentModuleUrl() {
+  // Published Node functions compile these ESM .js files to CommonJS, where
+  // import.meta.url is empty. __filename is present after that compile.
+  if (typeof __filename === "string" && __filename) return pathToFileURL(__filename).href;
+  return import.meta.url;
+}
+
+const require = createRequire(currentModuleUrl());
 const { fetchImage } = require("../lib/tracker-roster.js");
 
 export async function GET(request) {
