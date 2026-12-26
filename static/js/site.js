@@ -68,20 +68,73 @@ if (bottomNav) {
 
 if (header) {
   const brand = header.querySelector(".brand");
-  const syncHeader = () => {
-    const compact = document.documentElement.classList.contains("is-compact-header");
-    const hideLogo = compact ? window.scrollY > 72 : window.scrollY > 120;
+  const inner = header.querySelector(".header-inner");
+  let brandHeight = 0;
+  let fullHeader = 0;
+  let compactHeader = 68;
+  let fullPadTop = 22;
+  let fullPadBottom = 18;
+  let ticking = false;
+
+  const readSizes = () => {
+    if (!brand || !inner) return;
+    const previousMax = brand.style.maxHeight;
+    const previousOpacity = brand.style.opacity;
+    brand.style.maxHeight = "none";
+    brand.style.opacity = "1";
+    brandHeight = brand.scrollHeight;
+    brand.style.maxHeight = previousMax;
+    brand.style.opacity = previousOpacity;
+    const styles = getComputedStyle(inner);
+    fullPadTop = parseFloat(styles.paddingTop) || 0;
+    fullPadBottom = parseFloat(styles.paddingBottom) || 0;
+    compactHeader = window.matchMedia("(max-width: 1100px)").matches ? 60 : 68;
+    fullHeader = Math.max(header.offsetHeight, brandHeight + compactHeader);
+    document.documentElement.style.setProperty("--header-space", `${fullHeader}px`);
+  };
+
+  const applyHeader = () => {
+    ticking = false;
+    if (!brandHeight) readSizes();
+    const range = Math.max(brandHeight, 1);
+    const progress = Math.min(1, Math.max(0, window.scrollY / range));
+    const hidden = progress >= 0.999;
+    const headerHeight = fullHeader - (fullHeader - compactHeader) * progress;
+    const padTop = fullPadTop - (fullPadTop - 10) * progress;
+    const padBottom = fullPadBottom - (fullPadBottom - 10) * progress;
     header.classList.toggle("is-scrolled", window.scrollY > 8);
-    header.classList.toggle("is-compact", hideLogo);
-    document.documentElement.classList.toggle("is-compact-header", hideLogo);
+    header.classList.toggle("is-compact", hidden);
+    document.documentElement.classList.toggle("is-compact-header", hidden);
+    document.documentElement.style.setProperty("--header", `${headerHeight}px`);
+    header.style.setProperty("--logo-progress", progress.toFixed(4));
+    if (inner) {
+      inner.style.minHeight = `${headerHeight}px`;
+      inner.style.paddingTop = `${padTop}px`;
+      inner.style.paddingBottom = `${padBottom}px`;
+    }
     if (brand) {
-      brand.setAttribute("aria-hidden", hideLogo ? "true" : "false");
-      if (hideLogo) brand.setAttribute("tabindex", "-1");
+      brand.style.maxHeight = `${brandHeight * (1 - progress)}px`;
+      brand.style.opacity = String(1 - progress);
+      brand.style.marginBottom = progress > 0 ? "0px" : "";
+      brand.setAttribute("aria-hidden", hidden ? "true" : "false");
+      if (hidden) brand.setAttribute("tabindex", "-1");
       else brand.removeAttribute("tabindex");
     }
   };
+
+  const syncHeader = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(applyHeader);
+  };
+
+  readSizes();
+  applyHeader();
   window.addEventListener("scroll", syncHeader, { passive: true });
-  syncHeader();
+  window.addEventListener("resize", () => {
+    readSizes();
+    applyHeader();
+  });
 }
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
