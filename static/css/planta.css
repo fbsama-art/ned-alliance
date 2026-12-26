@@ -55,6 +55,43 @@ body:has(.hero) .site-header:not(.is-scrolled) {
   left: 0;
   width: 100%;
   overflow-anchor: none;
+  isolation: isolate;
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 240px 170px at 50% 40%, rgba(158, 184, 210, 0.34), transparent 72%),
+    linear-gradient(108deg, transparent 0 36%, rgba(213, 226, 238, 0.16) 48%, transparent 60%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 240% 100%;
+  animation: header-sheen 10s ease-in-out infinite;
+}
+
+body:has(.hero) .site-header:not(.is-scrolled)::after {
+  background:
+    radial-gradient(ellipse 260px 190px at 50% 40%, rgba(232, 168, 104, 0.46), transparent 72%),
+    linear-gradient(108deg, transparent 0 36%, rgba(255, 214, 170, 0.18) 48%, transparent 60%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 240% 100%;
+}
+
+.site-header.is-compact::after {
+  opacity: 0.45;
+}
+
+.header-inner {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes header-sheen {
+  0%, 100% { background-position: center, 0% 0; }
+  50% { background-position: center, 100% 0; }
 }
 
 body { padding-top: var(--header-space, var(--header)); }
@@ -1186,6 +1223,23 @@ select:focus {
     background: #241910;
   }
 
+  .site-header::after,
+  body:has(.hero) .site-header:not(.is-scrolled)::after {
+    background:
+      radial-gradient(ellipse 150px 120px at 78px 50%, rgba(158, 184, 210, 0.32), transparent 74%),
+      linear-gradient(108deg, transparent 0 36%, rgba(213, 226, 238, 0.14) 48%, transparent 60%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 240% 100%;
+  }
+
+  body:has(.hero) .site-header:not(.is-scrolled)::after {
+    background:
+      radial-gradient(ellipse 150px 120px at 78px 50%, rgba(232, 168, 104, 0.42), transparent 74%),
+      linear-gradient(108deg, transparent 0 36%, rgba(255, 214, 170, 0.16) 48%, transparent 60%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 240% 100%;
+  }
+
   .site-nav {
     background: #1a2129;
     border: 0;
@@ -1393,5 +1447,9 @@ select:focus {
   .card-grid .guide-card,
   .site-nav a {
     transition: none;
+  }
+
+  .site-header::after {
+    animation: none;
   }
 }
