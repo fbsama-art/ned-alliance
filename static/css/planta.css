@@ -662,6 +662,23 @@ body { padding-top: var(--header-space, var(--header)); }
   margin: 0 0 16px;
 }
 
+.participation-fold summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.participation-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.participation-fold summary h2 {
+  margin: 0;
+}
+
+.participation-fold[open] summary {
+  margin-bottom: 12px;
+}
+
 .admin-board-picker {
   display: grid;
   gap: 6px;
