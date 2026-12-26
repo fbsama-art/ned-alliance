@@ -55,16 +55,16 @@
   <header class="page-hero">
     <p class="eyebrow">This week</p>
     <h1>Weekly calendar</h1>
-    <p class="lede">Alliance Duel days and the other events named in the NED week. Clocks move to your local time in the browser.</p>
+    <p class="lede">Alliance Duel days and the other events named in the NED week. Clocks are shown in server time.</p>
   </header>
 
-  <p class="calendar-now" data-calendar-now>Your local time will appear here.</p>
+  <p class="calendar-now" data-calendar-now>Server time will appear here.</p>
 
   <details class="duel-notes">
     <summary>How to read the times</summary>
-    <p><strong>Alliance Duel</strong> day changes at 03:00 Paris time. The weekday map of Day 1 as Monday still needs confirmation.</p>
-    <p><strong>Server time</strong> is the clock in the game settings. The NED notes do not name its offset from UTC. Player reports commonly put Last Asylum server time at UTC−2. Local times below use that report. If your settings show a different offset, trust the game.</p>
-    <p>The day marked today follows the Alliance Duel day, which changes at 03:00 Paris time.</p>
+    <p><strong>Alliance Duel</strong> day changes at 00:00 server time. The weekday map of Day 1 as Monday still needs confirmation.</p>
+    <p><strong>Server time</strong> is the clock in the game settings. The NED notes do not name its offset from UTC. Player reports commonly put Last Asylum server time at UTC−2. If your settings show a different offset, trust the game.</p>
+    <p>The day marked today follows the Alliance Duel day, which changes at 00:00 server time.</p>
     <p><strong>Kingdom War, Survival Battle, and Arena</strong> use server time. Survival Battle runs 6 rounds of 4 hours. The notes do not give the round start hours, so those clocks are not converted here.</p>
   </details>
 
@@ -151,7 +151,7 @@
     <ul>
       <li>Survival Battle: 6 rounds of 4 hours. Do the current round’s actions and aim for the reward boxes.</li>
       <li>Alliance Caravan: daily at <span class="clock" data-clock="server" data-daily="true" data-hour="0" data-minute="0">00:00 server time</span>.</li>
-      <li>Alliance Duel day change: <span class="clock" data-clock="paris" data-daily="true" data-hour="3" data-minute="0">03:00 Paris time</span>.</li>
+      <li>Alliance Duel day change: <span class="clock" data-clock="server" data-daily="true" data-hour="0" data-minute="0">00:00 server time</span>.</li>
     </ul>
     <p>Elixir Scramble sessions, when a battle is scheduled, are 09:00, 18:00, or 23:00 server time:</p>
     <ul class="clock-list">
@@ -170,6 +170,6 @@
       <p>Guide pages for alliance players. Confirm changing rules in game. Member figures come from the tracker copy when the server key is configured. <a href="/members">Members</a></p>
     </div>
   </footer>
-  <script src="/static/js/site.js?v=duel-paris1" defer></script>
+  <script src="/static/js/site.js?v=server-clock1" defer></script>
 </body>
 </html>
