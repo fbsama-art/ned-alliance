@@ -165,8 +165,12 @@
     <h2 id="duel-ranks-heading">Alliance Duel top 20</h2>
     <p>Daily and weekly rankings, entered by hand from the in-game boards. A name that matches the roster shows that player’s profile picture and frame.</p>
   </div>
+  <div class="rank-switch" role="tablist" aria-label="Ranking">
+    <button type="button" role="tab" data-rank-view="day" aria-pressed="true">Daily top</button>
+    <button type="button" role="tab" data-rank-view="week" aria-pressed="false">Weekly top</button>
+  </div>
   <div class="rank-grid">
-    <article class="rank-card">
+    <article class="rank-card" data-rank-panel="day">
       <h3>Daily top 20</h3>
       <p class="rank-note" data-rank-rest {% if today_number != 0 %}hidden{% endif %}>Sunday is a rest day. The daily top 20 returns on Monday. You can still open each duel day of this week.</p>
       <div class="rank-days" role="tablist" aria-label="Duel day">
@@ -209,7 +213,7 @@
       </div>
       {% endfor %}
     </article>
-    <article class="rank-card">
+    <article class="rank-card" data-rank-panel="week" hidden>
       <h3>Weekly top 20</h3>
       <p class="rank-note">Alliance Duel week</p>
       {% if ranks.week.is_empty() %}

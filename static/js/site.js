@@ -269,6 +269,21 @@ if (rankBoard) {
       showRankDay(button.getAttribute("data-rank-day"));
     });
   });
+  const showRankView = (view) => {
+    rankBoard.querySelectorAll("[data-rank-view]").forEach((button) => {
+      const on = button.getAttribute("data-rank-view") === view;
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    rankBoard.querySelectorAll("[data-rank-panel]").forEach((panel) => {
+      panel.hidden = panel.getAttribute("data-rank-panel") !== view;
+    });
+  };
+  showRankView("day");
+  rankBoard.querySelectorAll("[data-rank-view]").forEach((button) => {
+    button.addEventListener("click", () => {
+      showRankView(button.getAttribute("data-rank-view"));
+    });
+  });
 }
 
 const rankEntry = document.querySelector("[data-rank-entry]");

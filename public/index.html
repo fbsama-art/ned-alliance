@@ -17,7 +17,7 @@
   <link rel="preload" href="/static/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/css/site.css?v=no-time-notes1">
   <link rel="stylesheet" href="/static/css/joey.css?v=duel-rank2">
-  <link rel="stylesheet" href="/static/css/planta.css?v=rank-suggest1">
+  <link rel="stylesheet" href="/static/css/planta.css?v=rank-switch2">
   
 <style>
   .home-sanctuary .sanctuary-choice { display: none; }
@@ -891,8 +891,12 @@
     <h2 id="duel-ranks-heading">Alliance Duel top 20</h2>
     <p>Daily and weekly rankings, entered by hand from the in-game boards. A name that matches the roster shows that player’s profile picture and frame.</p>
   </div>
+  <div class="rank-switch" role="tablist" aria-label="Ranking">
+    <button type="button" role="tab" data-rank-view="day" aria-pressed="true">Daily top</button>
+    <button type="button" role="tab" data-rank-view="week" aria-pressed="false">Weekly top</button>
+  </div>
   <div class="rank-grid">
-    <article class="rank-card">
+    <article class="rank-card" data-rank-panel="day">
       <h3>Daily top 20</h3>
       <p class="rank-note" data-rank-rest hidden>Sunday is a rest day. The daily top 20 returns on Monday. You can still open each duel day of this week.</p>
       <div class="rank-days" role="tablist" aria-label="Duel day">
@@ -914,7 +918,369 @@
       <div data-rank-list="1" hidden>
         <p class="rank-note">Monday · Day 1</p>
         
-        <p class="rank-empty">No ranking entered for this day yet.</p>
+        <ol class="rank-list">
+          
+          <li>
+            <span class="rank-place">
+              
+              <img class="rank-medal" src="/static/ranks/rank-1.png" alt="Rank 1" width="36" height="36">
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329173090619_1797597036794.jpg" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5026.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">LivMooreDieLess</span>
+            <span class="rank-score">32 240 623</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              <img class="rank-medal" src="/static/ranks/rank-2.png" alt="Rank 2" width="36" height="36">
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329642549563_1794889735263.jpg" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">Candivicious</span>
+            <span class="rank-score">19 759 798</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              <img class="rank-medal" src="/static/ranks/rank-3.png" alt="Rank 3" width="36" height="36">
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328063713595_1788882100501.jpg" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">pien81</span>
+            <span class="rank-score">18 429 724</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              4
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329941696827_1791264594006.jpg" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">Mimi73</span>
+            <span class="rank-score">15 494 744</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              5
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">jamespapa</span>
+            <span class="rank-score">15 027 356</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              6
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328368742715_1788066433380.jpg" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">MashieWap</span>
+            <span class="rank-score">13 567 628</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              7
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328685371707_1793350514973.jpg" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5026.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">Glow86</span>
+            <span class="rank-score">13 526 207</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              8
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">JulioExtra</span>
+            <span class="rank-score">12 823 530</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              9
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">boii96</span>
+            <span class="rank-score">12 376 606</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              10
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328025555259_1797416688329.jpg" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">Jonne-Sonne</span>
+            <span class="rank-score">12 324 640</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              11
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328271405371_1794586576137.jpg" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">H3llSt0rm</span>
+            <span class="rank-score">12 061 462</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              12
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">Ximang</span>
+            <span class="rank-score">11 222 013</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              13
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">Minthral</span>
+            <span class="rank-score">10 277 040</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              14
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_329518178619_1791901725632.jpg" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">JollyBahls</span>
+            <span class="rank-score">9 446 175</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              15
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_329132056891_1795616936934.jpg" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">DrOopsies</span>
+            <span class="rank-score">8 527 429</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              16
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90001.png" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">Jackson7</span>
+            <span class="rank-score">7 921 370</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              17
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Favatars%2Fhead_90002.png" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">plivvy</span>
+            <span class="rank-score">7 749 286</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              18
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_328552481083_1793961467762.jpg" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5026.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">DoctorEuan</span>
+            <span class="rank-score">7 630 861</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              19
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FV1_ASTC6_327941447995_1793923213068.jpg" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">Princesbananahamok</span>
+            <span class="rank-score">7 441 487</span>
+          </li>
+          
+          <li>
+            <span class="rank-place">
+              
+              20
+              
+            </span>
+            <span class="member-face">
+              
+              <img class="member-avatar" src="/tracker-image?src=https%3A%2F%2Fphs-image.globallap.com%2FASTC6_328083964219_1791704774237.jpg" alt="" width="40" height="40" loading="lazy">
+              
+              
+              <img class="member-frame" src="/tracker-image?src=https%3A%2F%2Flastasylumtracker.com%2Fstatic%2Fframes%2Fframe_5001.png" alt="" width="48" height="48" loading="lazy">
+              
+            </span>
+            <span class="rank-name">Sunnyyyyy</span>
+            <span class="rank-score">7 295 966</span>
+          </li>
+          
+        </ol>
         
       </div>
       
@@ -954,7 +1320,7 @@
       </div>
       
     </article>
-    <article class="rank-card">
+    <article class="rank-card" data-rank-panel="week" hidden>
       <h3>Weekly top 20</h3>
       <p class="rank-note">Alliance Duel week</p>
       
@@ -10811,6 +11177,6 @@
       <p>Guide pages for alliance players. Confirm changing rules in game. Member figures come from the tracker copy when the server key is configured. <a href="/members">Members</a></p>
     </div>
   </footer>
-  <script src="/static/js/site.js?v=rank-suggest1" defer></script>
+  <script src="/static/js/site.js?v=rank-switch1" defer></script>
 </body>
 </html>

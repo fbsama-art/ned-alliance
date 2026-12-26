@@ -380,9 +380,32 @@ body { padding-top: var(--header-space, var(--header)); }
   margin-bottom: 28px;
 }
 
-.rank-grid {
+.rank-switch {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.rank-switch button {
+  border: 1px solid var(--hairline);
+  background: #1c1c1c;
+  color: #f6f6f4;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rank-switch button[aria-pressed="true"] {
+  background: #f6f6f4;
+  color: #1a120c;
+}
+
+.rank-grid {
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 16px;
 }
 
@@ -559,7 +582,22 @@ body { padding-top: var(--header-space, var(--header)); }
 }
 
 @media (max-width: 760px) {
-  .rank-grid { grid-template-columns: 1fr; }
+  .rank-list li {
+    grid-template-columns: 36px 44px minmax(0, 1fr);
+    grid-template-areas:
+      "place face name"
+      "place face score";
+    gap: 2px 8px;
+  }
+  .rank-list .rank-place { grid-area: place; }
+  .rank-list .member-face { grid-area: face; }
+  .rank-list .rank-name { grid-area: name; }
+  .rank-list .rank-score {
+    grid-area: score;
+    text-align: left;
+    color: #bdbdbd;
+    font-weight: 600;
+  }
   .rank-entry-head { display: none; }
   .rank-entry-row {
     grid-template-columns: 36px minmax(0, 1fr);
