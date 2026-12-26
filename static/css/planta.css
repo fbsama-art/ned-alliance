@@ -597,10 +597,36 @@ select:focus {
   font-size: 1.45rem;
 }
 
+.card-grid .guide-card,
+.card-grid .guide-card:nth-child(n),
 .card-grid .guide-card:hover,
-.card-grid .guide-card:focus-visible {
+.card-grid .guide-card:focus-visible,
+.card-grid .guide-card:nth-child(n):hover,
+.card-grid .guide-card:nth-child(n):focus-visible {
+  background: #1b242e;
+  color: #f6f6f4;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  filter: none;
+}
+
+.card-grid .guide-card .card-kicker {
+  background: rgba(255, 255, 255, 0.08);
+  color: #d5dde6;
+}
+
+.card-grid .guide-card p {
+  color: #c5ced6;
+  opacity: 1;
+}
+
+.card-grid .guide-card:hover,
+.card-grid .guide-card:focus-visible,
+.card-grid .guide-card:nth-child(n):hover,
+.card-grid .guide-card:nth-child(n):focus-visible {
   transform: translateY(-2px);
-  filter: brightness(1.03);
+  background: #243140;
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .era-list { gap: 16px; }
