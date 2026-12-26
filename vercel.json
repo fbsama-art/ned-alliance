@@ -7,6 +7,10 @@
     { "source": "/revival", "destination": "/revival/index.html" },
     { "source": "/frozen", "destination": "/frozen/index.html" },
     { "source": "/elixir", "destination": "/elixir/index.html" },
+    { "source": "/events", "destination": "/events/index.html" },
+    { "source": "/calendar", "destination": "/calendar/index.html" },
+    { "source": "/codes", "destination": "/codes/index.html" },
+    { "source": "/members", "destination": "/members/index.html" },
     { "source": "/sanctuary", "destination": "/sanctuary/index.html" },
     { "source": "/faq", "destination": "/faq/index.html" }
   ]

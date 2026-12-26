@@ -2,7 +2,7 @@
 
 Public English website for **[NED] Noble Elite Destroyers**, Last Plague Asylum, server 315.
 
-This first version is a Rust server that renders guide pages from the alliance notes. It covers Alliance Duel (AvA) tasks and points, the Eras page for Era of Revival and Frozen Era, Elixir Scramble, Sanctuary upgrades on the home page, and the FAQ. Live Last Asylum Tracker data is not wired in yet.
+This first version is a Rust server that renders guide pages from the alliance notes. It covers the alliance snapshot, the weekly calendar, Alliance Duel (AvA) tasks and points, the Eras page for Era of Revival and Frozen Era, the events guide, Elixir Scramble, gift codes, Sanctuary upgrades on the home page, and the FAQ. Live Last Asylum Tracker data is not wired in yet. The members page shows the 24 December 2026 totals only.
 
 ## Run locally
 
@@ -33,12 +33,16 @@ npm run build
 
 | Path | Content |
 |---|---|
-| `/` | Alliance intro, today’s duel tasks and point table, Sanctuary level picker for the next buildings, and links to the guides |
+| `/` | Alliance presentation, today’s duel tasks and point table, Sanctuary level picker for the next buildings, and links to the guides |
+| `/calendar` | Weekly duel and event calendar, with clocks converted to the visitor’s local time |
 | `/ava` | Weekday Alliance Duel themes and point tables |
+| `/events` | Alliance, kingdom, and solo events |
 | `/eras` | Era list. `#revival` and `#frozen` open that era |
 | `/revival` | Redirects to Era of Revival on the Eras page |
 | `/frozen` | Redirects to Frozen Era on the Eras page |
 | `/elixir` | Elixir Scramble |
+| `/codes` | Gift codes collected on 24 December 2026 |
+| `/members` | Alliance snapshot. Live roster, power history, and officer activity are not published |
 | `/sanctuary` | Redirects to the Sanctuary level picker on the home page |
 | `/faq` | FAQ, including items still marked unfinished |
 
@@ -46,4 +50,6 @@ npm run build
 
 Guide text is translated or copied from the NED source notes. Numbers are kept exact. Where those notes disagree (duel points as fixed vs variable, weekday mapping, squad counts, hero lists), the site shows the caveat instead of picking one version.
 
-No API keys belong in this repository. Tracker API notes were background only for this version.
+No API keys belong in this repository. A live member list needs the tracker key on a server. Daily power history needs scheduled storage. Weekly activity stays with R4 and R5 and is not published.
+
+Calendar clocks labeled server time are converted with the player-reported offset UTC−2. The NED notes do not name that offset. The Server Time line in the game settings is the check. Alliance Duel day change stays on 00:00 UTC.

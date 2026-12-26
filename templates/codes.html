@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+<article class="page">
+  <header class="page-hero">
+    <p class="eyebrow">Gift codes</p>
+    <h1>Recent codes</h1>
+    <p class="lede">Codes found on fan sites on 24 December 2026. Validity is not guaranteed. Test each code in game.</p>
+  </header>
+
+  <ul class="code-list">
+    {% for item in codes %}
+    <li class="code-card">
+      <div>
+        <p class="code-value"><code>{{ item.code }}</code></p>
+        <p class="code-note">{{ item.note }}</p>
+      </div>
+      <button class="btn" type="button" data-copy="{{ item.code }}">Copy</button>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <section class="note-panel">
+    <h2>Officers</h2>
+    <p>The published list is the set collected on 24 December 2026. This page has no private storage, so officers cannot add or remove a code from the site itself. Send a code to add or retire, and the list can be updated in the site notes.</p>
+    <p class="caveat">Expired or mistyped codes fail in game. A reward listed here can differ from what the game grants.</p>
+  </section>
+</article>
+{% endblock %}

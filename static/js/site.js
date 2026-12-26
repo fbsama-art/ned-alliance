@@ -43,7 +43,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 if (!reduceMotion && "IntersectionObserver" in window) {
   document.documentElement.classList.add("motion");
   const nodes = document.querySelectorAll(
-    ".hero, .page-hero, .home-duel, .home-sanctuary, .day-jump, .day-block, .era-list, .faq-group, .page > section, .note-panel, .caveat-stack, .site-footer"
+    ".hero, .page-hero, .home-duel, .home-sanctuary, .day-jump, .day-block, .era-list, .faq-group, .page > section, .note-panel, .caveat-stack, .calendar-day, .code-card, .site-footer"
   );
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -138,6 +138,109 @@ function showHomeDuelDay() {
   });
 }
 showHomeDuelDay();
+
+const SERVER_UTC_OFFSET_HOURS = -2;
+
+function pad(value) {
+  return String(value).padStart(2, "0");
+}
+
+function formatLocal(date) {
+  return new Intl.DateTimeFormat(undefined, {
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
+
+function clockParts(date, offsetHours) {
+  const shifted = new Date(date.getTime() + offsetHours * 3600000);
+  return {
+    year: shifted.getUTCFullYear(),
+    month: shifted.getUTCMonth(),
+    day: shifted.getUTCDate(),
+    weekday: shifted.getUTCDay(),
+  };
+}
+
+function utcFromClock(clock, weekday, hour, minute, daily) {
+  const offset = clock === "server" ? SERVER_UTC_OFFSET_HOURS : 0;
+  const parts = clockParts(new Date(), offset);
+  const dayShift = daily || weekday === null ? 0 : (weekday - parts.weekday + 7) % 7;
+  const civil = Date.UTC(parts.year, parts.month, parts.day + dayShift, hour, minute);
+  return new Date(civil - offset * 3600000);
+}
+
+const calendarNow = document.querySelector("[data-calendar-now]");
+if (calendarNow) {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "your local time";
+  calendarNow.textContent = `Times below are shown in ${zone}.`;
+}
+
+document.querySelectorAll("[data-clock]").forEach((node) => {
+  const clock = node.getAttribute("data-clock");
+  const weekdayAttr = node.getAttribute("data-weekday");
+  const weekday = weekdayAttr === null ? null : Number(weekdayAttr);
+  const daily = node.getAttribute("data-daily") === "true";
+  const hour = Number(node.getAttribute("data-hour"));
+  const minute = Number(node.getAttribute("data-minute") || "0");
+  const start = utcFromClock(clock, weekday, hour, minute, daily);
+  const source = node.textContent.trim();
+  let local = `${formatLocal(start)} your time`;
+  const endHour = node.getAttribute("data-end-hour");
+  if (endHour !== null) {
+    const endMinute = Number(node.getAttribute("data-end-minute") || "0");
+    const end = utcFromClock(clock, weekday, Number(endHour), endMinute, daily);
+    local = `${formatLocal(start)}–${formatLocal(end)} your time`;
+  }
+  node.textContent = "";
+  node.append(source, document.createElement("br"), local);
+});
+
+const calendarWeek = document.querySelector("[data-calendar-week]");
+if (calendarWeek) {
+  const serverNow = new Date(Date.now() + SERVER_UTC_OFFSET_HOURS * 3600000);
+  const today = serverNow.getUTCDay();
+  calendarWeek.querySelectorAll("[data-weekday]").forEach((day) => {
+    day.classList.toggle("is-today", Number(day.getAttribute("data-weekday")) === today);
+  });
+}
+
+function copyCode(code) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(code).then(() => true).catch(() => fallbackCopy(code));
+  }
+  return Promise.resolve(fallbackCopy(code));
+}
+
+function fallbackCopy(code) {
+  const field = document.createElement("textarea");
+  field.value = code;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.left = "-9999px";
+  document.body.appendChild(field);
+  field.select();
+  let copied = false;
+  try {
+    copied = document.execCommand("copy");
+  } catch (error) {
+    copied = false;
+  }
+  field.remove();
+  return copied;
+}
+
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const code = button.getAttribute("data-copy") || "";
+    const copied = await copyCode(code);
+    button.textContent = copied ? "Copied" : "Select the code";
+    window.setTimeout(() => {
+      button.textContent = "Copy";
+    }, 1600);
+  });
+});
 
 document.querySelectorAll('.duel-info[href="#duel-caveats"]').forEach((link) => {
   link.addEventListener("click", () => {

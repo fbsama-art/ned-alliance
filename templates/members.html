@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block content %}
+<article class="page">
+  <header class="page-hero">
+    <p class="eyebrow">Alliance snapshot</p>
+    <h1>Members and power</h1>
+    <p class="lede">Public alliance totals from the NED notes, dated 24 December 2026. A live roster is not on this page.</p>
+  </header>
+
+  <dl class="stat-grid">
+    <div>
+      <dt>Alliance</dt>
+      <dd>[NED] Noble Elite Destroyers</dd>
+    </div>
+    <div>
+      <dt>Server</dt>
+      <dd>315</dd>
+    </div>
+    <div>
+      <dt>Leader</dt>
+      <dd>IKS-HdeN</dd>
+    </div>
+    <div>
+      <dt>Language</dt>
+      <dd>English</dd>
+    </div>
+    <div>
+      <dt>Power</dt>
+      <dd>3,911,802,018</dd>
+    </div>
+    <div>
+      <dt>Members</dt>
+      <dd>93 / 100</dd>
+    </div>
+  </dl>
+  <p class="caveat">Power and members are the figures recorded on 24 December 2026. They are not a live reading.</p>
+
+  <section class="note-panel">
+    <h2>What is not published here</h2>
+    <ul>
+      <li><strong>Member list.</strong> Name, power, and Sanctuary level need the tracker call <code>GET /v1/alliances/315/NED</code>. The API key must stay on a server. It is not in this site, and no key is configured.</li>
+      <li><strong>Power history.</strong> A curve needs the alliance total and each member’s power saved once a day. History starts on the first day of saving. That storage is not set up, so there is no curve yet.</li>
+      <li><strong>Weekly activity.</strong> The daily-quest <code>active</code> score runs from 0 to 2,195. A score of 700 or more means regular. It resets Monday 00:00 UTC. This score is for R4 and R5 only, behind a real login. It is not shown on the public site.</li>
+    </ul>
+    <p>Ask R4 and R5 officers for roster or activity questions.</p>
+  </section>
+</article>
+{% endblock %}

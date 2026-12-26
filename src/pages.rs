@@ -20,9 +20,11 @@ pub struct NavItem {
 fn nav(current: &str) -> Vec<NavItem> {
     [
         ("/", "Home"),
-        ("/ava", "Alliance Duel"),
+        ("/calendar", "Calendar"),
+        ("/ava", "Duel"),
+        ("/events", "Events"),
         ("/eras", "Eras"),
-        ("/elixir", "Elixir Scramble"),
+        ("/codes", "Codes"),
         ("/faq", "FAQ"),
     ]
     .into_iter()
@@ -103,9 +105,42 @@ pub async fn frozen() -> Redirect {
 pub async fn elixir() -> Response {
     render(SimpleTemplate {
         title: "Elixir Scramble · NED",
-        nav: nav("/elixir"),
+        nav: nav("/events"),
         page: "elixir",
     })
+}
+
+pub async fn events() -> Response {
+    render(EventsTemplate {
+        title: "Events · NED",
+        nav: nav("/events"),
+    })
+}
+
+pub async fn calendar() -> Response {
+    render(CalendarTemplate {
+        title: "Weekly calendar · NED",
+        nav: nav("/calendar"),
+    })
+}
+
+pub async fn codes() -> Response {
+    render(codes_template())
+}
+
+pub async fn members() -> Response {
+    render(MembersTemplate {
+        title: "Members · NED",
+        nav: nav(""),
+    })
+}
+
+fn codes_template() -> CodesTemplate {
+    CodesTemplate {
+        title: "Gift codes · NED",
+        nav: nav("/codes"),
+        codes: GIFT_CODES,
+    }
 }
 
 pub async fn sanctuary() -> Redirect {
@@ -211,6 +246,75 @@ struct FaqTemplate {
     nav: Vec<NavItem>,
     groups: &'static [FaqGroup],
 }
+
+#[derive(Template)]
+#[template(path = "events.html")]
+struct EventsTemplate {
+    title: &'static str,
+    nav: Vec<NavItem>,
+}
+
+#[derive(Template)]
+#[template(path = "calendar.html")]
+struct CalendarTemplate {
+    title: &'static str,
+    nav: Vec<NavItem>,
+}
+
+#[derive(Template)]
+#[template(path = "codes.html")]
+struct CodesTemplate {
+    title: &'static str,
+    nav: Vec<NavItem>,
+    codes: &'static [GiftCode],
+}
+
+#[derive(Template)]
+#[template(path = "members.html")]
+struct MembersTemplate {
+    title: &'static str,
+    nav: Vec<NavItem>,
+}
+
+pub struct GiftCode {
+    pub code: &'static str,
+    pub note: &'static str,
+}
+
+const GIFT_CODES: &[GiftCode] = &[
+    GiftCode {
+        code: "2026LAPGP",
+        note: "500 Diamonds, reported valid until 31 December 2026",
+    },
+    GiftCode {
+        code: "LAPSRDEC12",
+        note: "Listed as new on 14 December",
+    },
+    GiftCode {
+        code: "LAPGSTAR26",
+        note: "300 Diamonds",
+    },
+    GiftCode {
+        code: "K7N6X9Q2",
+        note: "200 Diamonds",
+    },
+    GiftCode {
+        code: "GSTAR777",
+        note: "Reward listings vary",
+    },
+    GiftCode {
+        code: "LAKIND26",
+        note: "200 Diamonds",
+    },
+    GiftCode {
+        code: "LAW2CAFE",
+        note: "200 Diamonds",
+    },
+    GiftCode {
+        code: "LADCEX1223",
+        note: "100 Diamonds",
+    },
+];
 
 pub struct TodayBrief {
     pub kicker: &'static str,
@@ -1005,8 +1109,30 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         out_dir.join("elixir/index.html"),
         render_html(SimpleTemplate {
             title: "Elixir Scramble · NED",
-            nav: nav("/elixir"),
+            nav: nav("/events"),
             page: "elixir",
+        })?,
+    )?;
+    write_page(
+        out_dir.join("events/index.html"),
+        render_html(EventsTemplate {
+            title: "Events · NED",
+            nav: nav("/events"),
+        })?,
+    )?;
+    write_page(
+        out_dir.join("calendar/index.html"),
+        render_html(CalendarTemplate {
+            title: "Weekly calendar · NED",
+            nav: nav("/calendar"),
+        })?,
+    )?;
+    write_page(out_dir.join("codes/index.html"), render_html(codes_template())?)?;
+    write_page(
+        out_dir.join("members/index.html"),
+        render_html(MembersTemplate {
+            title: "Members · NED",
+            nav: nav(""),
         })?,
     )?;
     write_page(
