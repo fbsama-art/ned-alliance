@@ -390,9 +390,19 @@ if (countdown) {
   const label = countdown.querySelector("[data-countdown-label]");
   const ring = countdown.querySelector("[data-countdown-ring]");
   const circumference = 326.73;
+  const resetNote = countdown.querySelector("[data-countdown-reset]");
   const tick = () => {
     const now = new Date();
-    const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+    let next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 2);
+    if (now.getTime() >= next) next += 86400000;
+    if (resetNote) {
+      const local = new Intl.DateTimeFormat("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZoneName: "short",
+      }).format(new Date(next));
+      resetNote.textContent = `${local}, 00:00 server time. The ring empties as that reset gets closer.`;
+    }
     const remaining = Math.max(0, next - now.getTime());
     const hours = Math.floor(remaining / 3600000);
     const minutes = Math.floor((remaining % 3600000) / 60000);
