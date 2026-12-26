@@ -662,6 +662,26 @@ body { padding-top: var(--header-space, var(--header)); }
   margin: 0 0 16px;
 }
 
+.admin-board-picker {
+  display: grid;
+  gap: 6px;
+  max-width: 28rem;
+}
+
+.admin-board-picker select {
+  width: 100%;
+  border: 1px solid var(--hairline);
+  background: #1c1c1c;
+  color: #f6f6f4;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.admin-page [data-rank-panel][hidden] {
+  display: none;
+}
+
 .participation-table {
   width: 100%;
   border-collapse: collapse;
