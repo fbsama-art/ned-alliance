@@ -4,7 +4,13 @@ mod tracker;
 
 use std::net::SocketAddr;
 
-use axum::{routing::get, Router};
+use axum::{
+    extract::Request,
+    middleware::{self, Next},
+    response::{IntoResponse, Redirect, Response},
+    routing::get,
+    Router,
+};
 use tower_http::{
     services::{ServeDir, ServeFile},
     trace::TraceLayer,
@@ -59,6 +65,7 @@ async fn main() {
         .fallback(pages::not_found)
         .route_service("/og.jpg", ServeFile::new("public/og.jpg"))
         .nest_service("/static", ServeDir::new("static"))
+        .layer(middleware::from_fn(redirect_trailing_slash))
         .layer(TraceLayer::new_for_http());
 
     let port = std::env::var("PORT")
@@ -76,6 +83,23 @@ async fn main() {
         .with_graceful_shutdown(shutdown_signal())
         .await
         .expect("server error");
+}
+
+async fn redirect_trailing_slash(req: Request, next: Next) -> Response {
+    let uri = req.uri().clone();
+    let path = uri.path();
+    if path.len() > 1 && path.ends_with('/') {
+        let mut target = path.trim_end_matches('/').to_string();
+        if target.is_empty() {
+            target.push('/');
+        }
+        if let Some(query) = uri.query() {
+            target.push('?');
+            target.push_str(query);
+        }
+        return Redirect::permanent(&target).into_response();
+    }
+    next.run(req).await
 }
 
 async fn shutdown_signal() {

@@ -1844,6 +1844,42 @@ select:focus {
   }
 }
 
+.page-members .page-hero-members {
+  padding: 4px 0 10px;
+  margin-bottom: 12px;
+}
+
+.page-members .page-hero-members h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+  line-height: 1.05;
+}
+
+.page-members .page-hero-members .lede {
+  margin: 0;
+  max-width: 62ch;
+}
+
+.page-members .member-roster {
+  margin: 0 0 28px;
+}
+
+.page-members .member-search {
+  margin-bottom: 12px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn,
   .card-grid .guide-card,

@@ -1,50 +1,19 @@
 {% extends "layout.html" %}
 {% block content %}
-<article class="page">
-  <header class="page-hero">
+<article class="page page-members">
+  <header class="page-hero page-hero-members">
     <p class="eyebrow">Alliance snapshot</p>
-    <h1>Members and power</h1>
+    <h1>Members</h1>
     {% if roster.live %}
-    <p class="lede">Names, ranks, Sanctuary levels, power, kills, and recorded squads from the Last Asylum Tracker. Alliance Duel points are not in that tracker.</p>
+    <p class="lede">{{ roster.members }} · Leader {{ roster.leader }} · Server 315. Open a name for the squads the tracker last recorded.</p>
     {% else %}
     <p class="lede">Public alliance totals from the NED notes, dated 24 December 2026. A live roster is not on this page.</p>
     {% endif %}
   </header>
 
-  <dl class="stat-grid">
-    <div>
-      <dt>Alliance</dt>
-      <dd>[NED] Noble Elite Destroyers</dd>
-    </div>
-    <div>
-      <dt>Server</dt>
-      <dd>315</dd>
-    </div>
-    <div>
-      <dt>Leader</dt>
-      <dd>{{ roster.leader }}</dd>
-    </div>
-    <div>
-      <dt>Language</dt>
-      <dd>English</dd>
-    </div>
-    <div>
-      <dt>Power</dt>
-      <dd>{{ roster.power }}</dd>
-    </div>
-    <div>
-      <dt>Members</dt>
-      <dd>{{ roster.members }}</dd>
-    </div>
-  </dl>
-  <p class="caveat">{{ roster.note }}</p>
-
   {% if roster.live %}
   <section class="member-roster" aria-labelledby="roster-heading">
-    <div class="section-head">
-      <h2 id="roster-heading">Roster</h2>
-      <p>Open a name to see the squads the tracker last recorded. Hero levels are the levels on that recording.</p>
-    </div>
+    <h2 id="roster-heading" class="visually-hidden">Roster</h2>
     <label class="member-search">
       <span>Find a member</span>
       <input type="search" data-member-search placeholder="Name, rank, or Sanctuary" autocomplete="off">
@@ -153,6 +122,34 @@
     </div>
   </section>
   {% endif %}
+
+  <dl class="stat-grid">
+    <div>
+      <dt>Alliance</dt>
+      <dd>[NED] Noble Elite Destroyers</dd>
+    </div>
+    <div>
+      <dt>Server</dt>
+      <dd>315</dd>
+    </div>
+    <div>
+      <dt>Leader</dt>
+      <dd>{{ roster.leader }}</dd>
+    </div>
+    <div>
+      <dt>Language</dt>
+      <dd>English</dd>
+    </div>
+    <div>
+      <dt>Power</dt>
+      <dd>{{ roster.power }}</dd>
+    </div>
+    <div>
+      <dt>Members</dt>
+      <dd>{{ roster.members }}</dd>
+    </div>
+  </dl>
+  <p class="caveat">{{ roster.note }}</p>
 
   <section class="note-panel">
     <h2>What is not published here</h2>
