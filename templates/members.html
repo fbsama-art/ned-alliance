@@ -1,13 +1,13 @@
 {% extends "layout.html" %}
 {% block content %}
-<article class="page">
+<article class="page" data-members-page data-roster-live="{% if roster.live %}1{% else %}0{% endif %}">
   <header class="page-hero">
     <p class="eyebrow">Alliance snapshot</p>
     <h1>Members and power</h1>
     {% if roster.live %}
-    <p class="lede">Names, ranks, Sanctuary levels, power, kills, and recorded squads from the Last Asylum Tracker. Alliance Duel points are not in that tracker.</p>
+    <p class="lede" data-members-lede>Names, ranks, Sanctuary levels, power, kills, and recorded squads from the Last Asylum Tracker. Alliance Duel points are not in that tracker.</p>
     {% else %}
-    <p class="lede">Public alliance totals from the NED notes, dated 24 December 2026. A live roster is not on this page.</p>
+    <p class="lede" data-members-lede>Public alliance totals from the NED notes, dated 24 December 2026. A live roster is not on this page.</p>
     {% endif %}
   </header>
 
@@ -22,7 +22,7 @@
     </div>
     <div>
       <dt>Leader</dt>
-      <dd>{{ roster.leader }}</dd>
+      <dd data-members-leader>{{ roster.leader }}</dd>
     </div>
     <div>
       <dt>Language</dt>
@@ -30,15 +30,16 @@
     </div>
     <div>
       <dt>Power</dt>
-      <dd>{{ roster.power }}</dd>
+      <dd data-members-power>{{ roster.power }}</dd>
     </div>
     <div>
       <dt>Members</dt>
-      <dd>{{ roster.members }}</dd>
+      <dd data-members-count>{{ roster.members }}</dd>
     </div>
   </dl>
-  <p class="caveat">{{ roster.note }}</p>
+  <p class="caveat" data-members-note>{{ roster.note }}</p>
 
+  <div data-members-roster>
   {% if roster.live %}
   <section class="member-roster" aria-labelledby="roster-heading">
     <div class="section-head">
@@ -153,6 +154,7 @@
     </div>
   </section>
   {% endif %}
+  </div>
 
   <section class="note-panel">
     <h2>What is not published here</h2>
