@@ -23,28 +23,28 @@
 }
 
 :root {
-  --bg: #0B0E17;
-  --bg-elev: #151A28;
-  --bg-soft: #1b2233;
-  --bg-hover: #222a3d;
-  --surface: #151A28;
-  --line: #2A3145;
-  --text: #F2F4F8;
-  --muted: #A7B0C3;
-  --amber: #FFB547;
-  --mint: #5CF2A5;
-  --violet: #8B7CFF;
-  --coral: #FF6B6B;
-  --ice: #6FD3FF;
+  --bg: #000000;
+  --bg-elev: #141414;
+  --bg-soft: #1c1c1c;
+  --bg-hover: #242424;
+  --surface: #141414;
+  --line: #2a2a2a;
+  --text: #ffffff;
+  --muted: #a3a3a3;
+  --amber: #ffffff;
+  --mint: #ffffff;
+  --violet: #8b5cff;
+  --coral: #ff6b6b;
+  --ice: #6fd3ff;
   --gold: var(--amber);
-  --gold-strong: #ffd089;
-  --gold-bright: #ffe0a8;
-  --ink: #1a1208;
-  --slate: #4a596c;
+  --gold-strong: #ffffff;
+  --gold-bright: #ffffff;
+  --ink: #111111;
+  --slate: #4a4a4a;
   --danger: var(--coral);
-  --radius: 20px;
-  --wrap: 1160px;
-  --header: 78px;
+  --radius: 28px;
+  --wrap: 1180px;
+  --header: 148px;
   --shadow: 0 24px 48px rgba(0, 0, 0, 0.46);
   --panel: var(--surface);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
