@@ -28,7 +28,9 @@ body {
 
 .site-header,
 .site-header.is-scrolled {
-  background: #000;
+  background:
+    radial-gradient(900px 480px at 85% -40px, rgba(126, 154, 184, 0.16), transparent 58%),
+    linear-gradient(180deg, #1a2129 0%, #161c22 100%);
   border-bottom: 1px solid transparent;
   box-shadow: none;
   backdrop-filter: none;
@@ -36,7 +38,14 @@ body {
 
 .site-header.is-scrolled {
   border-bottom-color: var(--hairline);
-  background: #000;
+  background: #161c22;
+}
+
+body:has(.hero) .site-header:not(.is-scrolled) {
+  background:
+    radial-gradient(760px 280px at 12% 0%, rgba(196, 112, 62, 0.34), transparent 62%),
+    radial-gradient(680px 240px at 88% 100%, rgba(92, 64, 48, 0.22), transparent 64%),
+    linear-gradient(180deg, #241910 0%, #1c1511 100%);
 }
 
 .site-header {
@@ -170,9 +179,11 @@ body { padding-top: var(--header-space, var(--header)); }
   width: 100vw;
   transform: translateX(-50%);
   background:
-    radial-gradient(760px 420px at 12% 18%, rgba(196, 112, 62, 0.34), transparent 62%),
-    radial-gradient(680px 380px at 88% 78%, rgba(92, 64, 48, 0.28), transparent 64%),
-    linear-gradient(180deg, #241910 0%, #1a1410 58%, #161310 100%);
+    linear-gradient(118deg, transparent 0 46%, rgba(240, 196, 154, 0.10) 46% 47.1%, transparent 47.1% 62%, rgba(240, 196, 154, 0.06) 62% 62.7%, transparent 62.7%),
+    radial-gradient(ellipse 78% 90% at -8% 36%, rgba(214, 122, 64, 0.55), transparent 62%),
+    radial-gradient(ellipse 54% 70% at 108% 88%, rgba(138, 72, 40, 0.46), transparent 64%),
+    radial-gradient(ellipse 36% 42% at 72% 8%, rgba(255, 214, 170, 0.10), transparent 70%),
+    linear-gradient(180deg, #2a1b12 0%, #1b130f 58%, #120e0c 100%);
 }
 
 .hero-stats {
@@ -1167,15 +1178,23 @@ select:focus {
 @media (max-width: 1100px) {
   .site-header,
   .site-header.is-scrolled {
-    background: #000;
+    background: #1a2129;
     backdrop-filter: none;
   }
 
+  body:has(.hero) .site-header:not(.is-scrolled) {
+    background: #241910;
+  }
+
   .site-nav {
-    background: #000;
+    background: #1a2129;
     border: 0;
     border-radius: 0;
     box-shadow: none;
+  }
+
+  body:has(.hero) .site-header:not(.is-scrolled) .site-nav {
+    background: #241910;
   }
 
   .site-nav a {
