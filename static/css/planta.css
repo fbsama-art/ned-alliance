@@ -1187,6 +1187,14 @@ select:focus {
 .sanctuary-picker select {
   flex: 1 1 auto;
   min-width: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 42px 0 18px;
+  background-color: #181818;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.2 1.4 6 6.2l4.8-4.8' fill='none' stroke='%23f6f6f4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px 8px;
 }
 
 .sanctuary-stepper {
