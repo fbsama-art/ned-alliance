@@ -205,15 +205,15 @@ fn today_brief() -> TodayBrief {
         None => TodayBrief {
             kicker: "Sunday · UTC",
             title: "Rest day",
-            detail: "The uploaded duel notes treat Sunday as rest: prepare for next week. Confirm the in-game timer, because the weekday mapping still needs checking.",
+            detail: "Sunday in UTC is treated as a rest day. There is no Alliance Duel task list. The notes say to prepare for next week.",
             href: "#today-duel",
             cta: "Open today’s tasks",
         },
         Some(number) => {
             let day = &DUEL_DAYS[(number - 1) as usize];
             TodayBrief {
-                kicker: "Provisional mapping · UTC",
-                title: day.theme,
+                kicker: day.card_kicker,
+                title: day.card_title,
                 detail: day.today_blurb,
                 href: "#today-duel",
                 cta: "See today’s point table",
@@ -338,6 +338,8 @@ pub struct DuelDay {
     pub number: u8,
     pub weekday: &'static str,
     pub theme: &'static str,
+    pub card_kicker: &'static str,
+    pub card_title: &'static str,
     pub today_blurb: &'static str,
     pub tasks: &'static [TaskRow],
 }
@@ -465,7 +467,9 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 1,
         weekday: "Monday",
         theme: "Raven and resources",
-        today_blurb: "If the provisional weekday map holds, today is Day 1: Falcon Quest, Raven Essence, stamina, and gathering. Points can vary with research.",
+        card_kicker: "Monday · UTC",
+        card_title: "Day 1 · Raven and resources",
+        today_blurb: "Monday in UTC is treated as Alliance Duel Day 1. Main actions: Falcon Quest, Raven Essence, stamina, and gathering. Points can vary with research.",
         tasks: &[
             TaskRow { task: "Complete the Falcon Quest once", points: "25,000" },
             TaskRow { task: "Consume 1 Raven Essence", points: "5,000" },
@@ -484,7 +488,9 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 2,
         weekday: "Tuesday",
         theme: "Construction and operations",
-        today_blurb: "If the provisional weekday map holds, today is Day 2: UR Caravans, UR Covert Operations, construction speedups, and building power.",
+        card_kicker: "Tuesday · UTC",
+        card_title: "Day 2 · Construction and operations",
+        today_blurb: "Tuesday in UTC is treated as Alliance Duel Day 2. Main actions: UR Caravans, UR Covert Operations, construction speedups, and building power.",
         tasks: &[
             TaskRow { task: "Deploy a UR Caravan", points: "215,000" },
             TaskRow { task: "Run 1 UR Covert Operation", points: "161,250" },
@@ -499,7 +505,9 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 3,
         weekday: "Wednesday",
         theme: "Research and equipment",
-        today_blurb: "If the provisional weekday map holds, today is Day 3: Raven gear chests, Falcon Quest, Study Scrolls, and research speedups.",
+        card_kicker: "Wednesday · UTC",
+        card_title: "Day 3 · Research and equipment",
+        today_blurb: "Wednesday in UTC is treated as Alliance Duel Day 3. Main actions: Raven gear chests, Falcon Quest, Study Scrolls, and research speedups.",
         tasks: &[
             TaskRow { task: "Open 1 Raven Gear Chest Lv. 7", points: "1,620,000" },
             TaskRow { task: "Open 1 Raven Gear Chest Lv. 6", points: "540,000" },
@@ -520,7 +528,9 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 4,
         weekday: "Thursday",
         theme: "Heroes",
-        today_blurb: "If the provisional weekday map holds, today is Day 4: hero fragments, recruitment, and skill badges.",
+        card_kicker: "Thursday · UTC",
+        card_title: "Day 4 · Heroes",
+        today_blurb: "Thursday in UTC is treated as Alliance Duel Day 4. Main actions: hero fragments, recruitment, and skill badges.",
         tasks: &[
             TaskRow { task: "Use 1 UR Hero Fragment", points: "20,000" },
             TaskRow { task: "Use 1 SSR Hero Fragment", points: "7,000" },
@@ -536,7 +546,9 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 5,
         weekday: "Friday",
         theme: "Training",
-        today_blurb: "If the provisional weekday map holds, today is Day 5: training, plus research and construction speedups, and soldier training by level.",
+        card_kicker: "Friday · UTC",
+        card_title: "Day 5 · Training",
+        today_blurb: "Friday in UTC is treated as Alliance Duel Day 5. Main actions: training, plus research and construction speedups, and soldier training by level.",
         tasks: &[
             TaskRow { task: "Complete the Falcon Quest once", points: "25,000" },
             TaskRow { task: "Use 1 min of training speedup", points: "125" },
@@ -552,7 +564,9 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 6,
         weekday: "Saturday",
         theme: "Combat",
-        today_blurb: "If the provisional weekday map holds, today is Day 6: UR Caravans, UR Covert Operations, speedups, and soldier combat points.",
+        card_kicker: "Saturday · UTC",
+        card_title: "Day 6 · Combat",
+        today_blurb: "Saturday in UTC is treated as Alliance Duel Day 6. Main actions: UR Caravans, UR Covert Operations, speedups, and soldier combat points.",
         tasks: &[
             TaskRow { task: "Deploy a UR Caravan", points: "215,000" },
             TaskRow { task: "Run 1 UR Covert Operation", points: "161,250" },

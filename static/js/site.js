@@ -207,7 +207,7 @@ if (todayCard) {
     if (kicker) kicker.textContent = "Sunday · UTC";
     if (title) title.textContent = "Rest day";
     if (detail) {
-      detail.textContent = "The uploaded duel notes treat Sunday as rest: prepare for next week. Confirm the in-game timer, because the weekday mapping still needs checking.";
+      detail.textContent = "Sunday in UTC is treated as a rest day. There is no Alliance Duel task list. The notes say to prepare for next week.";
     }
     if (cta) {
       cta.textContent = "Open today’s tasks →";
@@ -216,8 +216,8 @@ if (todayCard) {
   } else {
     const source = document.querySelector(`#today-data [data-day="${dayNumber}"]`);
     if (source) {
-      if (kicker) kicker.textContent = "Provisional mapping · UTC";
-      if (title) title.textContent = source.getAttribute("data-theme") || "";
+      if (kicker) kicker.textContent = source.getAttribute("data-kicker") || "";
+      if (title) title.textContent = source.getAttribute("data-title") || source.getAttribute("data-theme") || "";
       if (detail) detail.textContent = source.getAttribute("data-blurb") || "";
       if (cta) {
         cta.textContent = "See today’s point table →";
@@ -494,8 +494,8 @@ document.querySelectorAll("[data-day]").forEach((node) => {
   node.classList.toggle("is-today", isToday);
   const label = node.querySelector("[data-day-label]");
   if (label) {
-    const base = label.textContent.replace(" · provisional today", "");
-    label.textContent = isToday ? `${base} · provisional today` : base;
+    const base = label.textContent.replace(" · today", "");
+    label.textContent = isToday ? `${base} · today` : base;
   }
 });
 
