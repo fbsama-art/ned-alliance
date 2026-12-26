@@ -4,7 +4,7 @@
   <header class="page-hero">
     <p class="eyebrow">Alliance Duel</p>
     <h1>Fill the top 20</h1>
-    <p class="lede">Enter the names and scores from the in-game daily and weekly boards. Leave a row empty to skip it. The home page shows the saved lists.</p>
+    <p class="lede">Enter the names and scores from the in-game daily and weekly boards. Start typing a roster name to see matching players. Leave a row empty to skip it. The home page shows the saved lists.</p>
   </header>
 
   {% if saved %}
@@ -14,7 +14,13 @@
   <p class="rank-saved" role="alert">The rankings could not be saved. Try again.</p>
   {% endif %}
 
-  <form method="post" action="/rank-entry" class="rank-entry-form">
+  <div id="rank-players" hidden>
+    {% for player in players %}
+    <span data-rank-player data-name="{{ player.name }}" data-search="{{ player.name }}" data-avatar="{{ player.avatar }}" data-frame="{{ player.frame }}" data-initial="{{ player.initial }}"></span>
+    {% endfor %}
+  </div>
+
+  <form method="post" action="/rank-entry" class="rank-entry-form" data-rank-entry>
     {% for day in editor.days %}
     <section class="rank-card">
       <h2>Day {{ day.number }} · {{ day.weekday }}</h2>

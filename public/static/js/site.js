@@ -271,6 +271,94 @@ if (rankBoard) {
   });
 }
 
+const rankEntry = document.querySelector("[data-rank-entry]");
+if (rankEntry) {
+  const players = [...document.querySelectorAll("[data-rank-player]")].map((node) => ({
+    name: node.getAttribute("data-name") || "",
+    search: (node.getAttribute("data-search") || "").toLowerCase(),
+    avatar: node.getAttribute("data-avatar") || "",
+    frame: node.getAttribute("data-frame") || "",
+    initial: node.getAttribute("data-initial") || "?",
+  }));
+  let openList = null;
+  const closeList = () => {
+    if (openList) openList.remove();
+    openList = null;
+  };
+  const showMatches = (input) => {
+    closeList();
+    const query = input.value.trim().toLowerCase();
+    if (!query) return;
+    const matches = players.filter((player) => player.search.includes(query)).slice(0, 8);
+    if (!matches.length) return;
+    const list = document.createElement("div");
+    list.className = "rank-suggest";
+    list.setAttribute("role", "listbox");
+    matches.forEach((player) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "rank-suggest-item";
+      button.setAttribute("role", "option");
+      const face = document.createElement("span");
+      face.className = "member-face";
+      if (player.avatar) {
+        const image = document.createElement("img");
+        image.className = "member-avatar";
+        image.src = player.avatar;
+        image.alt = "";
+        image.width = 40;
+        image.height = 40;
+        face.append(image);
+      } else {
+        const letter = document.createElement("span");
+        letter.className = "member-avatar is-letter";
+        letter.textContent = player.initial;
+        face.append(letter);
+      }
+      if (player.frame) {
+        const frame = document.createElement("img");
+        frame.className = "member-frame";
+        frame.src = player.frame;
+        frame.alt = "";
+        frame.width = 48;
+        frame.height = 48;
+        face.append(frame);
+      }
+      const name = document.createElement("span");
+      name.textContent = player.name;
+      button.append(face, name);
+      button.addEventListener("mousedown", (event) => {
+        event.preventDefault();
+        input.value = player.name;
+        closeList();
+        input.focus();
+      });
+      list.append(button);
+    });
+    input.parentElement.append(list);
+    openList = list;
+  };
+  rankEntry.querySelectorAll('input[name*="-name-"]').forEach((input) => {
+    input.setAttribute("autocomplete", "off");
+    input.addEventListener("input", () => showMatches(input));
+    input.addEventListener("focus", () => showMatches(input));
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeList();
+      if (event.key === "Enter" && openList) {
+        const first = openList.querySelector("button");
+        if (first) {
+          event.preventDefault();
+          input.value = first.querySelector("span:last-child").textContent;
+          closeList();
+        }
+      }
+    });
+    input.addEventListener("blur", () => {
+      window.setTimeout(closeList, 120);
+    });
+  });
+}
+
 function pad(value) {
   return String(value).padStart(2, "0");
 }

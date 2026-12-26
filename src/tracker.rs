@@ -91,6 +91,7 @@ pub struct GiftList {
 
 #[derive(Clone)]
 pub struct FaceView {
+    pub name: String,
     pub keys: Vec<String>,
     pub avatar: String,
     pub frame: String,
@@ -426,6 +427,7 @@ fn load_faces() -> Result<Vec<FaceView>, String> {
             .map(|letter| letter.to_uppercase().to_string())
             .unwrap_or_else(|| "?".to_string());
         faces.push(FaceView {
+            name,
             keys,
             avatar: tracker_image(member.avatar_url),
             frame: tracker_image(member.frame_url),

@@ -226,6 +226,7 @@ struct RankEntryTemplate {
     title: &'static str,
     nav: Vec<NavItem>,
     editor: crate::rankings::RankEditor,
+    players: Vec<crate::tracker::FaceView>,
     saved: bool,
     failed: bool,
 }
@@ -237,10 +238,15 @@ pub struct RankEntryQuery {
 }
 
 pub async fn rank_entry(Query(query): Query<RankEntryQuery>) -> Response {
+    let mut players = tokio::task::spawn_blocking(crate::tracker::faces)
+        .await
+        .unwrap_or_default();
+    players.sort_by(|left, right| left.name.to_lowercase().cmp(&right.name.to_lowercase()));
     render(RankEntryTemplate {
         title: "Fill the top 20 · NED",
         nav: nav(""),
         editor: crate::rankings::editor(),
+        players,
         saved: query.saved.as_deref() == Some("1"),
         failed: query.failed.as_deref() == Some("1"),
     })

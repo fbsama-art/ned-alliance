@@ -485,7 +485,45 @@ body { padding-top: var(--header-space, var(--header)); }
 }
 
 .rank-entry-row {
+  position: relative;
   margin: 0 0 8px;
+}
+
+.rank-suggest {
+  position: absolute;
+  z-index: 4;
+  left: 58px;
+  right: 0;
+  top: calc(100% - 4px);
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  background: #1c1c1c;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.rank-suggest-item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #f6f6f4;
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+  padding: 4px 6px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.rank-suggest-item:hover,
+.rank-suggest-item:focus-visible {
+  background: #2a241c;
 }
 
 .rank-entry-row input {
@@ -528,6 +566,9 @@ body { padding-top: var(--header-space, var(--header)); }
   }
   .rank-entry-row input[name*="-score-"] {
     grid-column: 2;
+  }
+  .rank-suggest {
+    left: 46px;
   }
 }
 
