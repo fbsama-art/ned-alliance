@@ -340,13 +340,6 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
   });
 });
 
-document.querySelectorAll('.duel-info[href="#duel-caveats"]').forEach((link) => {
-  link.addEventListener("click", () => {
-    const notes = document.querySelector("#duel-caveats");
-    if (notes && notes.tagName === "DETAILS") notes.open = true;
-  });
-});
-
 const countdown = document.querySelector("[data-countdown]");
 if (countdown) {
   const label = countdown.querySelector("[data-countdown-label]");

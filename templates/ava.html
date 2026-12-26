@@ -7,13 +7,6 @@
     <p class="lede">Tasks and points recorded from alliance duel screenshots. Use them to decide what to spend today, then confirm the live values in game.</p>
   </header>
 
-  <details class="duel-notes" id="duel-caveats">
-    <summary>Day notes</summary>
-    <p><strong>Points can vary.</strong> The AvA notes say these values can change with each player’s research. The FAQ lists some of the same totals as if they were fixed. Treat the tables as a guide.</p>
-    <p><strong>Weekday mapping needs confirmation.</strong> Day 1 is shown here as Monday through Day 6 as Saturday, matching the uploaded notes. That mapping is marked “to confirm” in the source.</p>
-    <p><strong>Day change.</strong> The FAQ says the duel day changes at 00:00 UTC according to a player wiki. Check the in-game timer.</p>
-  </details>
-
   <nav class="day-jump" aria-label="Duel days">
     {% for day in days %}
       <a href="#{{ day.id }}" data-day="{{ day.number }}" class="{% if day.is_today %}is-today{% endif %}">
@@ -32,7 +25,6 @@
     <div class="duel-body">
       <div class="duel-dayline">
         <h2 class="duel-day">Day {{ day.number }}</h2>
-        <a class="duel-info" href="#duel-caveats" aria-label="Points and day notes">!</a>
       </div>
       <p class="duel-meta" data-day-label>{{ day.weekday }}{% if day.is_today %} · provisional today{% endif %}</p>
       <p class="duel-theme">{{ day.theme }}</p>
