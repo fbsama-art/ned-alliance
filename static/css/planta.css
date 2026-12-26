@@ -1055,6 +1055,10 @@ select:focus {
 
 .squad-seen { margin-top: 8px; }
 
+.era-countdown {
+  margin: 22px 0 28px;
+}
+
 .countdown {
   border-radius: 22px;
 }
