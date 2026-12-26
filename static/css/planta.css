@@ -16,27 +16,27 @@
   --chip: rgba(255, 255, 255, 0.06);
 }
 
-html { color-scheme: dark; }
+html { color-scheme: dark; overflow-x: clip; }
 
 body {
   background:
-    radial-gradient(1200px 480px at 50% -120px, rgba(255, 255, 255, 0.045), transparent 62%),
-    var(--bg);
+    radial-gradient(900px 480px at 85% -40px, rgba(126, 154, 184, 0.16), transparent 58%),
+    linear-gradient(180deg, #1a2129 0%, #141a20 46%, #10151a 100%);
   color: var(--text);
   letter-spacing: -0.011em;
 }
 
 .site-header,
 .site-header.is-scrolled {
-  background: rgba(7, 7, 7, 0.86);
+  background: #000;
   border-bottom: 1px solid transparent;
   box-shadow: none;
-  backdrop-filter: blur(16px);
+  backdrop-filter: none;
 }
 
 .site-header.is-scrolled {
   border-bottom-color: var(--hairline);
-  background: rgba(7, 7, 7, 0.94);
+  background: #000;
 }
 
 .site-header {
@@ -154,8 +154,25 @@ body { padding-top: var(--header-space, var(--header)); }
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   align-items: stretch;
   padding-top: 18px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -48px;
+  bottom: -28px;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(760px 420px at 12% 18%, rgba(196, 112, 62, 0.34), transparent 62%),
+    radial-gradient(680px 380px at 88% 78%, rgba(92, 64, 48, 0.28), transparent 64%),
+    linear-gradient(180deg, #241910 0%, #1a1410 58%, #161310 100%);
 }
 
 .hero-stats {
@@ -1119,12 +1136,12 @@ select:focus {
 @media (max-width: 1100px) {
   .site-header,
   .site-header.is-scrolled {
-    background: #070707;
+    background: #000;
     backdrop-filter: none;
   }
 
   .site-nav {
-    background: #070707;
+    background: #000;
     border: 0;
     border-radius: 0;
     box-shadow: none;
