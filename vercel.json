@@ -3,6 +3,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/today", "destination": "/today/index.html" },
     { "source": "/ava", "destination": "/ava/index.html" },
     { "source": "/revival", "destination": "/revival/index.html" },
     { "source": "/frozen", "destination": "/frozen/index.html" },

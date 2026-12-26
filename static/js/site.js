@@ -1,18 +1,24 @@
-const toggle = document.querySelector(".nav-toggle");
+const toggles = [...document.querySelectorAll(".nav-toggle")];
 const nav = document.querySelector("#site-nav");
 const header = document.querySelector(".site-header");
 
 function setNavOpen(open) {
-  if (!toggle || !nav) return;
+  if (!nav) return;
   nav.classList.toggle("open", open);
-  toggle.setAttribute("aria-expanded", String(open));
-  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  toggles.forEach((toggle) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    if (!toggle.classList.contains("bottom-more")) {
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+  });
   document.body.classList.toggle("nav-open", open);
 }
 
-if (toggle && nav) {
-  toggle.addEventListener("click", () => {
-    setNavOpen(!nav.classList.contains("open"));
+if (toggles.length && nav) {
+  toggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      setNavOpen(!nav.classList.contains("open"));
+    });
   });
 
   nav.querySelectorAll("a").forEach((link) => {
@@ -21,15 +27,24 @@ if (toggle && nav) {
 
   document.addEventListener("click", (event) => {
     if (!nav.classList.contains("open")) return;
-    if (nav.contains(event.target) || toggle.contains(event.target)) return;
+    if (nav.contains(event.target) || toggles.some((toggle) => toggle.contains(event.target))) return;
     setNavOpen(false);
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && nav.classList.contains("open")) {
       setNavOpen(false);
-      toggle.focus();
+      toggles[0].focus();
     }
+  });
+}
+
+const bottomNav = document.querySelector(".bottom-nav");
+if (bottomNav) {
+  const path = location.pathname.replace(/\/$/, "") || "/";
+  bottomNav.querySelectorAll("a").forEach((link) => {
+    const href = link.getAttribute("href");
+    if (href === path) link.setAttribute("aria-current", "page");
   });
 }
 
@@ -105,8 +120,8 @@ if (todayCard) {
       detail.textContent = "The uploaded duel notes treat Sunday as rest: prepare for next week. Confirm the in-game timer, because the weekday mapping still needs checking.";
     }
     if (cta) {
-      cta.textContent = "Open the duel guide →";
-      cta.setAttribute("href", "/ava");
+      cta.textContent = "Open today’s tasks →";
+      cta.setAttribute("href", "/today");
     }
   } else {
     const source = document.querySelector(`#today-data [data-day="${dayNumber}"]`);
@@ -116,7 +131,7 @@ if (todayCard) {
       if (detail) detail.textContent = source.getAttribute("data-blurb") || "";
       if (cta) {
         cta.textContent = "See today’s point table →";
-        cta.setAttribute("href", "#today-duel");
+        cta.setAttribute("href", "/today");
       }
     }
   }
@@ -248,6 +263,76 @@ document.querySelectorAll('.duel-info[href="#duel-caveats"]').forEach((link) => 
     if (notes && notes.tagName === "DETAILS") notes.open = true;
   });
 });
+
+const countdown = document.querySelector("[data-countdown]");
+if (countdown) {
+  const label = countdown.querySelector("[data-countdown-label]");
+  const ring = countdown.querySelector("[data-countdown-ring]");
+  const circumference = 326.73;
+  const tick = () => {
+    const now = new Date();
+    const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+    const remaining = Math.max(0, next - now.getTime());
+    const hours = Math.floor(remaining / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    if (label) {
+      label.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+    }
+    if (ring) {
+      const elapsed = 1 - remaining / 86400000;
+      ring.style.strokeDashoffset = String(circumference * elapsed);
+    }
+  };
+  tick();
+  window.setInterval(tick, 1000);
+}
+
+function parsePoints(text) {
+  const cleaned = text.replace(/,/g, "").trim();
+  if (!/^\d+(\.\d+)?$/.test(cleaned)) return null;
+  return Number(cleaned);
+}
+
+function formatPoints(value, decimals) {
+  return value.toLocaleString("en-US", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+}
+
+function countUp(node) {
+  const original = node.textContent.trim();
+  const target = parsePoints(original);
+  if (target === null || reduceMotion) return;
+  const decimals = original.includes(".") ? (original.split(".")[1] || "").length : 0;
+  const start = performance.now();
+  const duration = 800;
+  const step = (now) => {
+    const progress = Math.min(1, (now - start) / duration);
+    const value = target * progress;
+    node.textContent = formatPoints(value, decimals);
+    if (progress < 1) requestAnimationFrame(step);
+    else node.textContent = original;
+  };
+  node.textContent = formatPoints(0, decimals);
+  requestAnimationFrame(step);
+}
+
+const pointNodes = document.querySelectorAll(".duel-score span, .duel-level-grid strong, .combat-table td.num");
+if (pointNodes.length && "IntersectionObserver" in window) {
+  const pointObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      countUp(entry.target);
+      pointObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.4 });
+  pointNodes.forEach((node) => {
+    if (node.closest("[hidden]")) return;
+    pointObserver.observe(node);
+  });
+}
 
 const dayNumber = utcDuelDay();
 document.querySelectorAll("[data-day]").forEach((node) => {

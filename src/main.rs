@@ -32,6 +32,7 @@ async fn main() {
 
     let app = Router::new()
         .route("/", get(pages::home))
+        .route("/today", get(pages::today))
         .route("/ava", get(pages::ava))
         .route("/eras", get(pages::eras))
         .route("/revival", get(pages::revival))
