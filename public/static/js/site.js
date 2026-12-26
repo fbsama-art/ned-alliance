@@ -507,6 +507,87 @@ function showHomeDuelDay() {
 }
 showHomeDuelDay();
 
+function rankPlaceMarkup(place) {
+  if (place === "1" || place === "2" || place === "3") {
+    return `<img class="rank-medal" src="/static/ranks/rank-${place}.png?v=badge2" alt="Rank ${place}" width="40" height="34">`;
+  }
+  return place;
+}
+
+function safeFacePath(src) {
+  return typeof src === "string" && src.startsWith("/static/") ? src : "";
+}
+
+function rankFaceMarkup(row) {
+  const avatarSrc = safeFacePath(row.avatar);
+  const frameSrc = safeFacePath(row.frame);
+  const letter = String(row.initial || "?").slice(0, 1);
+  const avatar = avatarSrc
+    ? `<img class="member-avatar" src="${avatarSrc}" alt="" width="40" height="40" loading="lazy">`
+    : `<span class="member-avatar is-letter">${letter}</span>`;
+  const frame = frameSrc
+    ? `<img class="member-frame" src="${frameSrc}" alt="" width="48" height="48" loading="lazy">`
+    : "";
+  return `<span class="member-face">${avatar}${frame}</span>`;
+}
+
+function rankListMarkup(rows, emptyText) {
+  if (!rows.length) return `<p class="rank-empty">${emptyText}</p>`;
+  const items = rows.map((row) => `<li>
+            <span class="rank-place">${rankPlaceMarkup(row.place)}</span>
+            ${rankFaceMarkup(row)}
+            <span class="rank-name"></span>
+            <span class="rank-score"></span>
+          </li>`).join("");
+  const list = document.createElement("ol");
+  list.className = "rank-list";
+  list.innerHTML = items;
+  [...list.querySelectorAll("li")].forEach((item, index) => {
+    const row = rows[index];
+    item.querySelector(".rank-name").textContent = row.name || "";
+    item.querySelector(".rank-score").textContent = row.score || "—";
+    const avatar = item.querySelector("img.member-avatar");
+    if (avatar) setFaceImage(avatar, row.avatar);
+    const frame = item.querySelector("img.member-frame");
+    if (frame) setFaceImage(frame, row.frame);
+  });
+  return list;
+}
+
+async function loadLiveRankings() {
+  const board = document.querySelector("[data-rank-board]");
+  if (!board) return;
+  try {
+    const response = await fetch("/api/rankings", { credentials: "same-origin" });
+    if (!response.ok) return;
+    const rankings = await response.json();
+    if (!rankings || !Array.isArray(rankings.days)) return;
+    rankings.days.forEach((day) => {
+      const slot = board.querySelector(`[data-rank-list="${day.number}"]`);
+      if (!slot) return;
+      const note = slot.querySelector(".rank-note");
+      const noteText = note ? note.textContent : `${day.weekday} · Day ${day.number}`;
+      slot.replaceChildren();
+      const heading = document.createElement("p");
+      heading.className = "rank-note";
+      heading.textContent = noteText;
+      slot.append(heading);
+      const list = rankListMarkup(day.rows || [], "No ranking entered for this day yet.");
+      if (typeof list === "string") slot.insertAdjacentHTML("beforeend", list);
+      else slot.append(list);
+    });
+    const weekPanel = board.querySelector('[data-rank-panel="week"]');
+    if (weekPanel && Array.isArray(rankings.week)) {
+      [...weekPanel.querySelectorAll(".rank-empty, .rank-list")].forEach((node) => node.remove());
+      const list = rankListMarkup(rankings.week, "No weekly ranking entered yet.");
+      if (typeof list === "string") weekPanel.insertAdjacentHTML("beforeend", list);
+      else weekPanel.append(list);
+    }
+  } catch (_err) {
+    // Keep the ranking already on the page when the live list cannot be read.
+  }
+}
+
 const rankBoard = document.querySelector("[data-rank-board]");
 if (rankBoard) {
   const showRankDay = (day) => {
@@ -540,6 +621,7 @@ if (rankBoard) {
       showRankView(button.getAttribute("data-rank-view"));
     });
   });
+  loadLiveRankings();
 }
 
 const rankEntry = document.querySelector("[data-rank-entry]");

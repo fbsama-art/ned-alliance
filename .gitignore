@@ -7,3 +7,4 @@
 !.env.example
 /data/roster-cache.json
 /data/tracker-quota.json
+.pglite/
