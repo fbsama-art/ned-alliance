@@ -207,7 +207,7 @@ if (todayCard) {
     if (kicker) kicker.textContent = "Sunday · UTC";
     if (title) title.textContent = "Rest day";
     if (detail) {
-      detail.textContent = "Sunday in UTC is treated as a rest day. There is no Alliance Duel task list. The notes say to prepare for next week.";
+      detail.textContent = "There is no Alliance Duel task list. The notes say to prepare for next week.";
     }
     if (cta) {
       cta.textContent = "Open today’s tasks →";

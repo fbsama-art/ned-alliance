@@ -332,8 +332,8 @@ body { padding-top: var(--header-space, var(--header)); }
 
 .today-card {
   min-height: 100%;
-  padding: 26px 26px 24px;
-  justify-content: flex-end;
+  padding: 22px 26px 24px;
+  justify-content: flex-start;
   gap: 2px;
 }
 
