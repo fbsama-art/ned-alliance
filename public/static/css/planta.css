@@ -453,14 +453,19 @@ body { padding-top: var(--header-space, var(--header)); }
   list-style: none;
   margin: 0;
   padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: repeat(10, auto);
+  grid-auto-flow: column;
+  column-gap: 28px;
 }
 
 .rank-list li {
   display: grid;
-  grid-template-columns: 40px 48px minmax(0, 1fr) auto;
-  gap: 10px;
+  grid-template-columns: 40px 44px minmax(0, 1fr) auto;
+  gap: 8px;
   align-items: center;
-  padding: 8px 0;
+  padding: 6px 0;
   border-top: 1px solid var(--hairline);
 }
 
@@ -473,8 +478,8 @@ body { padding-top: var(--header-space, var(--header)); }
 }
 
 .rank-medal {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 34px;
   object-fit: contain;
 }
 
@@ -568,36 +573,107 @@ body { padding-top: var(--header-space, var(--header)); }
 
 .rank-name {
   font-weight: 700;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
+}
+
+.rank-score {
+  white-space: nowrap;
 }
 
 .rank-list .member-face {
   grid-area: auto;
+  width: 44px;
+  height: 44px;
+}
+
+.rank-list .member-avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.rank-list .member-frame {
+  width: 44px;
+  height: 44px;
 }
 
 .rank-score {
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   text-align: right;
+  white-space: nowrap;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
+  .rank-list {
+    column-gap: 12px;
+  }
   .rank-list li {
-    grid-template-columns: 36px 44px minmax(0, 1fr);
+    grid-template-columns: 28px 32px minmax(0, 1fr);
     grid-template-areas:
       "place face name"
       "place face score";
-    gap: 2px 8px;
+    gap: 1px 4px;
+    padding: 6px 0;
   }
   .rank-list .rank-place { grid-area: place; }
-  .rank-list .member-face { grid-area: face; }
-  .rank-list .rank-name { grid-area: name; }
+  .rank-list .member-face {
+    grid-area: face;
+    width: 32px;
+    height: 32px;
+  }
+  .rank-list .member-avatar {
+    width: 24px;
+    height: 24px;
+  }
+  .rank-list .member-frame {
+    width: 32px;
+    height: 32px;
+  }
+  .rank-list .rank-name {
+    grid-area: name;
+    font-size: 0.78rem;
+    line-height: 1.2;
+  }
   .rank-list .rank-score {
     grid-area: score;
     text-align: left;
     color: #bdbdbd;
     font-weight: 600;
+    font-size: 0.72rem;
   }
+  .rank-medal {
+    width: 28px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .rank-card {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .rank-list {
+    column-gap: 10px;
+  }
+  .rank-list li {
+    grid-template-columns: 28px 32px minmax(0, 1fr);
+    grid-template-areas:
+      "place face ."
+      "name name name"
+      "score score score";
+    gap: 2px 6px;
+    align-items: center;
+  }
+  .rank-list .rank-name {
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .rank-list .rank-score {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 760px) {
   .rank-entry-head { display: none; }
   .rank-entry-row {
     grid-template-columns: 36px minmax(0, 1fr);
