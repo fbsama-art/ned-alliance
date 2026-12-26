@@ -58,34 +58,46 @@ fn render_html<T: Template>(template: T) -> Result<String, askama::Error> {
 }
 
 fn home_template() -> HomeTemplate {
-    home_template_with(crate::tracker::alliance_card())
+    home_template_with(crate::tracker::alliance_card(), crate::tracker::faces())
 }
 
-fn home_template_with(alliance: crate::tracker::AllianceCard) -> HomeTemplate {
+fn home_template_with(
+    alliance: crate::tracker::AllianceCard,
+    faces: Vec<crate::tracker::FaceView>,
+) -> HomeTemplate {
+    let today_number = today_duel_number().unwrap_or(0);
     HomeTemplate {
         title: "NED · Noble Elite Destroyers",
         nav: nav("/"),
         today: today_brief(),
-        today_number: today_duel_number().unwrap_or(0),
+        today_number,
         days: DUEL_DAYS,
         train: TRAIN_SOLDIER,
         combat: COMBAT_SOLDIER,
         chests: RAVEN_CHESTS,
         sanctuary: sanctuary_choices(),
         alliance,
+        ranks: crate::rankings::board(today_number, &faces),
     }
 }
 
 pub async fn home() -> Response {
-    let alliance = tokio::task::spawn_blocking(crate::tracker::alliance_card)
-        .await
-        .unwrap_or_else(|_| crate::tracker::AllianceCard {
-            leader: "IKS-HdeN".to_string(),
-            power: "3,911,802,018".to_string(),
-            members: "93 / 100".to_string(),
-            note: "Power and members are the figures recorded on 24 December 2026. They are not a live reading.".to_string(),
-        });
-    render(home_template_with(alliance))
+    let loaded = tokio::task::spawn_blocking(|| {
+        (crate::tracker::alliance_card(), crate::tracker::faces())
+    })
+    .await
+    .unwrap_or_else(|_| {
+        (
+            crate::tracker::AllianceCard {
+                leader: "IKS-HdeN".to_string(),
+                power: "3,911,802,018".to_string(),
+                members: "93 / 100".to_string(),
+                note: "Power and members are the figures recorded on 24 December 2026. They are not a live reading.".to_string(),
+            },
+            Vec::new(),
+        )
+    });
+    render(home_template_with(loaded.0, loaded.1))
 }
 
 pub async fn today() -> Response {
@@ -274,6 +286,7 @@ struct HomeTemplate {
     chests: &'static [TrainRow],
     sanctuary: Vec<SanctuaryChoice>,
     alliance: crate::tracker::AllianceCard,
+    ranks: crate::rankings::RankBoard,
 }
 
 #[derive(Template)]

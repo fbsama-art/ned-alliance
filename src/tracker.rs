@@ -90,6 +90,14 @@ pub struct GiftList {
 }
 
 #[derive(Clone)]
+pub struct FaceView {
+    pub keys: Vec<String>,
+    pub avatar: String,
+    pub frame: String,
+    pub initial: String,
+}
+
+#[derive(Clone)]
 pub struct Roster {
     pub live: bool,
     pub leader: String,
@@ -166,8 +174,14 @@ struct GiftCache {
     list: GiftList,
 }
 
+struct FaceCache {
+    stored_at: Instant,
+    faces: Vec<FaceView>,
+}
+
 static CACHE: OnceLock<Mutex<Option<Cache>>> = OnceLock::new();
 static GIFT_CACHE: OnceLock<Mutex<Option<GiftCache>>> = OnceLock::new();
+static FACE_CACHE: OnceLock<Mutex<Option<FaceCache>>> = OnceLock::new();
 
 pub fn alliance_card() -> AllianceCard {
     let cache = CACHE.get_or_init(|| Mutex::new(None));
@@ -355,6 +369,70 @@ fn format_checked(value: &str) -> Option<String> {
     chrono::DateTime::parse_from_rfc3339(value)
         .ok()
         .map(|when| when.with_timezone(&Utc).format("%d %B %Y, %H:%M UTC").to_string())
+}
+
+pub fn faces() -> Vec<FaceView> {
+    let cache = FACE_CACHE.get_or_init(|| Mutex::new(None));
+    if let Ok(guard) = cache.lock() {
+        if let Some(hit) = guard.as_ref() {
+            if hit.stored_at.elapsed() < CACHE_FOR {
+                return hit.faces.clone();
+            }
+        }
+    }
+
+    let faces = load_faces().unwrap_or_else(|err| {
+        tracing::warn!("tracker faces unavailable: {err}");
+        Vec::new()
+    });
+
+    if let Ok(mut guard) = cache.lock() {
+        *guard = Some(FaceCache {
+            stored_at: Instant::now(),
+            faces: faces.clone(),
+        });
+    }
+    faces
+}
+
+fn load_faces() -> Result<Vec<FaceView>, String> {
+    let key = std::env::var("LAP_API_KEY").map_err(|_| "LAP_API_KEY is not set".to_string())?;
+    if key.trim().is_empty() {
+        return Err("LAP_API_KEY is empty".to_string());
+    }
+    let client = reqwest::blocking::Client::builder()
+        .user_agent(USER_AGENT)
+        .timeout(Duration::from_secs(20))
+        .build()
+        .map_err(|err| err.to_string())?;
+    let alliance: AllianceResponse = get_json(&client, &key, "/v1/alliances/315/NED")?;
+    let mut faces = Vec::new();
+    for member in alliance.members.unwrap_or_default() {
+        let name = member
+            .name
+            .clone()
+            .or(member.nick_name.clone())
+            .unwrap_or_else(|| "Unknown".to_string());
+        let mut keys = Vec::new();
+        for value in [member.name, member.nick_name].into_iter().flatten() {
+            let key = value.trim().to_lowercase();
+            if !key.is_empty() && !keys.contains(&key) {
+                keys.push(key);
+            }
+        }
+        let initial = name
+            .chars()
+            .next()
+            .map(|letter| letter.to_uppercase().to_string())
+            .unwrap_or_else(|| "?".to_string());
+        faces.push(FaceView {
+            keys,
+            avatar: tracker_image(member.avatar_url),
+            frame: tracker_image(member.frame_url),
+            initial,
+        });
+    }
+    Ok(faces)
 }
 
 pub fn roster() -> Roster {

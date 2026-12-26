@@ -16,8 +16,8 @@
   <link rel="preload" href="/static/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/static/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/css/site.css?v=no-time-notes1">
-  <link rel="stylesheet" href="/static/css/joey.css?v=member-face2">
-  <link rel="stylesheet" href="/static/css/planta.css?v=member-face1">
+  <link rel="stylesheet" href="/static/css/joey.css?v=duel-rank2">
+  <link rel="stylesheet" href="/static/css/planta.css?v=duel-rank2">
   
 <style>
   .home-sanctuary .sanctuary-choice { display: none; }
@@ -884,6 +884,84 @@
   </article>
 
   <p><a class="text-link" href="/ava">Open the full duel guide →</a></p>
+</section>
+
+<section class="home-ranks" id="duel-ranks" data-rank-board aria-labelledby="duel-ranks-heading">
+  <div class="section-head">
+    <h2 id="duel-ranks-heading">Alliance Duel top 20</h2>
+    <p>Daily and weekly rankings, entered by hand from the in-game boards. A name that matches the roster shows that player’s profile picture and frame.</p>
+  </div>
+  <div class="rank-grid">
+    <article class="rank-card">
+      <h3>Daily top 20</h3>
+      <p class="rank-note" data-rank-rest hidden>Sunday is a rest day. The daily top 20 returns on Monday. You can still open each duel day of this week.</p>
+      <div class="rank-days" role="tablist" aria-label="Duel day">
+        
+        <button type="button" role="tab" data-rank-day="1" aria-pressed="false">Day 1</button>
+        
+        <button type="button" role="tab" data-rank-day="2" aria-pressed="false">Day 2</button>
+        
+        <button type="button" role="tab" data-rank-day="3" aria-pressed="false">Day 3</button>
+        
+        <button type="button" role="tab" data-rank-day="4" aria-pressed="false">Day 4</button>
+        
+        <button type="button" role="tab" data-rank-day="5" aria-pressed="false">Day 5</button>
+        
+        <button type="button" role="tab" data-rank-day="6" aria-pressed="true">Day 6 · today</button>
+        
+      </div>
+      
+      <div data-rank-list="1" hidden>
+        <p class="rank-note">Monday · Day 1</p>
+        
+        <p class="rank-empty">No ranking entered for this day yet.</p>
+        
+      </div>
+      
+      <div data-rank-list="2" hidden>
+        <p class="rank-note">Tuesday · Day 2</p>
+        
+        <p class="rank-empty">No ranking entered for this day yet.</p>
+        
+      </div>
+      
+      <div data-rank-list="3" hidden>
+        <p class="rank-note">Wednesday · Day 3</p>
+        
+        <p class="rank-empty">No ranking entered for this day yet.</p>
+        
+      </div>
+      
+      <div data-rank-list="4" hidden>
+        <p class="rank-note">Thursday · Day 4</p>
+        
+        <p class="rank-empty">No ranking entered for this day yet.</p>
+        
+      </div>
+      
+      <div data-rank-list="5" hidden>
+        <p class="rank-note">Friday · Day 5</p>
+        
+        <p class="rank-empty">No ranking entered for this day yet.</p>
+        
+      </div>
+      
+      <div data-rank-list="6" >
+        <p class="rank-note">Saturday · Day 6</p>
+        
+        <p class="rank-empty">No ranking entered for this day yet.</p>
+        
+      </div>
+      
+    </article>
+    <article class="rank-card">
+      <h3>Weekly top 20</h3>
+      <p class="rank-note">Alliance Duel week</p>
+      
+      <p class="rank-empty">No weekly ranking entered yet.</p>
+      
+    </article>
+  </div>
 </section>
 
 <section class="home-sanctuary" id="sanctuary" aria-labelledby="sanctuary-heading">
@@ -10733,6 +10811,6 @@
       <p>Guide pages for alliance players. Confirm changing rules in game. Member figures come from the tracker copy when the server key is configured. <a href="/members">Members</a></p>
     </div>
   </footer>
-  <script src="/static/js/site.js?v=era-events1" defer></script>
+  <script src="/static/js/site.js?v=duel-rank1" defer></script>
 </body>
 </html>

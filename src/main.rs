@@ -1,4 +1,5 @@
 mod pages;
+mod rankings;
 mod tracker;
 
 use std::net::SocketAddr;

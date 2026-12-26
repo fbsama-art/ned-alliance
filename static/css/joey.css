@@ -513,13 +513,14 @@ tbody tr:hover { background: #1c1c1c; }
       "face meta power"
       "face kills kills";
   }
-  .member-face { grid-area: face; }
-  .member-rank { grid-area: rank; }
-  .member-name { grid-area: name; }
-  .member-meta { grid-area: meta; }
-  .member-power, .member-kills { text-align: left; }
-  .member-power { grid-area: power; }
-  .member-kills { grid-area: kills; }
+  .member-card .member-face { grid-area: face; }
+  .member-card .member-rank { grid-area: rank; }
+  .member-card .member-name { grid-area: name; }
+  .member-card .member-meta { grid-area: meta; }
+  .member-card .member-power,
+  .member-card .member-kills { text-align: left; }
+  .member-card .member-power { grid-area: power; }
+  .member-card .member-kills { grid-area: kills; }
 }
 
 .site-footer {

@@ -251,6 +251,26 @@ function showHomeDuelDay() {
 }
 showHomeDuelDay();
 
+const rankBoard = document.querySelector("[data-rank-board]");
+if (rankBoard) {
+  const showRankDay = (day) => {
+    rankBoard.querySelectorAll("[data-rank-day]").forEach((button) => {
+      const on = button.getAttribute("data-rank-day") === String(day);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    rankBoard.querySelectorAll("[data-rank-list]").forEach((list) => {
+      list.hidden = list.getAttribute("data-rank-list") !== String(day);
+    });
+  };
+  const today = utcDuelDay();
+  showRankDay(today === null ? 6 : today);
+  rankBoard.querySelectorAll("[data-rank-day]").forEach((button) => {
+    button.addEventListener("click", () => {
+      showRankDay(button.getAttribute("data-rank-day"));
+    });
+  });
+}
+
 function pad(value) {
   return String(value).padStart(2, "0");
 }
