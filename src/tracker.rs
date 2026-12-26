@@ -1,0 +1,386 @@
+use std::{
+    sync::{Mutex, OnceLock},
+    time::{Duration, Instant},
+};
+
+use chrono::{TimeZone, Utc};
+use serde::Deserialize;
+
+const API: &str = "https://api.lastasylumtracker.com";
+const USER_AGENT: &str = "Mozilla/5.0 (compatible; NED-Alliance-Guide/1.0)";
+const CACHE_FOR: Duration = Duration::from_secs(10 * 60);
+
+#[derive(Clone)]
+pub struct AllianceCard {
+    pub leader: String,
+    pub power: String,
+    pub members: String,
+    pub note: String,
+}
+
+#[derive(Clone)]
+pub struct SquadView {
+    pub label: String,
+    pub power: String,
+    pub soldiers: String,
+    pub heroes: String,
+    pub seen: String,
+}
+
+#[derive(Clone)]
+pub struct MemberView {
+    pub name: String,
+    pub rank: String,
+    pub sanctuary: String,
+    pub power: String,
+    pub kills: String,
+    pub squads: Vec<SquadView>,
+    pub search: String,
+}
+
+#[derive(Clone)]
+pub struct Roster {
+    pub live: bool,
+    pub leader: String,
+    pub power: String,
+    pub members: String,
+    pub note: String,
+    pub rows: Vec<MemberView>,
+}
+
+#[derive(Deserialize)]
+struct AllianceResponse {
+    leader_name: Option<String>,
+    power: Option<u64>,
+    member_count: Option<u64>,
+    capacity: Option<u64>,
+    updated_at: Option<f64>,
+    members: Option<Vec<MemberResponse>>,
+}
+
+#[derive(Deserialize)]
+struct MemberResponse {
+    uid: Option<u64>,
+    name: Option<String>,
+    nick_name: Option<String>,
+    rank_label: Option<String>,
+    lv: Option<u64>,
+    power: Option<u64>,
+    kills: Option<u64>,
+}
+
+#[derive(Deserialize)]
+struct PlayerResponse {
+    kills: Option<u64>,
+    squads: Option<Vec<SquadResponse>>,
+}
+
+#[derive(Deserialize)]
+struct SquadResponse {
+    squad: Option<u64>,
+    power: Option<u64>,
+    soldiers: Option<u64>,
+    seen_at: Option<f64>,
+    heroes: Option<Vec<HeroResponse>>,
+}
+
+#[derive(Deserialize)]
+struct HeroResponse {
+    name: Option<String>,
+    lv: Option<u64>,
+}
+
+struct Cache {
+    stored_at: Instant,
+    roster: Roster,
+}
+
+static CACHE: OnceLock<Mutex<Option<Cache>>> = OnceLock::new();
+
+pub fn alliance_card() -> AllianceCard {
+    let cache = CACHE.get_or_init(|| Mutex::new(None));
+    if let Ok(guard) = cache.lock() {
+        if let Some(hit) = guard.as_ref() {
+            if hit.stored_at.elapsed() < CACHE_FOR {
+                return AllianceCard {
+                    leader: hit.roster.leader.clone(),
+                    power: hit.roster.power.clone(),
+                    members: hit.roster.members.clone(),
+                    note: alliance_note(&hit.roster),
+                };
+            }
+        }
+    }
+
+    match load_alliance_card() {
+        Ok(card) => card,
+        Err(err) => {
+            tracing::warn!("tracker alliance unavailable: {err}");
+            let fallback = fallback_roster();
+            AllianceCard {
+                leader: fallback.leader,
+                power: fallback.power,
+                members: fallback.members,
+                note: fallback.note,
+            }
+        }
+    }
+}
+
+fn alliance_note(roster: &Roster) -> String {
+    if roster.live {
+        roster
+            .note
+            .replace(" Squad lines come from each player profile and can be older.", "")
+    } else {
+        roster.note.clone()
+    }
+}
+
+fn load_alliance_card() -> Result<AllianceCard, String> {
+    let key = std::env::var("LAP_API_KEY").map_err(|_| "LAP_API_KEY is not set".to_string())?;
+    if key.trim().is_empty() {
+        return Err("LAP_API_KEY is empty".to_string());
+    }
+    let client = reqwest::blocking::Client::builder()
+        .user_agent(USER_AGENT)
+        .timeout(Duration::from_secs(20))
+        .build()
+        .map_err(|err| err.to_string())?;
+    let alliance: AllianceResponse = get_json(&client, &key, "/v1/alliances/315/NED")?;
+    let note = match alliance.updated_at.and_then(format_utc) {
+        Some(when) => format!(
+            "Tracker copy of the alliance card, updated {when}. This is the stored reading, not a live lookup."
+        ),
+        None => "Tracker copy of the alliance card. This is the stored reading, not a live lookup.".to_string(),
+    };
+    Ok(AllianceCard {
+        leader: alliance
+            .leader_name
+            .unwrap_or_else(|| "IKS-HdeN".to_string()),
+        power: format_number(alliance.power.unwrap_or(0)),
+        members: format!(
+            "{} / {}",
+            alliance.member_count.unwrap_or(0),
+            alliance.capacity.unwrap_or(100)
+        ),
+        note,
+    })
+}
+
+pub fn roster() -> Roster {
+    let cache = CACHE.get_or_init(|| Mutex::new(None));
+    if let Ok(guard) = cache.lock() {
+        if let Some(hit) = guard.as_ref() {
+            if hit.stored_at.elapsed() < CACHE_FOR {
+                return hit.roster.clone();
+            }
+        }
+    }
+
+    let roster = load_roster().unwrap_or_else(|err| {
+        tracing::warn!("tracker roster unavailable: {err}");
+        fallback_roster()
+    });
+
+    if let Ok(mut guard) = cache.lock() {
+        *guard = Some(Cache {
+            stored_at: Instant::now(),
+            roster: roster.clone(),
+        });
+    }
+    roster
+}
+
+fn fallback_roster() -> Roster {
+    Roster {
+        live: false,
+        leader: "IKS-HdeN".to_string(),
+        power: "3,911,802,018".to_string(),
+        members: "93 / 100".to_string(),
+        note: "Power and members are the figures recorded on 24 December 2026. They are not a live reading.".to_string(),
+        rows: Vec::new(),
+    }
+}
+
+fn load_roster() -> Result<Roster, String> {
+    let key = std::env::var("LAP_API_KEY").map_err(|_| "LAP_API_KEY is not set".to_string())?;
+    if key.trim().is_empty() {
+        return Err("LAP_API_KEY is empty".to_string());
+    }
+
+    let client = reqwest::blocking::Client::builder()
+        .user_agent(USER_AGENT)
+        .timeout(Duration::from_secs(20))
+        .build()
+        .map_err(|err| err.to_string())?;
+
+    let alliance: AllianceResponse = get_json(&client, &key, "/v1/alliances/315/NED")?;
+    let mut rows = Vec::new();
+    for member in alliance.members.unwrap_or_default() {
+        let name = member
+            .name
+            .or(member.nick_name)
+            .unwrap_or_else(|| "Unknown".to_string());
+        let rank = member
+            .rank_label
+            .filter(|value| !value.is_empty())
+            .unwrap_or_else(|| "—".to_string());
+        let sanctuary = member
+            .lv
+            .map(|value| value.to_string())
+            .unwrap_or_else(|| "—".to_string());
+        let power_value = member.power.unwrap_or(0);
+        let mut kills = member.kills;
+        let mut squads = Vec::new();
+
+        if let Some(uid) = member.uid {
+            match get_json::<PlayerResponse>(&client, &key, &format!("/v1/players/{uid}")) {
+                Ok(player) => {
+                    if player.kills.is_some() {
+                        kills = player.kills;
+                    }
+                    squads = player
+                        .squads
+                        .unwrap_or_default()
+                        .into_iter()
+                        .map(squad_view)
+                        .collect();
+                }
+                Err(err) => tracing::warn!("tracker profile {uid} unavailable: {err}"),
+            }
+        }
+
+        let search = format!("{name} {rank} {sanctuary}").to_lowercase();
+        rows.push(MemberView {
+            name,
+            rank,
+            sanctuary,
+            power: format_number(power_value),
+            kills: kills
+                .map(format_number)
+                .unwrap_or_else(|| "—".to_string()),
+            squads,
+            search,
+        });
+    }
+
+    rows.sort_by(|left, right| {
+        rank_order(&left.rank)
+            .cmp(&rank_order(&right.rank))
+            .then_with(|| parse_number(&right.power).cmp(&parse_number(&left.power)))
+    });
+
+    let leader = alliance
+        .leader_name
+        .unwrap_or_else(|| "IKS-HdeN".to_string());
+    let power = format_number(alliance.power.unwrap_or(0));
+    let members = format!(
+        "{} / {}",
+        alliance.member_count.unwrap_or(rows.len() as u64),
+        alliance.capacity.unwrap_or(100)
+    );
+    let note = match alliance.updated_at.and_then(format_utc) {
+        Some(when) => format!(
+            "Tracker copy of the alliance card, updated {when}. This is the stored reading, not a live lookup. Squad lines come from each player profile and can be older."
+        ),
+        None => "Tracker copy of the alliance card. This is the stored reading, not a live lookup.".to_string(),
+    };
+
+    Ok(Roster {
+        live: true,
+        leader,
+        power,
+        members,
+        note,
+        rows,
+    })
+}
+
+fn squad_view(squad: SquadResponse) -> SquadView {
+    let heroes = squad
+        .heroes
+        .unwrap_or_default()
+        .into_iter()
+        .map(|hero| {
+            let name = hero.name.unwrap_or_else(|| "Hero".to_string());
+            match hero.lv {
+                Some(level) => format!("{name} {level}"),
+                None => name,
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(", ");
+    SquadView {
+        label: format!("Squad {}", squad.squad.unwrap_or(0)),
+        power: squad
+            .power
+            .map(format_number)
+            .unwrap_or_else(|| "—".to_string()),
+        soldiers: squad
+            .soldiers
+            .map(format_number)
+            .unwrap_or_else(|| "—".to_string()),
+        heroes: if heroes.is_empty() {
+            "No heroes recorded".to_string()
+        } else {
+            heroes
+        },
+        seen: squad
+            .seen_at
+            .and_then(format_utc)
+            .unwrap_or_else(|| "date unknown".to_string()),
+    }
+}
+
+fn get_json<T: for<'de> Deserialize<'de>>(
+    client: &reqwest::blocking::Client,
+    key: &str,
+    path: &str,
+) -> Result<T, String> {
+    let response = client
+        .get(format!("{API}{path}"))
+        .header("Authorization", format!("Bearer {key}"))
+        .header("Accept", "application/json")
+        .send()
+        .map_err(|err| err.to_string())?;
+    let status = response.status();
+    if !status.is_success() {
+        return Err(format!("{path} returned {status}"));
+    }
+    response.json::<T>().map_err(|err| err.to_string())
+}
+
+fn rank_order(rank: &str) -> u8 {
+    match rank {
+        "R5" => 0,
+        "R4" => 1,
+        "R3" => 2,
+        "R2" => 3,
+        "R1" => 4,
+        _ => 5,
+    }
+}
+
+fn format_number(value: u64) -> String {
+    let digits = value.to_string();
+    let mut out = String::new();
+    for (index, ch) in digits.chars().enumerate() {
+        if index > 0 && (digits.len() - index) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(ch);
+    }
+    out
+}
+
+fn parse_number(value: &str) -> u64 {
+    value.chars().filter(|ch| ch.is_ascii_digit()).collect::<String>().parse().unwrap_or(0)
+}
+
+fn format_utc(timestamp: f64) -> Option<String> {
+    let seconds = timestamp.trunc() as i64;
+    Utc.timestamp_opt(seconds, 0)
+        .single()
+        .map(|when| when.format("%d %B %Y, %H:%M UTC").to_string())
+}

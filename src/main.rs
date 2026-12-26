@@ -1,4 +1,5 @@
 mod pages;
+mod tracker;
 
 use std::net::SocketAddr;
 
@@ -14,11 +15,19 @@ async fn main() {
     let mut args = std::env::args().skip(1);
     if args.next().as_deref() == Some("--export") {
         let out = args.next().unwrap_or_else(|| "public".to_string());
-        pages::export_site(std::path::Path::new(&out)).unwrap_or_else(|err| {
-            eprintln!("static export failed: {err}");
+        // Tracker reads use a blocking HTTP client, which cannot be dropped on the Tokio runtime.
+        std::thread::spawn(move || {
+            pages::export_site(std::path::Path::new(&out)).unwrap_or_else(|err| {
+                eprintln!("static export failed: {err}");
+                std::process::exit(1);
+            });
+            println!("exported static site to {out}");
+        })
+        .join()
+        .unwrap_or_else(|_| {
+            eprintln!("static export failed");
             std::process::exit(1);
         });
-        println!("exported static site to {out}");
         return;
     }
 
