@@ -11,7 +11,7 @@
     {% for item in gifts.codes %}
     <li class="code-card">
       <div>
-        <p class="code-value"><code>{{ item.code }}</code></p>
+        <p class="code-value"><code>{{ item.code }}</code>{% if item.is_new %} <span class="code-new">New</span>{% endif %}</p>
         <p class="code-note">{{ item.note }}</p>
       </div>
       <button class="btn" type="button" data-copy="{{ item.code }}">Copy</button>

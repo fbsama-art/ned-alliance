@@ -1,19 +1,24 @@
 use std::{
+    fs,
+    path::{Path, PathBuf},
     sync::{Mutex, OnceLock},
     time::{Duration, Instant},
 };
 
-use chrono::{TimeZone, Utc};
-use serde::Deserialize;
+use chrono::{Duration as ChronoDuration, TimeZone, Utc};
+use serde::{Deserialize, Serialize};
 
 const API: &str = "https://api.lastasylumtracker.com";
 const GIFT_PAGE: &str =
     "https://lastasylumtracker.com/blog/active-gift-codes-and-how-to-redeem-ios-android";
 const USER_AGENT: &str = "Mozilla/5.0 (compatible; NED-Alliance-Guide/1.0)";
-const CACHE_FOR: Duration = Duration::from_secs(10 * 60);
+const CACHE_FOR: Duration = Duration::from_secs(60 * 60);
 const GIFT_CACHE_FOR: Duration = Duration::from_secs(30 * 60);
+const DEFAULT_ROSTER_CACHE: &str = "data/roster-cache.json";
+const DEFAULT_ROSTER_PUBLIC: &str = "data/roster-public.json";
+const DEFAULT_QUOTA_STATE: &str = "data/tracker-quota.json";
 
-#[derive(Clone)]
+#[derive(Clone, Serialize, Deserialize)]
 pub struct AllianceCard {
     pub leader: String,
     pub power: String,
@@ -21,23 +26,57 @@ pub struct AllianceCard {
     pub note: String,
 }
 
-#[derive(Clone)]
+#[derive(Clone, Serialize, Deserialize)]
+pub struct HeroView {
+    pub name: String,
+    pub level: String,
+    pub image: String,
+    pub initial: String,
+    pub stars: String,
+    pub quality: String,
+    pub awaken: String,
+    pub tier: String,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
+pub struct TroopView {
+    pub tier: String,
+    pub count: String,
+    pub image: String,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
+pub struct TopHeroView {
+    pub hero: HeroView,
+    pub detail: String,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
 pub struct SquadView {
+    pub number: String,
     pub label: String,
     pub power: String,
-    pub soldiers: String,
-    pub heroes: String,
+    pub troop_text: String,
+    pub troop_pct: String,
+    pub has_load: bool,
+    pub troops: Vec<TroopView>,
+    pub heroes: Vec<HeroView>,
     pub seen: String,
 }
 
-#[derive(Clone)]
+#[derive(Clone, Serialize, Deserialize)]
 pub struct MemberView {
     pub name: String,
     pub rank: String,
     pub sanctuary: String,
     pub power: String,
     pub kills: String,
+    pub avatar: String,
+    pub frame: String,
+    pub initial: String,
     pub squads: Vec<SquadView>,
+    pub has_top_hero: bool,
+    pub top_hero: TopHeroView,
     pub search: String,
 }
 
@@ -45,6 +84,7 @@ pub struct MemberView {
 pub struct GiftCodeView {
     pub code: String,
     pub note: String,
+    pub is_new: bool,
 }
 
 #[derive(Clone)]
@@ -54,7 +94,16 @@ pub struct GiftList {
     pub codes: Vec<GiftCodeView>,
 }
 
-#[derive(Clone)]
+#[derive(Clone, Serialize, Deserialize)]
+pub struct FaceView {
+    pub name: String,
+    pub keys: Vec<String>,
+    pub avatar: String,
+    pub frame: String,
+    pub initial: String,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
 pub struct Roster {
     pub live: bool,
     pub leader: String,
@@ -83,6 +132,8 @@ struct MemberResponse {
     lv: Option<u64>,
     power: Option<u64>,
     kills: Option<u64>,
+    avatar_url: Option<String>,
+    frame_url: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -96,19 +147,27 @@ struct SquadResponse {
     squad: Option<u64>,
     power: Option<u64>,
     soldiers: Option<u64>,
+    soldier_load: Option<u64>,
     seen_at: Option<f64>,
     heroes: Option<Vec<HeroResponse>>,
+    troops: Option<Vec<TroopResponse>>,
+}
+
+#[derive(Deserialize)]
+struct TroopResponse {
+    tier: Option<u64>,
+    n: Option<u64>,
 }
 
 #[derive(Deserialize)]
 struct HeroResponse {
+    id: Option<u64>,
     name: Option<String>,
     lv: Option<u64>,
-}
-
-struct Cache {
-    stored_at: Instant,
-    roster: Roster,
+    star: Option<u64>,
+    q: Option<u64>,
+    awaken: Option<u64>,
+    tier: Option<u64>,
 }
 
 struct GiftCache {
@@ -116,36 +175,75 @@ struct GiftCache {
     list: GiftList,
 }
 
-static CACHE: OnceLock<Mutex<Option<Cache>>> = OnceLock::new();
+#[derive(Clone, Serialize, Deserialize)]
+struct SavedRoster {
+    saved_at: i64,
+    roster: Roster,
+    faces: Vec<FaceView>,
+}
+
+#[derive(Clone, Default, Serialize, Deserialize)]
+struct QuotaState {
+    blocked_until: Option<i64>,
+    remaining: Option<u64>,
+}
+
+struct Memory {
+    snapshot: Option<SavedRoster>,
+    quota: QuotaState,
+    loaded_disk: bool,
+    refresh_after_unblock: bool,
+}
+
+static MEMORY: OnceLock<Mutex<Memory>> = OnceLock::new();
+static REFRESH_LOCK: OnceLock<Mutex<()>> = OnceLock::new();
 static GIFT_CACHE: OnceLock<Mutex<Option<GiftCache>>> = OnceLock::new();
 
-pub fn alliance_card() -> AllianceCard {
-    let cache = CACHE.get_or_init(|| Mutex::new(None));
-    if let Ok(guard) = cache.lock() {
-        if let Some(hit) = guard.as_ref() {
-            if hit.stored_at.elapsed() < CACHE_FOR {
-                return AllianceCard {
-                    leader: hit.roster.leader.clone(),
-                    power: hit.roster.power.clone(),
-                    members: hit.roster.members.clone(),
-                    note: alliance_note(&hit.roster),
-                };
-            }
-        }
-    }
+fn memory() -> &'static Mutex<Memory> {
+    MEMORY.get_or_init(|| {
+        Mutex::new(Memory {
+            snapshot: None,
+            quota: QuotaState::default(),
+            loaded_disk: false,
+            refresh_after_unblock: false,
+        })
+    })
+}
 
-    match load_alliance_card() {
-        Ok(card) => card,
-        Err(err) => {
-            tracing::warn!("tracker alliance unavailable: {err}");
-            let fallback = fallback_roster();
-            AllianceCard {
-                leader: fallback.leader,
-                power: fallback.power,
-                members: fallback.members,
-                note: fallback.note,
+fn refresh_lock() -> &'static Mutex<()> {
+    REFRESH_LOCK.get_or_init(|| Mutex::new(()))
+}
+
+pub fn start_refresh_loop() {
+    std::thread::spawn(|| loop {
+        let wait = refresh_wait();
+        std::thread::sleep(wait);
+        let _ = roster();
+    });
+}
+
+fn refresh_wait() -> Duration {
+    with_memory(|state| {
+        load_disk_locked(state);
+        let now = Utc::now().timestamp();
+        if let Some(until) = state.quota.blocked_until {
+            if until > now {
+                let secs = (until - now).clamp(1, 60) as u64;
+                return Duration::from_secs(secs);
             }
         }
+        Duration::from_secs(30)
+    })
+}
+
+pub fn alliance_card() -> AllianceCard {
+    let roster = roster();
+    let note = alliance_note(&roster);
+    AllianceCard {
+        leader: roster.leader,
+        power: roster.power,
+        members: roster.members,
+        note,
     }
 }
 
@@ -157,37 +255,6 @@ fn alliance_note(roster: &Roster) -> String {
     } else {
         roster.note.clone()
     }
-}
-
-fn load_alliance_card() -> Result<AllianceCard, String> {
-    let key = std::env::var("LAP_API_KEY").map_err(|_| "LAP_API_KEY is not set".to_string())?;
-    if key.trim().is_empty() {
-        return Err("LAP_API_KEY is empty".to_string());
-    }
-    let client = reqwest::blocking::Client::builder()
-        .user_agent(USER_AGENT)
-        .timeout(Duration::from_secs(20))
-        .build()
-        .map_err(|err| err.to_string())?;
-    let alliance: AllianceResponse = get_json(&client, &key, "/v1/alliances/315/NED")?;
-    let note = match alliance.updated_at.and_then(format_utc) {
-        Some(when) => format!(
-            "Tracker copy of the alliance card, updated {when}. This is the stored reading, not a live lookup."
-        ),
-        None => "Tracker copy of the alliance card. This is the stored reading, not a live lookup.".to_string(),
-    };
-    Ok(AllianceCard {
-        leader: alliance
-            .leader_name
-            .unwrap_or_else(|| "IKS-HdeN".to_string()),
-        power: format_number(alliance.power.unwrap_or(0)),
-        members: format!(
-            "{} / {}",
-            alliance.member_count.unwrap_or(0),
-            alliance.capacity.unwrap_or(100)
-        ),
-        note,
-    })
 }
 
 pub fn gift_codes() -> GiftList {
@@ -237,6 +304,7 @@ fn gift(code: &str, note: &str) -> GiftCodeView {
     GiftCodeView {
         code: code.to_string(),
         note: note.to_string(),
+        is_new: false,
     }
 }
 
@@ -279,14 +347,11 @@ fn parse_gift_page(html: &str) -> Result<GiftList, String> {
         else {
             continue;
         };
-        let note = if block.contains("gc-new") {
-            "Marked new on the tracker list. The tracker lists it as working."
-        } else {
-            "Listed as working by Last Asylum Tracker."
-        };
+        let is_new = block.contains("gc-new");
         codes.push(GiftCodeView {
             code: code.to_string(),
-            note: note.to_string(),
+            note: "Listed as working by Last Asylum Tracker.".to_string(),
+            is_new,
         });
     }
 
@@ -309,28 +374,92 @@ fn format_checked(value: &str) -> Option<String> {
         .map(|when| when.with_timezone(&Utc).format("%d %B %Y, %H:%M UTC").to_string())
 }
 
+pub fn faces() -> Vec<FaceView> {
+    let _ = roster();
+    with_memory(|state| {
+        load_disk_locked(state);
+        state
+            .snapshot
+            .as_ref()
+            .map(|saved| saved.faces.clone())
+            .unwrap_or_default()
+    })
+}
+
 pub fn roster() -> Roster {
-    let cache = CACHE.get_or_init(|| Mutex::new(None));
-    if let Ok(guard) = cache.lock() {
-        if let Some(hit) = guard.as_ref() {
-            if hit.stored_at.elapsed() < CACHE_FOR {
-                return hit.roster.clone();
+    refresh_if_needed();
+    with_memory(|state| {
+        load_disk_locked(state);
+        state
+            .snapshot
+            .as_ref()
+            .map(|saved| saved.roster.clone())
+            .unwrap_or_else(fallback_roster)
+    })
+}
+
+fn refresh_if_needed() {
+    let _guard = refresh_lock().lock().unwrap_or_else(|err| err.into_inner());
+    let should_refresh = with_memory(|state| {
+        load_disk_locked(state);
+        clear_expired_quota_locked(state);
+        if !api_key_ready() {
+            return false;
+        }
+        if quota_blocked_locked(state) {
+            return false;
+        }
+        if state.snapshot.is_none() {
+            return true;
+        }
+        if state.refresh_after_unblock {
+            return true;
+        }
+        let Some(saved) = state.snapshot.as_ref() else {
+            return true;
+        };
+        let age = Utc::now().timestamp().saturating_sub(saved.saved_at);
+        if age < cache_for().as_secs() as i64 {
+            return false;
+        }
+        if let Some(remaining) = state.quota.remaining {
+            let needed = 1 + saved.roster.rows.len() as u64;
+            if remaining < needed {
+                tracing::info!(
+                    "tracker refresh skipped: {remaining} requests left, {needed} needed"
+                );
+                return false;
             }
         }
-    }
-
-    let roster = load_roster().unwrap_or_else(|err| {
-        tracing::warn!("tracker roster unavailable: {err}");
-        fallback_roster()
+        true
     });
-
-    if let Ok(mut guard) = cache.lock() {
-        *guard = Some(Cache {
-            stored_at: Instant::now(),
-            roster: roster.clone(),
-        });
+    if !should_refresh {
+        return;
     }
-    roster
+
+    let previous = with_memory(|state| state.snapshot.clone());
+    match load_roster(previous.as_ref().map(|saved| &saved.roster)) {
+        Ok((roster, faces)) => {
+            let saved = SavedRoster {
+                saved_at: Utc::now().timestamp(),
+                roster,
+                faces,
+            };
+            persist_snapshot(&saved);
+            with_memory(|state| {
+                state.snapshot = Some(saved);
+                state.refresh_after_unblock = false;
+            });
+        }
+        Err(err) => {
+            tracing::warn!("tracker roster unavailable: {err}");
+            with_memory(|state| {
+                if quota_blocked_locked(state) {
+                    state.refresh_after_unblock = true;
+                }
+            });
+        }
+    }
 }
 
 fn fallback_roster() -> Roster {
@@ -344,7 +473,7 @@ fn fallback_roster() -> Roster {
     }
 }
 
-fn load_roster() -> Result<Roster, String> {
+fn load_roster(previous: Option<&Roster>) -> Result<(Roster, Vec<FaceView>), String> {
     let key = std::env::var("LAP_API_KEY").map_err(|_| "LAP_API_KEY is not set".to_string())?;
     if key.trim().is_empty() {
         return Err("LAP_API_KEY is empty".to_string());
@@ -358,10 +487,14 @@ fn load_roster() -> Result<Roster, String> {
 
     let alliance: AllianceResponse = get_json(&client, &key, "/v1/alliances/315/NED")?;
     let mut rows = Vec::new();
+    let mut faces = Vec::new();
+    let mut stop_profiles = false;
     for member in alliance.members.unwrap_or_default() {
-        let name = member
-            .name
-            .or(member.nick_name)
+        let raw_name = member.name.clone();
+        let nick_name = member.nick_name.clone();
+        let name = raw_name
+            .clone()
+            .or(nick_name.clone())
             .unwrap_or_else(|| "Unknown".to_string());
         let rank = member
             .rank_label
@@ -374,25 +507,81 @@ fn load_roster() -> Result<Roster, String> {
         let power_value = member.power.unwrap_or(0);
         let mut kills = member.kills;
         let mut squads = Vec::new();
+        let mut top_hero_view = empty_top_hero();
+        let previous_row = previous.and_then(|roster| {
+            roster.rows.iter().find(|row| row.name.eq_ignore_ascii_case(&name))
+        });
 
         if let Some(uid) = member.uid {
-            match get_json::<PlayerResponse>(&client, &key, &format!("/v1/players/{uid}")) {
-                Ok(player) => {
-                    if player.kills.is_some() {
-                        kills = player.kills;
+            if stop_profiles || quota_blocked() {
+                stop_profiles = true;
+            } else {
+                match get_json::<PlayerResponse>(&client, &key, &format!("/v1/players/{uid}")) {
+                    Ok(player) => {
+                        if player.kills.is_some() {
+                            kills = player.kills;
+                        }
+                        let mut recorded = player.squads.unwrap_or_default();
+                        recorded.sort_by_key(|squad| squad.squad.unwrap_or(0));
+                        let top = top_hero(&recorded);
+                        squads = recorded.into_iter().map(squad_view).collect();
+                        top_hero_view = top;
                     }
-                    squads = player
-                        .squads
-                        .unwrap_or_default()
-                        .into_iter()
-                        .map(squad_view)
-                        .collect();
+                    Err(err) => {
+                        tracing::warn!("tracker profile {uid} unavailable: {err}");
+                        if quota_blocked() {
+                            stop_profiles = true;
+                        }
+                    }
                 }
-                Err(err) => tracing::warn!("tracker profile {uid} unavailable: {err}"),
+            }
+        }
+
+        if squads.is_empty() {
+            if let Some(previous_row) = previous_row {
+                if kills.is_none() && previous_row.kills != "—" {
+                    kills = Some(parse_number(&previous_row.kills));
+                }
+                squads = previous_row.squads.clone();
+                if previous_row.has_top_hero {
+                    top_hero_view = Some(previous_row.top_hero.clone());
+                }
+            }
+        }
+
+        let mut avatar = tracker_image(member.avatar_url);
+        let mut frame = tracker_image(member.frame_url);
+        if avatar.is_empty() {
+            if let Some(previous_row) = previous_row {
+                avatar = previous_row.avatar.clone();
+            }
+        }
+        if frame.is_empty() {
+            if let Some(previous_row) = previous_row {
+                frame = previous_row.frame.clone();
             }
         }
 
         let search = format!("{name} {rank} {sanctuary}").to_lowercase();
+        let initial = name
+            .chars()
+            .next()
+            .map(|letter| letter.to_uppercase().to_string())
+            .unwrap_or_else(|| "?".to_string());
+        let mut keys = Vec::new();
+        for value in [raw_name, nick_name].into_iter().flatten() {
+            let key = value.trim().to_lowercase();
+            if !key.is_empty() && !keys.contains(&key) {
+                keys.push(key);
+            }
+        }
+        faces.push(FaceView {
+            name: name.clone(),
+            keys,
+            avatar: avatar.clone(),
+            frame: frame.clone(),
+            initial: initial.clone(),
+        });
         rows.push(MemberView {
             name,
             rank,
@@ -401,6 +590,11 @@ fn load_roster() -> Result<Roster, String> {
             kills: kills
                 .map(format_number)
                 .unwrap_or_else(|| "—".to_string()),
+            avatar,
+            frame,
+            initial,
+            has_top_hero: top_hero_view.is_some(),
+            top_hero: top_hero_view.unwrap_or_else(empty_top_hero_view),
             squads,
             search,
         });
@@ -411,6 +605,7 @@ fn load_roster() -> Result<Roster, String> {
             .cmp(&rank_order(&right.rank))
             .then_with(|| parse_number(&right.power).cmp(&parse_number(&left.power)))
     });
+    faces.sort_by(|left, right| left.name.to_lowercase().cmp(&right.name.to_lowercase()));
 
     let leader = alliance
         .leader_name
@@ -428,14 +623,17 @@ fn load_roster() -> Result<Roster, String> {
         None => "Tracker copy of the alliance card. This is the stored reading, not a live lookup.".to_string(),
     };
 
-    Ok(Roster {
-        live: true,
-        leader,
-        power,
-        members,
-        note,
-        rows,
-    })
+    Ok((
+        Roster {
+            live: true,
+            leader,
+            power,
+            members,
+            note,
+            rows,
+        },
+        faces,
+    ))
 }
 
 fn squad_view(squad: SquadResponse) -> SquadView {
@@ -443,34 +641,256 @@ fn squad_view(squad: SquadResponse) -> SquadView {
         .heroes
         .unwrap_or_default()
         .into_iter()
-        .map(|hero| {
-            let name = hero.name.unwrap_or_else(|| "Hero".to_string());
-            match hero.lv {
-                Some(level) => format!("{name} {level}"),
-                None => name,
-            }
-        })
-        .collect::<Vec<_>>()
-        .join(", ");
+        .map(hero_view)
+        .collect::<Vec<_>>();
+    let soldiers = squad.soldiers.unwrap_or(0);
+    let load = squad.soldier_load.unwrap_or(0);
+    let troop_text = if load > 0 {
+        format!("{} / {}", format_number(soldiers), format_number(load))
+    } else if squad.soldiers.is_some() {
+        format_number(soldiers)
+    } else {
+        "—".to_string()
+    };
+    let troop_pct = if load > 0 {
+        let pct = ((soldiers as f64 / load as f64) * 100.0).round() as u64;
+        pct.clamp(4, 100).to_string()
+    } else {
+        "0".to_string()
+    };
+    let mut troops = squad
+        .troops
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(troop_view)
+        .collect::<Vec<_>>();
+    troops.sort_by(|left, right| right.tier.cmp(&left.tier));
+    let number = squad.squad.unwrap_or(0);
     SquadView {
-        label: format!("Squad {}", squad.squad.unwrap_or(0)),
+        number: number.to_string(),
+        label: format!("Squad {number}"),
         power: squad
             .power
-            .map(format_number)
+            .map(compact_power)
             .unwrap_or_else(|| "—".to_string()),
-        soldiers: squad
-            .soldiers
-            .map(format_number)
-            .unwrap_or_else(|| "—".to_string()),
-        heroes: if heroes.is_empty() {
-            "No heroes recorded".to_string()
-        } else {
-            heroes
-        },
+        troop_text,
+        troop_pct,
+        has_load: load > 0,
+        troops,
+        heroes,
         seen: squad
             .seen_at
             .and_then(format_utc)
             .unwrap_or_else(|| "date unknown".to_string()),
+    }
+}
+
+fn troop_view(troop: TroopResponse) -> Option<TroopView> {
+    let tier = troop.tier.filter(|tier| (1..=10).contains(tier))?;
+    let count = troop.n.filter(|count| *count > 0)?;
+    Some(TroopView {
+        tier: tier.to_string(),
+        count: format_number(count),
+        image: format!("/static/troops/t{tier}.png"),
+    })
+}
+
+fn hero_view(hero: HeroResponse) -> HeroView {
+    let name = hero.name.unwrap_or_else(|| "Hero".to_string());
+    let initial = name
+        .chars()
+        .next()
+        .map(|ch| ch.to_uppercase().to_string())
+        .unwrap_or_else(|| "?".to_string());
+    let stars = hero.star.unwrap_or(0) / 5;
+    let quality = match hero.q.unwrap_or(0) {
+        q if q >= 5 => "q5",
+        4 => "q4",
+        3 => "q3",
+        _ => "",
+    };
+    HeroView {
+        image: hero_image(hero.id),
+        level: hero
+            .lv
+            .map(|level| level.to_string())
+            .unwrap_or_else(|| "—".to_string()),
+        stars: if stars > 0 {
+            stars.to_string()
+        } else {
+            String::new()
+        },
+        quality: quality.to_string(),
+        awaken: hero
+            .awaken
+            .filter(|value| *value > 0)
+            .map(|value| value.to_string())
+            .unwrap_or_default(),
+        tier: hero
+            .tier
+            .filter(|value| *value > 0)
+            .map(|value| value.to_string())
+            .unwrap_or_default(),
+        initial,
+        name,
+    }
+}
+
+fn top_hero(squads: &[SquadResponse]) -> Option<TopHeroView> {
+    let mut best: Option<(&HeroResponse, u64, u64)> = None;
+    for squad in squads {
+        let number = squad.squad.unwrap_or(0);
+        for hero in squad.heroes.as_deref().unwrap_or(&[]) {
+            let rank = hero_rank(hero);
+            if best.map(|(_, _, best_rank)| rank > best_rank).unwrap_or(true) {
+                best = Some((hero, number, rank));
+            }
+        }
+    }
+    let (hero, squad, _) = best?;
+    let view = hero_view(HeroResponse {
+        id: hero.id,
+        name: hero.name.clone(),
+        lv: hero.lv,
+        star: hero.star,
+        q: hero.q,
+        awaken: hero.awaken,
+        tier: hero.tier,
+    });
+    let mut bits = vec![format!("Level {}", view.level)];
+    if !view.stars.is_empty() {
+        bits.push(format!("{} stars", view.stars));
+    }
+    if !view.awaken.is_empty() {
+        bits.push(format!("Awakening {}", view.awaken));
+    }
+    if !view.tier.is_empty() {
+        bits.push(format!("T{}", view.tier));
+    }
+    bits.push(format!("in Squad {squad}"));
+    Some(TopHeroView {
+        detail: bits.join(" · "),
+        hero: view,
+    })
+}
+
+fn hero_rank(hero: &HeroResponse) -> u64 {
+    let quality = hero.q.unwrap_or(0);
+    let stars = hero.star.unwrap_or(0) / 5;
+    let level = hero.lv.unwrap_or(0);
+    let awaken = hero.awaken.unwrap_or(0);
+    quality * 100_000_000 + stars * 1_000_000 + level * 100 + awaken
+}
+
+fn empty_top_hero() -> Option<TopHeroView> {
+    None
+}
+
+fn empty_top_hero_view() -> TopHeroView {
+    TopHeroView {
+        hero: HeroView {
+            name: String::new(),
+            level: String::new(),
+            image: String::new(),
+            initial: String::new(),
+            stars: String::new(),
+            quality: String::new(),
+            awaken: String::new(),
+            tier: String::new(),
+        },
+        detail: String::new(),
+    }
+}
+
+fn compact_power(value: u64) -> String {
+    let number = value as f64;
+    if value >= 1_000_000_000 {
+        format!("{:.2}B", number / 1_000_000_000.0)
+    } else if value >= 1_000_000 {
+        format!("{:.1}M", number / 1_000_000.0)
+    } else if value >= 1_000 {
+        format!("{:.1}K", number / 1_000.0)
+    } else {
+        value.to_string()
+    }
+}
+
+fn tracker_image(url: Option<String>) -> String {
+    let Some(url) = url.map(|value| value.trim().to_string()).filter(|value| !value.is_empty()) else {
+        return String::new();
+    };
+    let absolute = if url.starts_with("https://") {
+        url
+    } else if url.starts_with('/') && !url.starts_with("//") {
+        format!("https://lastasylumtracker.com{url}")
+    } else {
+        return String::new();
+    };
+    if !allowed_image(&absolute) {
+        return String::new();
+    }
+    format!("/tracker-image?src={}", urlencoding(&absolute))
+}
+
+fn allowed_image(url: &str) -> bool {
+    url.starts_with("https://lastasylumtracker.com/static/")
+        || url.starts_with("https://phs-image.globallap.com/")
+}
+
+fn urlencoding(value: &str) -> String {
+    let mut out = String::new();
+    for byte in value.bytes() {
+        match byte {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
+                out.push(byte as char);
+            }
+            _ => out.push_str(&format!("%{byte:02X}")),
+        }
+    }
+    out
+}
+
+pub fn fetch_image(url: &str) -> Result<(Vec<u8>, String), String> {
+    if !allowed_image(url) {
+        return Err("image host is not allowed".to_string());
+    }
+    let client = reqwest::blocking::Client::builder()
+        .user_agent(USER_AGENT)
+        .timeout(Duration::from_secs(20))
+        .build()
+        .map_err(|err| err.to_string())?;
+    let response = client
+        .get(url)
+        .send()
+        .map_err(|err| err.to_string())?;
+    if !response.status().is_success() {
+        return Err(format!("image returned {}", response.status()));
+    }
+    let content_type = response
+        .headers()
+        .get(reqwest::header::CONTENT_TYPE)
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or("application/octet-stream")
+        .to_string();
+    if !content_type.starts_with("image/") {
+        return Err("response is not an image".to_string());
+    }
+    let bytes = response.bytes().map_err(|err| err.to_string())?;
+    if bytes.len() > 2_000_000 {
+        return Err("image is too large".to_string());
+    }
+    Ok((bytes.to_vec(), content_type))
+}
+
+fn hero_image(id: Option<u64>) -> String {
+    let Some(id) = id else {
+        return String::new();
+    };
+    let path = format!("static/heroes/{id}.png");
+    if std::path::Path::new(&path).is_file() {
+        format!("/static/heroes/{id}.png")
+    } else {
+        String::new()
     }
 }
 
@@ -480,16 +900,186 @@ fn get_json<T: for<'de> Deserialize<'de>>(
     path: &str,
 ) -> Result<T, String> {
     let response = client
-        .get(format!("{API}{path}"))
+        .get(format!("{}{path}", api_base()))
         .header("Authorization", format!("Bearer {key}"))
         .header("Accept", "application/json")
         .send()
         .map_err(|err| err.to_string())?;
     let status = response.status();
+    remember_quota_headers(response.headers());
+    if status.as_u16() == 429 {
+        block_quota_until_reset();
+        return Err(format!("{path} returned {status}"));
+    }
     if !status.is_success() {
         return Err(format!("{path} returned {status}"));
     }
     response.json::<T>().map_err(|err| err.to_string())
+}
+
+fn api_key_ready() -> bool {
+    std::env::var("LAP_API_KEY")
+        .ok()
+        .map(|value| !value.trim().is_empty())
+        .unwrap_or(false)
+}
+
+fn api_base() -> String {
+    std::env::var("LAP_API_BASE")
+        .ok()
+        .map(|value| value.trim().trim_end_matches('/').to_string())
+        .filter(|value| !value.is_empty())
+        .unwrap_or_else(|| API.to_string())
+}
+
+fn cache_for() -> Duration {
+    std::env::var("LAP_CACHE_SECS")
+        .ok()
+        .and_then(|value| value.parse::<u64>().ok())
+        .map(Duration::from_secs)
+        .unwrap_or(CACHE_FOR)
+}
+
+fn roster_cache_path() -> PathBuf {
+    std::env::var("LAP_ROSTER_CACHE")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(DEFAULT_ROSTER_CACHE))
+}
+
+fn roster_public_path() -> PathBuf {
+    std::env::var("LAP_ROSTER_PUBLIC")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(DEFAULT_ROSTER_PUBLIC))
+}
+
+fn quota_state_path() -> PathBuf {
+    std::env::var("LAP_QUOTA_STATE")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(DEFAULT_QUOTA_STATE))
+}
+
+fn with_memory<T>(f: impl FnOnce(&mut Memory) -> T) -> T {
+    let mut guard = memory().lock().unwrap_or_else(|err| err.into_inner());
+    f(&mut guard)
+}
+
+fn load_disk_locked(state: &mut Memory) {
+    if state.loaded_disk {
+        return;
+    }
+    state.loaded_disk = true;
+    if let Some(saved) = read_json::<SavedRoster>(&roster_cache_path()) {
+        if saved.roster.live && !saved.roster.rows.is_empty() {
+            state.snapshot = Some(saved);
+        }
+    }
+    if state.snapshot.is_none() {
+        if let Some(saved) = read_json::<SavedRoster>(&roster_public_path()) {
+            if saved.roster.live && !saved.roster.rows.is_empty() {
+                state.snapshot = Some(saved);
+            }
+        }
+    }
+    if let Some(quota) = read_json::<QuotaState>(&quota_state_path()) {
+        state.quota = quota;
+    }
+}
+
+fn persist_snapshot(saved: &SavedRoster) {
+    write_json(&roster_cache_path(), saved);
+}
+
+fn persist_quota(quota: &QuotaState) {
+    write_json(&quota_state_path(), quota);
+}
+
+fn read_json<T: for<'de> Deserialize<'de>>(path: &Path) -> Option<T> {
+    let text = fs::read_to_string(path).ok()?;
+    serde_json::from_str(&text).ok()
+}
+
+fn write_json<T: Serialize>(path: &Path, value: &T) {
+    if let Some(parent) = path.parent() {
+        if !parent.as_os_str().is_empty() {
+            let _ = fs::create_dir_all(parent);
+        }
+    }
+    match serde_json::to_vec_pretty(value) {
+        Ok(bytes) => {
+            if let Err(err) = fs::write(path, bytes) {
+                tracing::warn!("could not save {}: {err}", path.display());
+            }
+        }
+        Err(err) => tracing::warn!("could not encode {}: {err}", path.display()),
+    }
+}
+
+fn remember_quota_headers(headers: &reqwest::header::HeaderMap) {
+    let remaining = headers
+        .get("X-RateLimit-Remaining")
+        .and_then(|value| value.to_str().ok())
+        .and_then(|value| value.parse::<u64>().ok());
+    if remaining.is_none() {
+        return;
+    }
+    with_memory(|state| {
+        load_disk_locked(state);
+        state.quota.remaining = remaining;
+        if remaining == Some(0) {
+            state.quota.blocked_until = Some(next_quota_reset());
+            state.refresh_after_unblock = true;
+        }
+        persist_quota(&state.quota);
+    });
+}
+
+fn block_quota_until_reset() {
+    with_memory(|state| {
+        load_disk_locked(state);
+        state.quota.remaining = Some(0);
+        state.quota.blocked_until = Some(next_quota_reset());
+        state.refresh_after_unblock = true;
+        persist_quota(&state.quota);
+    });
+}
+
+fn quota_blocked() -> bool {
+    with_memory(|state| {
+        load_disk_locked(state);
+        clear_expired_quota_locked(state);
+        quota_blocked_locked(state)
+    })
+}
+
+fn quota_blocked_locked(state: &Memory) -> bool {
+    state
+        .quota
+        .blocked_until
+        .map(|until| until > Utc::now().timestamp())
+        .unwrap_or(false)
+}
+
+fn clear_expired_quota_locked(state: &mut Memory) {
+    if let Some(until) = state.quota.blocked_until {
+        if until <= Utc::now().timestamp() {
+            state.quota.blocked_until = None;
+            state.quota.remaining = None;
+            persist_quota(&state.quota);
+        }
+    }
+}
+
+fn next_quota_reset() -> i64 {
+    let now = Utc::now();
+    let tomorrow = now.date_naive() + ChronoDuration::days(1);
+    Utc.from_utc_datetime(&tomorrow.and_hms_opt(0, 0, 0).unwrap())
+        .timestamp()
 }
 
 fn rank_order(rank: &str) -> u8 {
@@ -524,4 +1114,170 @@ fn format_utc(timestamp: f64) -> Option<String> {
     Utc.timestamp_opt(seconds, 0)
         .single()
         .map(|when| when.format("%d %B %Y, %H:%M UTC").to_string())
+}
+
+#[cfg(test)]
+fn reset_for_tests() {
+    with_memory(|state| {
+        state.snapshot = None;
+        state.quota = QuotaState::default();
+        state.loaded_disk = false;
+        state.refresh_after_unblock = false;
+    });
+}
+
+#[cfg(test)]
+mod roster_cache_tests {
+    use super::*;
+    use std::{
+        io::{Read, Write},
+        net::TcpListener,
+        sync::{
+            atomic::{AtomicUsize, Ordering},
+            Arc,
+        },
+        thread,
+    };
+
+    struct MockTracker {
+        base: String,
+        calls: Arc<AtomicUsize>,
+        mode: Arc<Mutex<MockMode>>,
+    }
+
+    #[derive(Clone)]
+    enum MockMode {
+        Roster { name: &'static str, power: u64 },
+        QuotaExceeded,
+    }
+
+    fn spawn_mock() -> MockTracker {
+        let listener = TcpListener::bind("127.0.0.1:0").expect("bind mock");
+        let addr = listener.local_addr().expect("mock addr");
+        let calls = Arc::new(AtomicUsize::new(0));
+        let mode = Arc::new(Mutex::new(MockMode::Roster {
+            name: "Alpha",
+            power: 1000,
+        }));
+        let calls_thread = calls.clone();
+        let mode_thread = mode.clone();
+        thread::spawn(move || {
+            for stream in listener.incoming() {
+                let Ok(mut stream) = stream else { continue };
+                let mut buf = [0_u8; 2048];
+                let _ = stream.read(&mut buf);
+                let request = String::from_utf8_lossy(&buf);
+                let path = request
+                    .lines()
+                    .next()
+                    .and_then(|line| line.split_whitespace().nth(1))
+                    .unwrap_or("/");
+                calls_thread.fetch_add(1, Ordering::SeqCst);
+                let mode = mode_thread.lock().unwrap().clone();
+                let (status, body) = match mode {
+                    MockMode::QuotaExceeded => (
+                        "429 Too Many Requests",
+                        "{\"quota\":{\"remaining\":0}}".to_string(),
+                    ),
+                    MockMode::Roster { name, power } if path.starts_with("/v1/alliances/") => (
+                        "200 OK",
+                        format!(
+                            "{{\"leader_name\":\"{name}\",\"power\":{power},\"member_count\":1,\"capacity\":100,\"updated_at\":1798072350,\"members\":[{{\"uid\":11,\"name\":\"{name}\",\"rank_label\":\"R5\",\"lv\":27,\"power\":{power},\"kills\":9,\"avatar_url\":\"https://lastasylumtracker.com/static/a.png\",\"frame_url\":\"https://lastasylumtracker.com/static/f.png\"}}]}}"
+                        ),
+                    ),
+                    MockMode::Roster { power, .. } => (
+                        "200 OK",
+                        format!(
+                            "{{\"kills\":9,\"squads\":[{{\"squad\":1,\"power\":{power},\"soldiers\":10,\"soldier_load\":20,\"heroes\":[{{\"id\":10007,\"name\":\"Hero\",\"lv\":40,\"star\":5,\"q\":5}}]}}]}}"
+                        ),
+                    ),
+                };
+                let remaining = if status.starts_with("429") { 0 } else { 800 };
+                let response = format!(
+                    "HTTP/1.1 {status}\r\nContent-Type: application/json\r\nX-RateLimit-Remaining: {remaining}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                    body.len()
+                );
+                let _ = stream.write_all(response.as_bytes());
+            }
+        });
+        MockTracker {
+            base: format!("http://{addr}"),
+            calls,
+            mode,
+        }
+    }
+
+    #[test]
+    fn keeps_last_roster_when_refresh_fails_then_updates_after_success() {
+        let mock = spawn_mock();
+        let dir = std::env::temp_dir().join(format!("ned-roster-cache-{}", std::process::id()));
+        let _ = fs::create_dir_all(&dir);
+        let roster_path = dir.join("roster-cache.json");
+        let quota_path = dir.join("tracker-quota.json");
+        let _ = fs::remove_file(&roster_path);
+        let _ = fs::remove_file(&quota_path);
+
+        std::env::set_var("LAP_API_KEY", "test-key");
+        std::env::set_var("LAP_API_BASE", &mock.base);
+        std::env::set_var("LAP_CACHE_SECS", "0");
+        std::env::set_var("LAP_ROSTER_CACHE", &roster_path);
+        std::env::set_var("LAP_ROSTER_PUBLIC", dir.join("missing-public.json"));
+        std::env::set_var("LAP_QUOTA_STATE", &quota_path);
+        reset_for_tests();
+
+        let first = roster();
+        assert!(first.live);
+        assert_eq!(first.rows.len(), 1);
+        assert_eq!(first.rows[0].name, "Alpha");
+        assert_eq!(first.power, "1,000");
+        assert!(first.rows[0].avatar.contains("tracker-image"));
+        assert_eq!(alliance_card().power, "1,000");
+        assert_eq!(faces().len(), 1);
+        assert!(roster_path.is_file());
+        let calls_after_success = mock.calls.load(Ordering::SeqCst);
+        assert!(calls_after_success >= 2);
+
+        *mock.mode.lock().unwrap() = MockMode::QuotaExceeded;
+        reset_for_tests();
+        let kept = roster();
+        assert_eq!(kept.rows[0].name, "Alpha");
+        assert_eq!(kept.power, "1,000");
+        assert!(kept.rows[0].avatar.contains("tracker-image"));
+        assert_eq!(alliance_card().members, "1 / 100");
+        assert_eq!(faces()[0].name, "Alpha");
+        let calls_after_quota = mock.calls.load(Ordering::SeqCst);
+        assert_eq!(calls_after_quota, calls_after_success + 1);
+
+        let still_kept = roster();
+        assert_eq!(still_kept.rows[0].name, "Alpha");
+        let _ = faces();
+        let _ = alliance_card();
+        assert_eq!(mock.calls.load(Ordering::SeqCst), calls_after_quota);
+
+        *mock.mode.lock().unwrap() = MockMode::Roster {
+            name: "Bravo",
+            power: 2500,
+        };
+        with_memory(|state| {
+            state.quota.blocked_until = Some(Utc::now().timestamp() - 1);
+            state.quota.remaining = Some(0);
+            state.refresh_after_unblock = true;
+            persist_quota(&state.quota);
+        });
+        let updated = roster();
+        assert_eq!(updated.rows[0].name, "Bravo");
+        assert_eq!(updated.power, "2,500");
+        assert_eq!(alliance_card().leader, "Bravo");
+        assert_eq!(faces()[0].name, "Bravo");
+
+        let _ = fs::remove_file(&roster_path);
+        let _ = fs::remove_file(&quota_path);
+        std::env::remove_var("LAP_API_KEY");
+        std::env::remove_var("LAP_API_BASE");
+        std::env::remove_var("LAP_CACHE_SECS");
+        std::env::remove_var("LAP_ROSTER_CACHE");
+        std::env::remove_var("LAP_ROSTER_PUBLIC");
+        std::env::remove_var("LAP_QUOTA_STATE");
+        reset_for_tests();
+    }
 }

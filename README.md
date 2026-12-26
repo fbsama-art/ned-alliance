@@ -20,7 +20,7 @@ The server listens on `0.0.0.0:3000` by default. Override the port with `PORT`:
 PORT=8080 cargo run
 ```
 
-The home page and the duel page choose the day from the current UTC date: Monday is Day 1 through Saturday is Day 6, and Sunday is rest. That weekday mapping is still marked to confirm in the notes, and the FAQ says the day may change at 00:00 UTC. The live server renders the day at request time. The static export includes every day table, and the page script selects the current UTC day in the browser.
+The home page and the duel page choose the day from server time, with the day changing at 00:00 server time: Monday is Day 1 through Saturday is Day 6, and Sunday is rest. That weekday mapping is still marked to confirm in the notes. The live server renders the day at request time. The static export includes every day table, and the page script selects the current duel day in the browser.
 
 The same Rust templates can be exported as a static site for hosts that serve HTML files:
 
@@ -33,9 +33,9 @@ npm run build
 
 | Path | Content |
 |---|---|
-| `/` | Alliance presentation, today’s duel tasks and point table, Sanctuary level picker for the next buildings, and links to the guides |
-| `/today` | Countdown to the next 00:00 UTC duel day change, then today’s task cards |
-| `/calendar` | Weekly duel and event calendar, with clocks converted to the visitor’s local time |
+| `/` | Alliance presentation, today’s duel countdown, task table, the daily and weekly Alliance Duel top 20, Sanctuary level picker for the next buildings, and links to the guides |
+| `/today` | Redirects to today’s Alliance Duel on the home page |
+| `/calendar` | Weekly duel and event calendar, with clocks shown in server time |
 | `/ava` | Weekday Alliance Duel themes and point tables |
 | `/events` | Alliance, kingdom, and solo events |
 | `/eras` | Era list. `#revival` and `#frozen` open that era |
@@ -51,6 +51,6 @@ npm run build
 
 Guide text is translated or copied from the NED source notes. Numbers are kept exact. Where those notes disagree (duel points as fixed vs variable, weekday mapping, squad counts, hero lists), the site shows the caveat instead of picking one version.
 
-No API keys belong in this repository. Set `LAP_API_KEY` in the server environment to fill the home totals and the members page from the Last Asylum Tracker. The key stays on the server and is not written into the pages. The members page shows name, rank, Sanctuary, power, kills, and recorded squads. It does not show weekly activity, map coordinates, or Alliance Duel scores, because the tracker does not publish duel points. Daily power history needs scheduled storage. Weekly activity stays with R4 and R5 and is not published.
+No API keys belong in this repository. Set `LAP_API_KEY` in the server environment to fill the home totals and the members page from the Last Asylum Tracker. The key stays on the server and is not written into the pages. After a successful tracker read, the server keeps that roster, the member photos, and the home totals in `data/roster-cache.json`. The same reading is also kept in `data/roster-public.json`, so a server or static export without the key still shows that last roster instead of an empty Members page. If a later refresh fails, including when the daily tracker quota is used up, the site keeps showing that last successful reading. It does not call the tracker again while the quota is exhausted. When the quota resets at 00:00 UTC, the server refreshes the roster on its own. The members page shows each member’s profile picture and frame, plus name, rank, Sanctuary, power, kills, and recorded squads, with the tracker hero portraits and levels. It does not show weekly activity, map coordinates, or Alliance Duel scores, because the tracker does not publish duel points. The home page top 20 lists are filled by hand on `/rank-entry`. That page is not in the menu. Typing a player name shows matching roster names. It saves up to 20 names and scores for each duel day, and up to 20 for the week, in `data/duel-rankings.json`. Places 1, 2, and 3 use the in-game rank badges. A name that matches the roster shows that player’s profile picture and frame. Daily power history needs scheduled storage. Weekly activity stays with R4 and R5 and is not published.
 
-Calendar clocks labeled server time are converted with the player-reported offset UTC−2. The NED notes do not name that offset. The Server Time line in the game settings is the check. Alliance Duel day change stays on 00:00 UTC.
+Calendar clocks are shown in server time. Server time uses the player-reported offset UTC−2. The NED notes do not name that offset. The Server Time line in the game settings is the check. Alliance Duel day change is 00:00 server time. Frozen Era war days stay off the calendar until Season 2 starts on 22 February 2027 at 02:00 UTC, and they leave the calendar when that era ends.

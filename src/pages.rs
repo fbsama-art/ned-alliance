@@ -5,10 +5,13 @@ use std::{
 
 use askama::Template;
 use axum::{
-    http::StatusCode,
+    extract::Query,
+    http::{header, StatusCode},
     response::{Html, IntoResponse, Redirect, Response},
+    Form,
 };
-use chrono::{Datelike, Utc, Weekday};
+use serde::Deserialize;
+use chrono::{DateTime, Datelike, Duration, Utc, Weekday};
 
 #[derive(Clone, Copy)]
 pub struct NavItem {
@@ -20,12 +23,11 @@ pub struct NavItem {
 fn nav(current: &str) -> Vec<NavItem> {
     [
         ("/", "Home"),
-        ("/today", "Today"),
         ("/calendar", "Calendar"),
         ("/ava", "Duel"),
         ("/events", "Events"),
-        ("/eras", "Eras"),
-        ("/codes", "Codes"),
+        ("/eras", "All Era"),
+        ("/codes", "Gift Codes"),
         ("/members", "Members"),
         ("/faq", "FAQ"),
     ]
@@ -57,50 +59,50 @@ fn render_html<T: Template>(template: T) -> Result<String, askama::Error> {
 }
 
 fn home_template() -> HomeTemplate {
-    home_template_with(crate::tracker::alliance_card())
+    home_template_with(crate::tracker::alliance_card(), crate::tracker::faces())
 }
 
-fn home_template_with(alliance: crate::tracker::AllianceCard) -> HomeTemplate {
+fn home_template_with(
+    alliance: crate::tracker::AllianceCard,
+    faces: Vec<crate::tracker::FaceView>,
+) -> HomeTemplate {
+    let today_number = today_duel_number().unwrap_or(0);
     HomeTemplate {
         title: "NED · Noble Elite Destroyers",
         nav: nav("/"),
         today: today_brief(),
-        today_number: today_duel_number().unwrap_or(0),
+        today_number,
         days: DUEL_DAYS,
         train: TRAIN_SOLDIER,
         combat: COMBAT_SOLDIER,
         chests: RAVEN_CHESTS,
         sanctuary: sanctuary_choices(),
         alliance,
+        ranks: crate::rankings::board(today_number, &faces),
     }
 }
 
 pub async fn home() -> Response {
-    let alliance = tokio::task::spawn_blocking(crate::tracker::alliance_card)
-        .await
-        .unwrap_or_else(|_| crate::tracker::AllianceCard {
-            leader: "IKS-HdeN".to_string(),
-            power: "3,911,802,018".to_string(),
-            members: "93 / 100".to_string(),
-            note: "Power and members are the figures recorded on 24 December 2026. They are not a live reading.".to_string(),
-        });
-    render(home_template_with(alliance))
+    let loaded = tokio::task::spawn_blocking(|| {
+        (crate::tracker::alliance_card(), crate::tracker::faces())
+    })
+    .await
+    .unwrap_or_else(|_| {
+        (
+            crate::tracker::AllianceCard {
+                leader: "IKS-HdeN".to_string(),
+                power: "3,911,802,018".to_string(),
+                members: "93 / 100".to_string(),
+                note: "Power and members are the figures recorded on 24 December 2026. They are not a live reading.".to_string(),
+            },
+            Vec::new(),
+        )
+    });
+    render(home_template_with(loaded.0, loaded.1))
 }
 
 pub async fn today() -> Response {
-    render(today_template())
-}
-
-fn today_template() -> TodayTemplate {
-    TodayTemplate {
-        title: "Today · NED",
-        nav: nav("/today"),
-        today_number: today_duel_number().unwrap_or(0),
-        days: DUEL_DAYS,
-        train: TRAIN_SOLDIER,
-        combat: COMBAT_SOLDIER,
-        chests: RAVEN_CHESTS,
-    }
+    Redirect::temporary("/#today-duel").into_response()
 }
 
 pub async fn ava() -> Response {
@@ -120,7 +122,7 @@ pub async fn eras() -> Response {
 
 fn eras_template() -> ErasTemplate {
     ErasTemplate {
-        title: "Eras · NED",
+        title: "Era · NED",
         nav: nav("/eras"),
     }
 }
@@ -162,6 +164,28 @@ pub async fn codes() -> Response {
     render(codes_template(gifts))
 }
 
+#[derive(Deserialize)]
+pub struct ImageQuery {
+    src: String,
+}
+
+pub async fn tracker_image(Query(query): Query<ImageQuery>) -> Response {
+    let fetched = tokio::task::spawn_blocking(move || crate::tracker::fetch_image(&query.src))
+        .await
+        .unwrap_or_else(|_| Err("image lookup failed".to_string()));
+    match fetched {
+        Ok((bytes, content_type)) => (
+            [
+                (header::CONTENT_TYPE, content_type),
+                (header::CACHE_CONTROL, "public, max-age=3600".to_string()),
+            ],
+            bytes,
+        )
+            .into_response(),
+        Err(_) => StatusCode::NOT_FOUND.into_response(),
+    }
+}
+
 pub async fn members() -> Response {
     let roster = tokio::task::spawn_blocking(crate::tracker::roster)
         .await
@@ -196,6 +220,51 @@ pub async fn sanctuary() -> Redirect {
     Redirect::permanent("/#sanctuary")
 }
 
+#[derive(Template)]
+#[template(path = "rank_entry.html")]
+struct RankEntryTemplate {
+    title: &'static str,
+    nav: Vec<NavItem>,
+    editor: crate::rankings::RankEditor,
+    players: Vec<crate::tracker::FaceView>,
+    saved: bool,
+    failed: bool,
+}
+
+#[derive(Deserialize)]
+pub struct RankEntryQuery {
+    saved: Option<String>,
+    failed: Option<String>,
+}
+
+pub async fn rank_entry(Query(query): Query<RankEntryQuery>) -> Response {
+    let mut players = tokio::task::spawn_blocking(crate::tracker::faces)
+        .await
+        .unwrap_or_default();
+    players.sort_by(|left, right| left.name.to_lowercase().cmp(&right.name.to_lowercase()));
+    render(RankEntryTemplate {
+        title: "Fill the top 20 · NED",
+        nav: nav(""),
+        editor: crate::rankings::editor(),
+        players,
+        saved: query.saved.as_deref() == Some("1"),
+        failed: query.failed.as_deref() == Some("1"),
+    })
+}
+
+pub async fn save_rank_entry(Form(form): Form<std::collections::HashMap<String, String>>) -> Response {
+    let saved = tokio::task::spawn_blocking(move || crate::rankings::save_from_form(&form))
+        .await
+        .unwrap_or_else(|_| Err("save failed".to_string()));
+    match saved {
+        Ok(()) => Redirect::to("/rank-entry?saved=1").into_response(),
+        Err(err) => {
+            tracing::warn!("duel rankings could not be saved: {err}");
+            Redirect::to("/rank-entry?failed=1").into_response()
+        }
+    }
+}
+
 pub async fn faq() -> Response {
     render(FaqTemplate {
         title: "FAQ · NED",
@@ -216,27 +285,25 @@ pub async fn not_found() -> Response {
 fn today_brief() -> TodayBrief {
     match today_duel_number() {
         None => TodayBrief {
-            kicker: "Sunday · UTC",
             title: "Rest day",
-            detail: "The uploaded duel notes treat Sunday as rest: prepare for next week. Confirm the in-game timer, because the weekday mapping still needs checking.",
-            href: "/today",
+            detail: "There is no Alliance Duel task list. The notes say to prepare for next week.",
+            href: "#today-duel",
             cta: "Open today’s tasks",
         },
         Some(number) => {
             let day = &DUEL_DAYS[(number - 1) as usize];
             TodayBrief {
-                kicker: "Provisional mapping · UTC",
-                title: day.theme,
+                title: day.card_title,
                 detail: day.today_blurb,
-                href: "/today",
+                href: "#today-duel",
                 cta: "See today’s point table",
             }
         }
     }
 }
 
-fn today_duel_number() -> Option<u8> {
-    match Utc::now().weekday() {
+fn duel_number_at(utc: DateTime<Utc>) -> Option<u8> {
+    match (utc - Duration::hours(2)).weekday() {
         Weekday::Mon => Some(1),
         Weekday::Tue => Some(2),
         Weekday::Wed => Some(3),
@@ -245,6 +312,10 @@ fn today_duel_number() -> Option<u8> {
         Weekday::Sat => Some(6),
         Weekday::Sun => None,
     }
+}
+
+fn today_duel_number() -> Option<u8> {
+    duel_number_at(Utc::now())
 }
 
 #[derive(Template)]
@@ -261,18 +332,7 @@ struct HomeTemplate {
     chests: &'static [TrainRow],
     sanctuary: Vec<SanctuaryChoice>,
     alliance: crate::tracker::AllianceCard,
-}
-
-#[derive(Template)]
-#[template(path = "today.html")]
-struct TodayTemplate {
-    title: &'static str,
-    nav: Vec<NavItem>,
-    today_number: u8,
-    days: &'static [DuelDay],
-    train: &'static [TrainRow],
-    combat: &'static [CombatRow],
-    chests: &'static [TrainRow],
+    ranks: crate::rankings::RankBoard,
 }
 
 #[derive(Template)]
@@ -340,7 +400,6 @@ struct MembersTemplate {
 }
 
 pub struct TodayBrief {
-    pub kicker: &'static str,
     pub title: &'static str,
     pub detail: &'static str,
     pub href: &'static str,
@@ -363,6 +422,7 @@ pub struct DuelDay {
     pub number: u8,
     pub weekday: &'static str,
     pub theme: &'static str,
+    pub card_title: &'static str,
     pub today_blurb: &'static str,
     pub tasks: &'static [TaskRow],
 }
@@ -490,7 +550,8 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 1,
         weekday: "Monday",
         theme: "Raven and resources",
-        today_blurb: "If the provisional weekday map holds, today is Day 1: Falcon Quest, Raven Essence, stamina, and gathering. Points can vary with research.",
+        card_title: "Day 1 · Raven and resources",
+        today_blurb: "Main actions: Falcon Quest, Raven Essence, stamina, and gathering. Points can vary with research.",
         tasks: &[
             TaskRow { task: "Complete the Falcon Quest once", points: "25,000" },
             TaskRow { task: "Consume 1 Raven Essence", points: "5,000" },
@@ -509,7 +570,8 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 2,
         weekday: "Tuesday",
         theme: "Construction and operations",
-        today_blurb: "If the provisional weekday map holds, today is Day 2: UR Caravans, UR Covert Operations, construction speedups, and building power.",
+        card_title: "Day 2 · Construction and operations",
+        today_blurb: "Main actions: UR Caravans, UR Covert Operations, construction speedups, and building power.",
         tasks: &[
             TaskRow { task: "Deploy a UR Caravan", points: "215,000" },
             TaskRow { task: "Run 1 UR Covert Operation", points: "161,250" },
@@ -524,7 +586,8 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 3,
         weekday: "Wednesday",
         theme: "Research and equipment",
-        today_blurb: "If the provisional weekday map holds, today is Day 3: Raven gear chests, Falcon Quest, Study Scrolls, and research speedups.",
+        card_title: "Day 3 · Research and equipment",
+        today_blurb: "Main actions: Raven gear chests, Falcon Quest, Study Scrolls, and research speedups.",
         tasks: &[
             TaskRow { task: "Open 1 Raven Gear Chest Lv. 7", points: "1,620,000" },
             TaskRow { task: "Open 1 Raven Gear Chest Lv. 6", points: "540,000" },
@@ -545,7 +608,8 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 4,
         weekday: "Thursday",
         theme: "Heroes",
-        today_blurb: "If the provisional weekday map holds, today is Day 4: hero fragments, recruitment, and skill badges.",
+        card_title: "Day 4 · Heroes",
+        today_blurb: "Main actions: hero fragments, recruitment, and skill badges.",
         tasks: &[
             TaskRow { task: "Use 1 UR Hero Fragment", points: "20,000" },
             TaskRow { task: "Use 1 SSR Hero Fragment", points: "7,000" },
@@ -561,7 +625,8 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 5,
         weekday: "Friday",
         theme: "Training",
-        today_blurb: "If the provisional weekday map holds, today is Day 5: training, plus research and construction speedups, and soldier training by level.",
+        card_title: "Day 5 · Training",
+        today_blurb: "Main actions: training, plus research and construction speedups, and soldier training by level.",
         tasks: &[
             TaskRow { task: "Complete the Falcon Quest once", points: "25,000" },
             TaskRow { task: "Use 1 min of training speedup", points: "125" },
@@ -577,7 +642,8 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 6,
         weekday: "Saturday",
         theme: "Combat",
-        today_blurb: "If the provisional weekday map holds, today is Day 6: UR Caravans, UR Covert Operations, speedups, and soldier combat points.",
+        card_title: "Day 6 · Combat",
+        today_blurb: "Main actions: UR Caravans, UR Covert Operations, speedups, and soldier combat points.",
         tasks: &[
             TaskRow { task: "Deploy a UR Caravan", points: "215,000" },
             TaskRow { task: "Run 1 UR Covert Operation", points: "161,250" },
@@ -1009,7 +1075,7 @@ const FAQ: &[FaqGroup] = &[
         items: &[
             FaqItem {
                 question: "What time does the day change?",
-                answer: "00:00 UTC according to a player wiki (check the in-game timer). The AvA notes also mark the weekday mapping as still to be confirmed.",
+                answer: "00:00 server time. The weekday mapping is still to be confirmed.",
                 unfinished: false,
             },
             FaqItem {
@@ -1105,10 +1171,7 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::create_dir_all(out_dir)?;
 
     write_page(out_dir.join("index.html"), render_html(home_template())?)?;
-    write_page(
-        out_dir.join("today/index.html"),
-        render_html(today_template())?,
-    )?;
+    write_page(out_dir.join("today/index.html"), today_redirect_page())?;
     write_page(
         out_dir.join("ava/index.html"),
         render_html(AvaTemplate {
@@ -1187,6 +1250,13 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
+fn today_redirect_page() -> String {
+    let target = "/#today-duel";
+    format!(
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"refresh\" content=\"0; url={target}\">\n  <link rel=\"canonical\" href=\"{target}\">\n  <title>Today’s Alliance Duel · NED</title>\n  <script>location.replace({target:?});</script>\n</head>\n<body>\n  <p><a href=\"{target}\">Open today’s Alliance Duel on the home page</a></p>\n</body>\n</html>\n"
+    )
+}
+
 fn sanctuary_redirect_page() -> String {
     let target = "/#sanctuary";
     format!(
@@ -1196,7 +1266,7 @@ fn sanctuary_redirect_page() -> String {
 
 fn era_redirect_page(name: &str, target: &str) -> String {
     format!(
-        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"refresh\" content=\"0; url={target}\">\n  <link rel=\"canonical\" href=\"{target}\">\n  <title>{name} · NED</title>\n  <script>location.replace({target:?});</script>\n</head>\n<body>\n  <p><a href=\"{target}\">Open {name} on the Eras page</a></p>\n</body>\n</html>\n"
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"refresh\" content=\"0; url={target}\">\n  <link rel=\"canonical\" href=\"{target}\">\n  <title>{name} · NED</title>\n  <script>location.replace({target:?});</script>\n</head>\n<body>\n  <p><a href=\"{target}\">Open {name} on the Era page</a></p>\n</body>\n</html>\n"
     )
 }
 
@@ -1220,4 +1290,23 @@ fn copy_dir(from: &Path, to: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod duel_day_tests {
+    use super::duel_number_at;
+    use chrono::{TimeZone, Utc};
+
+    #[test]
+    fn duel_day_changes_at_server_midnight() {
+        let before = Utc.with_ymd_and_hms(2026, 12, 26, 1, 59, 0).single().unwrap();
+        let after = Utc.with_ymd_and_hms(2026, 12, 26, 2, 0, 0).single().unwrap();
+        assert_eq!(duel_number_at(before), Some(5));
+        assert_eq!(duel_number_at(after), Some(6));
+
+        let monday_before = Utc.with_ymd_and_hms(2026, 12, 28, 1, 59, 0).single().unwrap();
+        let monday_after = Utc.with_ymd_and_hms(2026, 12, 28, 2, 0, 0).single().unwrap();
+        assert_eq!(duel_number_at(monday_before), None);
+        assert_eq!(duel_number_at(monday_after), Some(1));
+    }
 }

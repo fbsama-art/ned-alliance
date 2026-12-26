@@ -4,18 +4,10 @@
   <header class="page-hero">
     <p class="eyebrow">This week</p>
     <h1>Weekly calendar</h1>
-    <p class="lede">Alliance Duel days and the other events named in the NED week. Clocks move to your local time in the browser.</p>
+    <p class="lede">Alliance Duel days and the other events named in the NED week. Clocks are shown in server time.</p>
   </header>
 
-  <p class="calendar-now" data-calendar-now>Your local time will appear here.</p>
-
-  <details class="duel-notes">
-    <summary>How to read the times</summary>
-    <p><strong>Alliance Duel</strong> day change is listed at 00:00 UTC in the FAQ. Check the in-game timer. The weekday map of Day 1 as Monday still needs confirmation.</p>
-    <p><strong>Server time</strong> is the clock in the game settings. The NED notes do not name its offset from UTC. Player reports commonly put Last Asylum server time at UTC−2. Local times below use that report. If your settings show a different offset, trust the game.</p>
-    <p>The day marked today follows that server day. Near midnight it can differ from the UTC duel day.</p>
-    <p><strong>Kingdom War, Survival Battle, and Arena</strong> use server time. Survival Battle runs 6 rounds of 4 hours. The notes do not give the round start hours, so those clocks are not converted here.</p>
-  </details>
+  <p class="calendar-now" data-calendar-now>Server time will appear here.</p>
 
   <div class="calendar-week" data-calendar-week>
     <article class="calendar-day" data-weekday="1">
@@ -35,7 +27,7 @@
       </header>
       <ul>
         <li>Alliance Duel Day 2</li>
-        <li>Frozen Era: war declaration <span class="war-badge">War</span> <span class="clock-note">server time</span></li>
+        <li data-era-event="frozen" data-era-start="2027-02-22T02:00:00Z" hidden>Frozen Era: war declaration <span class="war-badge">War</span> <span class="clock-note">server time</span></li>
       </ul>
     </article>
     <article class="calendar-day" data-weekday="3">
@@ -45,7 +37,7 @@
       </header>
       <ul>
         <li>Alliance Duel Day 3</li>
-        <li>Frozen Era: battle <span class="war-badge">War</span> <span class="clock-note">server time</span></li>
+        <li data-era-event="frozen" data-era-start="2027-02-22T02:00:00Z" hidden>Frozen Era: battle <span class="war-badge">War</span> <span class="clock-note">server time</span></li>
         <li>Demon King <span class="clock-note">one guide</span></li>
       </ul>
     </article>
@@ -66,7 +58,7 @@
       </header>
       <ul>
         <li>Alliance Duel Day 5</li>
-        <li>Frozen Era: war declaration <span class="war-badge">War</span> <span class="clock-note">server time</span></li>
+        <li data-era-event="frozen" data-era-start="2027-02-22T02:00:00Z" hidden>Frozen Era: war declaration <span class="war-badge">War</span> <span class="clock-note">server time</span></li>
         <li>Kingdom War tally <span class="clock-note">server time</span></li>
       </ul>
     </article>
@@ -77,7 +69,7 @@
       </header>
       <ul>
         <li>Alliance Duel Day 6</li>
-        <li>Frozen Era: battle <span class="war-badge">War</span> <span class="clock-note">server time</span></li>
+        <li data-era-event="frozen" data-era-start="2027-02-22T02:00:00Z" hidden>Frozen Era: battle <span class="war-badge">War</span> <span class="clock-note">server time</span></li>
         <li>Royal City fight <span class="clock" data-clock="server" data-weekday="6" data-hour="12" data-minute="0" data-end-hour="16" data-end-minute="0">12:00–16:00 server time</span></li>
         <li>Demon King <span class="clock-note">one guide</span></li>
       </ul>
@@ -100,7 +92,7 @@
     <ul>
       <li>Survival Battle: 6 rounds of 4 hours. Do the current round’s actions and aim for the reward boxes.</li>
       <li>Alliance Caravan: daily at <span class="clock" data-clock="server" data-daily="true" data-hour="0" data-minute="0">00:00 server time</span>.</li>
-      <li>Alliance Duel day change: <span class="clock" data-clock="utc" data-daily="true" data-hour="0" data-minute="0">00:00 UTC</span>.</li>
+      <li>Alliance Duel day change: <span class="clock" data-clock="server" data-daily="true" data-hour="0" data-minute="0">00:00 server time</span>.</li>
     </ul>
     <p>Elixir Scramble sessions, when a battle is scheduled, are 09:00, 18:00, or 23:00 server time:</p>
     <ul class="clock-list">
