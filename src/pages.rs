@@ -26,6 +26,7 @@ fn nav(current: &str) -> Vec<NavItem> {
         ("/events", "Events"),
         ("/eras", "Eras"),
         ("/codes", "Codes"),
+        ("/members", "Members"),
         ("/faq", "FAQ"),
     ]
     .into_iter()
@@ -148,7 +149,7 @@ pub async fn codes() -> Response {
 pub async fn members() -> Response {
     render(MembersTemplate {
         title: "Members · NED",
-        nav: nav(""),
+        nav: nav("/members"),
     })
 }
 
@@ -1165,7 +1166,7 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         out_dir.join("members/index.html"),
         render_html(MembersTemplate {
             title: "Members · NED",
-            nav: nav(""),
+            nav: nav("/members"),
         })?,
     )?;
     write_page(
