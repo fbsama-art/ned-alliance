@@ -183,7 +183,13 @@
         <ol class="rank-list">
           {% for row in day.rows %}
           <li>
-            <span class="rank-place">{{ row.place }}</span>
+            <span class="rank-place">
+              {% if row.place == "1" || row.place == "2" || row.place == "3" %}
+              <img class="rank-medal" src="/static/ranks/rank-{{ row.place }}.png" alt="Rank {{ row.place }}" width="36" height="36">
+              {% else %}
+              {{ row.place }}
+              {% endif %}
+            </span>
             <span class="member-face">
               {% if row.avatar != "" %}
               <img class="member-avatar" src="{{ row.avatar }}" alt="" width="40" height="40" loading="lazy">
@@ -212,7 +218,13 @@
       <ol class="rank-list">
         {% for row in ranks.week %}
         <li>
-          <span class="rank-place">{{ row.place }}</span>
+          <span class="rank-place">
+            {% if row.place == "1" || row.place == "2" || row.place == "3" %}
+            <img class="rank-medal" src="/static/ranks/rank-{{ row.place }}.png" alt="Rank {{ row.place }}" width="36" height="36">
+            {% else %}
+            {{ row.place }}
+            {% endif %}
+          </span>
           <span class="member-face">
             {% if row.avatar != "" %}
             <img class="member-avatar" src="{{ row.avatar }}" alt="" width="40" height="40" loading="lazy">

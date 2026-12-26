@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+{% block content %}
+<article class="page rank-entry">
+  <header class="page-hero">
+    <p class="eyebrow">Alliance Duel</p>
+    <h1>Fill the top 20</h1>
+    <p class="lede">Enter the names and scores from the in-game daily and weekly boards. Leave a row empty to skip it. The home page shows the saved lists.</p>
+  </header>
+
+  {% if saved %}
+  <p class="rank-saved" role="status">The rankings are saved. <a href="/#duel-ranks">Open the home page lists</a>.</p>
+  {% endif %}
+  {% if failed %}
+  <p class="rank-saved" role="alert">The rankings could not be saved. Try again.</p>
+  {% endif %}
+
+  <form method="post" action="/rank-entry" class="rank-entry-form">
+    {% for day in editor.days %}
+    <section class="rank-card">
+      <h2>Day {{ day.number }} · {{ day.weekday }}</h2>
+      <div class="rank-entry-head" aria-hidden="true">
+        <span>Place</span>
+        <span>Player</span>
+        <span>Score</span>
+      </div>
+      {% for slot in day.slots %}
+      <label class="rank-entry-row">
+        <span>{{ slot.place }}</span>
+        <input name="day-{{ day.number }}-name-{{ slot.place }}" value="{{ slot.name }}" maxlength="40" autocomplete="off" placeholder="Player" aria-label="Day {{ day.number }} place {{ slot.place }} player">
+        <input name="day-{{ day.number }}-score-{{ slot.place }}" value="{{ slot.score }}" maxlength="24" inputmode="numeric" autocomplete="off" placeholder="Score" aria-label="Day {{ day.number }} place {{ slot.place }} score">
+      </label>
+      {% endfor %}
+    </section>
+    {% endfor %}
+
+    <section class="rank-card">
+      <h2>Week</h2>
+      <div class="rank-entry-head" aria-hidden="true">
+        <span>Place</span>
+        <span>Player</span>
+        <span>Score</span>
+      </div>
+      {% for slot in editor.week %}
+      <label class="rank-entry-row">
+        <span>{{ slot.place }}</span>
+        <input name="week-name-{{ slot.place }}" value="{{ slot.name }}" maxlength="40" autocomplete="off" placeholder="Player" aria-label="Week place {{ slot.place }} player">
+        <input name="week-score-{{ slot.place }}" value="{{ slot.score }}" maxlength="24" inputmode="numeric" autocomplete="off" placeholder="Score" aria-label="Week place {{ slot.place }} score">
+      </label>
+      {% endfor %}
+    </section>
+
+    <p class="rank-entry-actions">
+      <button class="btn primary" type="submit">Save rankings</button>
+      <a class="text-link" href="/#duel-ranks">Back to the home page lists</a>
+    </p>
+  </form>
+</article>
+{% endblock %}

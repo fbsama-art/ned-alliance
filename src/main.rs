@@ -55,6 +55,7 @@ async fn main() {
         .route("/tracker-image", get(pages::tracker_image))
         .route("/sanctuary", get(pages::sanctuary))
         .route("/faq", get(pages::faq))
+        .route("/rank-entry", get(pages::rank_entry).post(pages::save_rank_entry))
         .fallback(pages::not_found)
         .route_service("/og.jpg", ServeFile::new("public/og.jpg"))
         .nest_service("/static", ServeDir::new("static"))

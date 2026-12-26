@@ -434,7 +434,7 @@ body { padding-top: var(--header-space, var(--header)); }
 
 .rank-list li {
   display: grid;
-  grid-template-columns: 28px 48px minmax(0, 1fr) auto;
+  grid-template-columns: 40px 48px minmax(0, 1fr) auto;
   gap: 10px;
   align-items: center;
   padding: 8px 0;
@@ -445,6 +445,64 @@ body { padding-top: var(--header-space, var(--header)); }
   color: #bdbdbd;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+}
+
+.rank-medal {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.rank-saved {
+  margin: 0 0 18px;
+  color: #f6f6f4;
+}
+
+.rank-entry-form {
+  display: grid;
+  gap: 16px;
+}
+
+.rank-entry .rank-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+.rank-entry-head,
+.rank-entry-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1.4fr) minmax(0, 0.8fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.rank-entry-head {
+  color: #bdbdbd;
+  font-size: 0.86rem;
+  margin-bottom: 6px;
+}
+
+.rank-entry-row {
+  margin: 0 0 8px;
+}
+
+.rank-entry-row input {
+  width: 100%;
+  border: 1px solid var(--hairline);
+  background: #1c1c1c;
+  color: #f6f6f4;
+  border-radius: 12px;
+  padding: 8px 10px;
+  font: inherit;
+}
+
+.rank-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
 }
 
 .rank-name {
@@ -464,6 +522,13 @@ body { padding-top: var(--header-space, var(--header)); }
 
 @media (max-width: 760px) {
   .rank-grid { grid-template-columns: 1fr; }
+  .rank-entry-head { display: none; }
+  .rank-entry-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+  .rank-entry-row input[name*="-score-"] {
+    grid-column: 2;
+  }
 }
 
 .faq-item summary::after {

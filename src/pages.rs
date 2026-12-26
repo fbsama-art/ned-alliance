@@ -8,6 +8,7 @@ use axum::{
     extract::Query,
     http::{header, StatusCode},
     response::{Html, IntoResponse, Redirect, Response},
+    Form,
 };
 use serde::Deserialize;
 use chrono::{DateTime, Datelike, Duration, Utc, Weekday};
@@ -217,6 +218,45 @@ fn codes_template(gifts: crate::tracker::GiftList) -> CodesTemplate {
 
 pub async fn sanctuary() -> Redirect {
     Redirect::permanent("/#sanctuary")
+}
+
+#[derive(Template)]
+#[template(path = "rank_entry.html")]
+struct RankEntryTemplate {
+    title: &'static str,
+    nav: Vec<NavItem>,
+    editor: crate::rankings::RankEditor,
+    saved: bool,
+    failed: bool,
+}
+
+#[derive(Deserialize)]
+pub struct RankEntryQuery {
+    saved: Option<String>,
+    failed: Option<String>,
+}
+
+pub async fn rank_entry(Query(query): Query<RankEntryQuery>) -> Response {
+    render(RankEntryTemplate {
+        title: "Fill the top 20 · NED",
+        nav: nav(""),
+        editor: crate::rankings::editor(),
+        saved: query.saved.as_deref() == Some("1"),
+        failed: query.failed.as_deref() == Some("1"),
+    })
+}
+
+pub async fn save_rank_entry(Form(form): Form<std::collections::HashMap<String, String>>) -> Response {
+    let saved = tokio::task::spawn_blocking(move || crate::rankings::save_from_form(&form))
+        .await
+        .unwrap_or_else(|_| Err("save failed".to_string()));
+    match saved {
+        Ok(()) => Redirect::to("/rank-entry?saved=1").into_response(),
+        Err(err) => {
+            tracing::warn!("duel rankings could not be saved: {err}");
+            Redirect::to("/rank-entry?failed=1").into_response()
+        }
+    }
 }
 
 pub async fn faq() -> Response {
