@@ -1,7 +1,7 @@
 /* Joey portfolio template language: black canvas, oversized headlines, pill navigation, colored cards. */
 
 :root {
-  --header: 282px;
+  --header: 258px;
   --radius: 28px;
 }
 
@@ -524,7 +524,7 @@ tbody tr:hover { background: #1c1c1c; }
 .bottom-nav { display: none !important; }
 
 @media (max-width: 1100px) {
-  :root { --header: 156px; }
+  :root { --header: 132px; }
 
   .header-inner {
     min-height: var(--header);
@@ -598,7 +598,7 @@ tbody tr:hover { background: #1c1c1c; }
 }
 
 @media (max-width: 760px) {
-  :root { --header: 156px; }
+  :root { --header: 132px; }
   body { padding-bottom: 0; }
   .hero h1,
   .page-hero h1 {
