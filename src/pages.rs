@@ -23,8 +23,8 @@ fn nav(current: &str) -> Vec<NavItem> {
         ("/calendar", "Calendar"),
         ("/ava", "Duel"),
         ("/events", "Events"),
-        ("/eras", "Eras"),
-        ("/codes", "Codes"),
+        ("/eras", "All Era"),
+        ("/codes", "Gift Codes"),
         ("/members", "Members"),
         ("/faq", "FAQ"),
     ]
@@ -107,7 +107,7 @@ pub async fn eras() -> Response {
 
 fn eras_template() -> ErasTemplate {
     ErasTemplate {
-        title: "Eras · NED",
+        title: "Era · NED",
         nav: nav("/eras"),
     }
 }
@@ -1183,7 +1183,7 @@ fn sanctuary_redirect_page() -> String {
 
 fn era_redirect_page(name: &str, target: &str) -> String {
     format!(
-        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"refresh\" content=\"0; url={target}\">\n  <link rel=\"canonical\" href=\"{target}\">\n  <title>{name} · NED</title>\n  <script>location.replace({target:?});</script>\n</head>\n<body>\n  <p><a href=\"{target}\">Open {name} on the Eras page</a></p>\n</body>\n</html>\n"
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta http-equiv=\"refresh\" content=\"0; url={target}\">\n  <link rel=\"canonical\" href=\"{target}\">\n  <title>{name} · NED</title>\n  <script>location.replace({target:?});</script>\n</head>\n<body>\n  <p><a href=\"{target}\">Open {name} on the Era page</a></p>\n</body>\n</html>\n"
     )
 }
 
