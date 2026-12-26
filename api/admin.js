@@ -1,4 +1,4 @@
-import { adminPage, loginPage } from "../lib/admin-page.js";
+import { adminPage, loginPage, selectedBoard } from "../lib/admin-page.js";
 import {
   adminPasswordReady,
   checkAdminPassword,
@@ -40,6 +40,7 @@ async function showAdmin(request) {
       participation,
       saved: url.searchParams.get("saved") === "1",
       failed: url.searchParams.get("failed") === "1",
+      selected: selectedBoard(url.searchParams.get("board")),
     }),
   );
 }
@@ -81,9 +82,11 @@ export async function POST(request) {
   if (action === "save") {
     try {
       await saveBoard(boardFromForm(form));
-      return redirect("/admin?saved=1");
+      const board = selectedBoard(form.get("board"));
+      return redirect(`/admin?saved=1&board=${encodeURIComponent(board)}`);
     } catch (_err) {
-      return redirect("/admin?failed=1");
+      const board = selectedBoard(form.get("board"));
+      return redirect(`/admin?failed=1&board=${encodeURIComponent(board)}`);
     }
   }
 
