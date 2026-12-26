@@ -318,7 +318,6 @@ body { padding-top: var(--header-space, var(--header)); }
 .sanctuary-step,
 .faq-item,
 .day-block,
-.duel-notes,
 .countdown,
 .duel-panel,
 .duel-panel.rest,
@@ -376,18 +375,6 @@ body { padding-top: var(--header-space, var(--header)); }
   margin-top: 8px;
 }
 
-.duel-notes {
-  padding: 14px 16px;
-}
-
-.duel-notes summary {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 600;
-}
-
-.duel-notes summary::after,
 .faq-item summary::after {
   content: "+";
   margin-left: auto;
@@ -397,7 +384,6 @@ body { padding-top: var(--header-space, var(--header)); }
   line-height: 1;
 }
 
-.duel-notes[open] summary::after,
 .faq-item[open] summary::after {
   content: "–";
 }

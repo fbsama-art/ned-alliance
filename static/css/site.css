@@ -403,23 +403,6 @@ h3 {
 .home-duel .section-head { margin-bottom: 10px; }
 .home-duel .section-head p { margin-top: 4px; }
 
-.duel-notes {
-  margin: 0 0 12px;
-  padding: 12px 14px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-}
-
-.duel-notes summary {
-  cursor: pointer;
-  font-weight: 700;
-}
-
-.duel-notes p {
-  margin: 8px 0 0;
-  color: var(--muted);
-}
-
 .duel-panel .combat-table tbody tr:nth-child(even) {
   background: #e4ebf1;
 }
@@ -441,7 +424,6 @@ h3 {
 .duel-panel .duel-task-table td { padding: 6px 10px; }
 .duel-panel .duel-subhead { margin: 10px 2px 6px; }
 
-.page .duel-notes { margin-top: 16px; }
 .page section.duel-panel,
 .page .day-block.duel-panel { margin-top: 12px; }
 
@@ -1712,8 +1694,7 @@ code {
 .stat-grid div,
 .sanctuary-step,
 .faq-item,
-.day-block,
-.duel-notes {
+.day-block {
   border-radius: 20px;
   border: 1px solid var(--line);
   background: var(--surface);
