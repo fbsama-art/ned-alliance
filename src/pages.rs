@@ -57,6 +57,10 @@ fn render_html<T: Template>(template: T) -> Result<String, askama::Error> {
 }
 
 fn home_template() -> HomeTemplate {
+    home_template_with(crate::tracker::alliance_card())
+}
+
+fn home_template_with(alliance: crate::tracker::AllianceCard) -> HomeTemplate {
     HomeTemplate {
         title: "NED · Noble Elite Destroyers",
         nav: nav("/"),
@@ -67,11 +71,20 @@ fn home_template() -> HomeTemplate {
         combat: COMBAT_SOLDIER,
         chests: RAVEN_CHESTS,
         sanctuary: sanctuary_choices(),
+        alliance,
     }
 }
 
 pub async fn home() -> Response {
-    render(home_template())
+    let alliance = tokio::task::spawn_blocking(crate::tracker::alliance_card)
+        .await
+        .unwrap_or_else(|_| crate::tracker::AllianceCard {
+            leader: "IKS-HdeN".to_string(),
+            power: "3,911,802,018".to_string(),
+            members: "93 / 100".to_string(),
+            note: "Power and members are the figures recorded on 24 December 2026. They are not a live reading.".to_string(),
+        });
+    render(home_template_with(alliance))
 }
 
 pub async fn today() -> Response {
@@ -147,10 +160,25 @@ pub async fn codes() -> Response {
 }
 
 pub async fn members() -> Response {
-    render(MembersTemplate {
+    let roster = tokio::task::spawn_blocking(crate::tracker::roster)
+        .await
+        .unwrap_or_else(|_| crate::tracker::Roster {
+            live: false,
+            leader: "IKS-HdeN".to_string(),
+            power: "3,911,802,018".to_string(),
+            members: "93 / 100".to_string(),
+            note: "Power and members are the figures recorded on 24 December 2026. They are not a live reading.".to_string(),
+            rows: Vec::new(),
+        });
+    render(members_template(roster))
+}
+
+fn members_template(roster: crate::tracker::Roster) -> MembersTemplate {
+    MembersTemplate {
         title: "Members · NED",
         nav: nav("/members"),
-    })
+        roster,
+    }
 }
 
 fn codes_template() -> CodesTemplate {
@@ -229,6 +257,7 @@ struct HomeTemplate {
     combat: &'static [CombatRow],
     chests: &'static [TrainRow],
     sanctuary: Vec<SanctuaryChoice>,
+    alliance: crate::tracker::AllianceCard,
 }
 
 #[derive(Template)]
@@ -304,6 +333,7 @@ struct CodesTemplate {
 struct MembersTemplate {
     title: &'static str,
     nav: Vec<NavItem>,
+    roster: crate::tracker::Roster,
 }
 
 pub struct GiftCode {
@@ -1164,10 +1194,7 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     write_page(out_dir.join("codes/index.html"), render_html(codes_template())?)?;
     write_page(
         out_dir.join("members/index.html"),
-        render_html(MembersTemplate {
-            title: "Members · NED",
-            nav: nav("/members"),
-        })?,
+        render_html(members_template(crate::tracker::roster()))?,
     )?;
     write_page(
         out_dir.join("sanctuary/index.html"),

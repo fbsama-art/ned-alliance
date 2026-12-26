@@ -1,3 +1,21 @@
+const memberSearch = document.querySelector("[data-member-search]");
+if (memberSearch) {
+  const cards = [...document.querySelectorAll("[data-member-card]")];
+  const empty = document.querySelector("[data-member-empty]");
+  const apply = () => {
+    const query = memberSearch.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((card) => {
+      const haystack = card.getAttribute("data-search") || "";
+      const match = !query || haystack.includes(query);
+      card.hidden = !match;
+      if (match) shown += 1;
+    });
+    if (empty) empty.hidden = shown !== 0;
+  };
+  memberSearch.addEventListener("input", apply);
+}
+
 const toggles = [...document.querySelectorAll(".nav-toggle")];
 const nav = document.querySelector("#site-nav");
 const header = document.querySelector(".site-header");

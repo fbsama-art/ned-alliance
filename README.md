@@ -51,6 +51,6 @@ npm run build
 
 Guide text is translated or copied from the NED source notes. Numbers are kept exact. Where those notes disagree (duel points as fixed vs variable, weekday mapping, squad counts, hero lists), the site shows the caveat instead of picking one version.
 
-No API keys belong in this repository. A live member list needs the tracker key on a server. Daily power history needs scheduled storage. Weekly activity stays with R4 and R5 and is not published.
+No API keys belong in this repository. Set `LAP_API_KEY` in the server environment to fill the home totals and the members page from the Last Asylum Tracker. The key stays on the server and is not written into the pages. The members page shows name, rank, Sanctuary, power, kills, and recorded squads. It does not show weekly activity, map coordinates, or Alliance Duel scores, because the tracker does not publish duel points. Daily power history needs scheduled storage. Weekly activity stays with R4 and R5 and is not published.
 
 Calendar clocks labeled server time are converted with the player-reported offset UTC−2. The NED notes do not name that offset. The Server Time line in the game settings is the check. Alliance Duel day change stays on 00:00 UTC.

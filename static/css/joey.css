@@ -453,6 +453,74 @@ thead th,
 tbody tr:nth-child(even) { background: #141414; }
 tbody tr:hover { background: #1c1c1c; }
 
+.member-search {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 14px;
+  color: #bdbdbd;
+}
+
+.member-search input {
+  width: min(100%, 420px);
+  border: 0;
+  border-radius: 999px;
+  background: #1c1c1c;
+  color: #fff;
+  padding: 12px 16px;
+  font: inherit;
+}
+
+.member-list { display: grid; gap: 10px; }
+
+.member-card {
+  background: #141414;
+  border-radius: 22px;
+  padding: 4px 16px;
+}
+
+.member-card summary {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1.4fr) 120px 140px 120px;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.member-card summary::-webkit-details-marker { display: none; }
+
+.member-rank { color: #bdbdbd; font-weight: 700; }
+.member-name { font-weight: 700; }
+.member-meta, .member-kills, .squad-seen, .member-nosquad { color: #bdbdbd; }
+.member-power { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; }
+.member-kills { text-align: right; }
+
+.squad-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.squad-list li {
+  background: #1c1c1c;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.squad-head { margin: 0 0 4px; }
+.squad-list p { margin: 0; }
+.squad-seen { margin-top: 4px; font-size: 0.86rem; }
+
+@media (max-width: 760px) {
+  .member-card summary {
+    grid-template-columns: 44px 1fr;
+  }
+  .member-power, .member-kills { text-align: left; }
+}
+
 .site-footer {
   border-top: 0;
   padding: 28px 0 48px;

@@ -4,7 +4,11 @@
   <header class="page-hero">
     <p class="eyebrow">Alliance snapshot</p>
     <h1>Members and power</h1>
+    {% if roster.live %}
+    <p class="lede">Names, ranks, Sanctuary levels, power, kills, and recorded squads from the Last Asylum Tracker. Alliance Duel points are not in that tracker.</p>
+    {% else %}
     <p class="lede">Public alliance totals from the NED notes, dated 24 December 2026. A live roster is not on this page.</p>
+    {% endif %}
   </header>
 
   <dl class="stat-grid">
@@ -18,7 +22,7 @@
     </div>
     <div>
       <dt>Leader</dt>
-      <dd>IKS-HdeN</dd>
+      <dd>{{ roster.leader }}</dd>
     </div>
     <div>
       <dt>Language</dt>
@@ -26,21 +30,62 @@
     </div>
     <div>
       <dt>Power</dt>
-      <dd>3,911,802,018</dd>
+      <dd>{{ roster.power }}</dd>
     </div>
     <div>
       <dt>Members</dt>
-      <dd>93 / 100</dd>
+      <dd>{{ roster.members }}</dd>
     </div>
   </dl>
-  <p class="caveat">Power and members are the figures recorded on 24 December 2026. They are not a live reading.</p>
+  <p class="caveat">{{ roster.note }}</p>
+
+  {% if roster.live %}
+  <section class="member-roster" aria-labelledby="roster-heading">
+    <div class="section-head">
+      <h2 id="roster-heading">Roster</h2>
+      <p>Open a name to see the squads the tracker last recorded. Hero levels are the levels on that recording.</p>
+    </div>
+    <label class="member-search">
+      <span>Find a member</span>
+      <input type="search" data-member-search placeholder="Name, rank, or Sanctuary" autocomplete="off">
+    </label>
+    <p class="member-empty" data-member-empty hidden>No member matches that search.</p>
+    <div class="member-list">
+      {% for member in roster.rows %}
+      <details class="member-card" data-member-card data-search="{{ member.search }}">
+        <summary>
+          <span class="member-rank">{{ member.rank }}</span>
+          <span class="member-name">{{ member.name }}</span>
+          <span class="member-meta">Sanctuary {{ member.sanctuary }}</span>
+          <span class="member-power">{{ member.power }}</span>
+          <span class="member-kills">{{ member.kills }} kills</span>
+        </summary>
+        {% if member.squads.is_empty() %}
+        <p class="member-nosquad">No squad recording is stored for this player.</p>
+        {% else %}
+        <ul class="squad-list">
+          {% for squad in member.squads %}
+          <li>
+            <p class="squad-head"><strong>{{ squad.label }}</strong> · {{ squad.power }} power · {{ squad.soldiers }} soldiers</p>
+            <p>{{ squad.heroes }}</p>
+            <p class="squad-seen">Seen {{ squad.seen }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
   <section class="note-panel">
     <h2>What is not published here</h2>
     <ul>
-      <li><strong>Member list.</strong> Name, power, and Sanctuary level need the tracker call <code>GET /v1/alliances/315/NED</code>. The API key must stay on a server. It is not in this site, and no key is configured.</li>
+      <li><strong>Alliance Duel points.</strong> The tracker does not publish the points a player scored in the duel. Those scores stay in the game.</li>
       <li><strong>Power history.</strong> A curve needs the alliance total and each member’s power saved once a day. History starts on the first day of saving. That storage is not set up, so there is no curve yet.</li>
       <li><strong>Weekly activity.</strong> The daily-quest <code>active</code> score runs from 0 to 2,195. A score of 700 or more means regular. It resets Monday 00:00 UTC. This score is for R4 and R5 only, behind a real login. It is not shown on the public site.</li>
+      <li><strong>Map positions.</strong> Coordinates and shield state are not shown on this page.</li>
     </ul>
     <p>Ask R4 and R5 officers for roster or activity questions.</p>
   </section>

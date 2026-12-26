@@ -17,18 +17,18 @@
     <dl class="stat-grid hero-stats">
       <div>
         <dt>Leader</dt>
-        <dd>IKS-HdeN</dd>
+        <dd>{{ alliance.leader }}</dd>
       </div>
       <div>
         <dt>Power</dt>
-        <dd>3,911,802,018</dd>
+        <dd>{{ alliance.power }}</dd>
       </div>
       <div>
         <dt>Members</dt>
-        <dd>93 / 100</dd>
+        <dd>{{ alliance.members }}</dd>
       </div>
     </dl>
-    <p class="caveat">Power and members as of 24 December 2026.</p>
+    <p class="caveat">{{ alliance.note }}</p>
     <div class="hero-actions">
       <a class="btn primary" href="/today">Today’s duel tasks</a>
       <a class="btn" href="#today-duel">Scroll down ↓</a>
