@@ -515,7 +515,11 @@ function rankPlaceMarkup(place) {
 }
 
 function safeFacePath(src) {
-  return typeof src === "string" && src.startsWith("/static/") ? src : "";
+  const mapped = faceSrc(src);
+  if (typeof mapped !== "string") return "";
+  if (mapped.startsWith("/static/faces/")) return mapped;
+  if (mapped.startsWith("/tracker-image?src=") || mapped.startsWith("/api/tracker-image?src=")) return mapped;
+  return "";
 }
 
 function rankFaceMarkup(row) {
