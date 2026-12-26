@@ -1,15 +1,15 @@
 import { requireIdentity } from "../cursor/identity.js";
 import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
+import { join } from "node:path";
 
-function currentModuleUrl() {
-  // Published Node functions compile these ESM .js files to CommonJS, where
-  // import.meta.url is empty. __filename is present after that compile.
-  if (typeof __filename === "string" && __filename) return pathToFileURL(__filename).href;
-  return import.meta.url;
+function currentModulePath() {
+  // Published Node functions compile these ESM .js files to CommonJS with Babel.
+  // Babel leaves import.meta in the output, and CommonJS cannot parse it.
+  if (typeof __filename === "string" && __filename) return __filename;
+  return join(process.cwd(), "api", "roster.js");
 }
 
-const require = createRequire(currentModuleUrl());
+const require = createRequire(currentModulePath());
 const { roster } = require("../lib/tracker-roster.js");
 
 export async function GET(request) {
