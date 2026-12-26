@@ -197,7 +197,7 @@ body { padding-top: var(--header-space, var(--header)); }
 .hero {
   position: relative;
   isolation: isolate;
-  align-items: stretch;
+  align-items: start;
   padding-top: 18px;
 }
 
@@ -331,14 +331,16 @@ body { padding-top: var(--header-space, var(--header)); }
 }
 
 .today-card {
-  min-height: 100%;
-  padding: 22px 26px 24px;
+  min-height: 0;
+  height: auto;
+  align-self: start;
+  padding: 22px 26px 22px;
   justify-content: flex-start;
   gap: 2px;
 }
 
 .today-card h2 {
-  margin: 4px 0 10px;
+  margin: 0 0 10px;
   letter-spacing: -0.045em;
 }
 

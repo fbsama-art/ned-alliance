@@ -203,7 +203,6 @@ pub async fn not_found() -> Response {
 fn today_brief() -> TodayBrief {
     match today_duel_number() {
         None => TodayBrief {
-            kicker: "Sunday · UTC",
             title: "Rest day",
             detail: "There is no Alliance Duel task list. The notes say to prepare for next week.",
             href: "#today-duel",
@@ -212,7 +211,6 @@ fn today_brief() -> TodayBrief {
         Some(number) => {
             let day = &DUEL_DAYS[(number - 1) as usize];
             TodayBrief {
-                kicker: day.card_kicker,
                 title: day.card_title,
                 detail: day.today_blurb,
                 href: "#today-duel",
@@ -315,7 +313,6 @@ struct MembersTemplate {
 }
 
 pub struct TodayBrief {
-    pub kicker: &'static str,
     pub title: &'static str,
     pub detail: &'static str,
     pub href: &'static str,
@@ -338,7 +335,6 @@ pub struct DuelDay {
     pub number: u8,
     pub weekday: &'static str,
     pub theme: &'static str,
-    pub card_kicker: &'static str,
     pub card_title: &'static str,
     pub today_blurb: &'static str,
     pub tasks: &'static [TaskRow],
@@ -467,7 +463,6 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 1,
         weekday: "Monday",
         theme: "Raven and resources",
-        card_kicker: "Monday · UTC",
         card_title: "Day 1 · Raven and resources",
         today_blurb: "Main actions: Falcon Quest, Raven Essence, stamina, and gathering. Points can vary with research.",
         tasks: &[
@@ -488,7 +483,6 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 2,
         weekday: "Tuesday",
         theme: "Construction and operations",
-        card_kicker: "Tuesday · UTC",
         card_title: "Day 2 · Construction and operations",
         today_blurb: "Main actions: UR Caravans, UR Covert Operations, construction speedups, and building power.",
         tasks: &[
@@ -505,7 +499,6 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 3,
         weekday: "Wednesday",
         theme: "Research and equipment",
-        card_kicker: "Wednesday · UTC",
         card_title: "Day 3 · Research and equipment",
         today_blurb: "Main actions: Raven gear chests, Falcon Quest, Study Scrolls, and research speedups.",
         tasks: &[
@@ -528,7 +521,6 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 4,
         weekday: "Thursday",
         theme: "Heroes",
-        card_kicker: "Thursday · UTC",
         card_title: "Day 4 · Heroes",
         today_blurb: "Main actions: hero fragments, recruitment, and skill badges.",
         tasks: &[
@@ -546,7 +538,6 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 5,
         weekday: "Friday",
         theme: "Training",
-        card_kicker: "Friday · UTC",
         card_title: "Day 5 · Training",
         today_blurb: "Main actions: training, plus research and construction speedups, and soldier training by level.",
         tasks: &[
@@ -564,7 +555,6 @@ const DUEL_DAYS: &[DuelDay] = &[
         number: 6,
         weekday: "Saturday",
         theme: "Combat",
-        card_kicker: "Saturday · UTC",
         card_title: "Day 6 · Combat",
         today_blurb: "Main actions: UR Caravans, UR Covert Operations, speedups, and soldier combat points.",
         tasks: &[

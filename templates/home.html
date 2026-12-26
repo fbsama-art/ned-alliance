@@ -37,7 +37,6 @@
   </div>
 
   <section class="today-card" aria-labelledby="today-heading" data-today-card>
-    <p class="eyebrow" data-today-kicker>{{ today.kicker }}</p>
     <h2 id="today-heading" data-today-title>{{ today.title }}</h2>
     <p data-today-detail>{{ today.detail }}</p>
     <a class="text-link" href="{{ today.href }}" data-today-cta>{{ today.cta }} →</a>
@@ -244,7 +243,7 @@
 </section>
 <div hidden id="today-data">
   {% for day in days %}
-  <span data-day="{{ day.number }}" data-theme="{{ day.theme }}" data-kicker="{{ day.card_kicker }}" data-title="{{ day.card_title }}" data-blurb="{{ day.today_blurb }}"></span>
+  <span data-day="{{ day.number }}" data-theme="{{ day.theme }}" data-title="{{ day.card_title }}" data-blurb="{{ day.today_blurb }}"></span>
   {% endfor %}
 </div>
 

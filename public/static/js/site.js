@@ -199,12 +199,10 @@ function utcDuelDay() {
 const todayCard = document.querySelector("[data-today-card]");
 if (todayCard) {
   const dayNumber = utcDuelDay();
-  const kicker = todayCard.querySelector("[data-today-kicker]");
   const title = todayCard.querySelector("[data-today-title]");
   const detail = todayCard.querySelector("[data-today-detail]");
   const cta = todayCard.querySelector("[data-today-cta]");
   if (dayNumber === null) {
-    if (kicker) kicker.textContent = "Sunday · UTC";
     if (title) title.textContent = "Rest day";
     if (detail) {
       detail.textContent = "There is no Alliance Duel task list. The notes say to prepare for next week.";
@@ -216,7 +214,6 @@ if (todayCard) {
   } else {
     const source = document.querySelector(`#today-data [data-day="${dayNumber}"]`);
     if (source) {
-      if (kicker) kicker.textContent = source.getAttribute("data-kicker") || "";
       if (title) title.textContent = source.getAttribute("data-title") || source.getAttribute("data-theme") || "";
       if (detail) detail.textContent = source.getAttribute("data-blurb") || "";
       if (cta) {
