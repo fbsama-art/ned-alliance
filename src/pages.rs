@@ -156,7 +156,10 @@ pub async fn calendar() -> Response {
 }
 
 pub async fn codes() -> Response {
-    render(codes_template())
+    let gifts = tokio::task::spawn_blocking(crate::tracker::gift_codes)
+        .await
+        .unwrap_or_else(|_| crate::tracker::gift_codes());
+    render(codes_template(gifts))
 }
 
 pub async fn members() -> Response {
@@ -181,11 +184,11 @@ fn members_template(roster: crate::tracker::Roster) -> MembersTemplate {
     }
 }
 
-fn codes_template() -> CodesTemplate {
+fn codes_template(gifts: crate::tracker::GiftList) -> CodesTemplate {
     CodesTemplate {
         title: "Gift codes · NED",
         nav: nav("/codes"),
-        codes: GIFT_CODES,
+        gifts,
     }
 }
 
@@ -325,7 +328,7 @@ struct CalendarTemplate {
 struct CodesTemplate {
     title: &'static str,
     nav: Vec<NavItem>,
-    codes: &'static [GiftCode],
+    gifts: crate::tracker::GiftList,
 }
 
 #[derive(Template)]
@@ -335,46 +338,6 @@ struct MembersTemplate {
     nav: Vec<NavItem>,
     roster: crate::tracker::Roster,
 }
-
-pub struct GiftCode {
-    pub code: &'static str,
-    pub note: &'static str,
-}
-
-const GIFT_CODES: &[GiftCode] = &[
-    GiftCode {
-        code: "2026LAPGP",
-        note: "500 Diamonds, reported valid until 31 December 2026",
-    },
-    GiftCode {
-        code: "LAPSRDEC12",
-        note: "Listed as new on 14 December",
-    },
-    GiftCode {
-        code: "LAPGSTAR26",
-        note: "300 Diamonds",
-    },
-    GiftCode {
-        code: "K7N6X9Q2",
-        note: "200 Diamonds",
-    },
-    GiftCode {
-        code: "GSTAR777",
-        note: "Reward listings vary",
-    },
-    GiftCode {
-        code: "LAKIND26",
-        note: "200 Diamonds",
-    },
-    GiftCode {
-        code: "LAW2CAFE",
-        note: "200 Diamonds",
-    },
-    GiftCode {
-        code: "LADCEX1223",
-        note: "100 Diamonds",
-    },
-];
 
 pub struct TodayBrief {
     pub kicker: &'static str,
@@ -1191,7 +1154,10 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             nav: nav("/calendar"),
         })?,
     )?;
-    write_page(out_dir.join("codes/index.html"), render_html(codes_template())?)?;
+    write_page(
+        out_dir.join("codes/index.html"),
+        render_html(codes_template(crate::tracker::gift_codes()))?,
+    )?;
     write_page(
         out_dir.join("members/index.html"),
         render_html(members_template(crate::tracker::roster()))?,
