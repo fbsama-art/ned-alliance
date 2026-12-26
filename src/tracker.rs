@@ -7,8 +7,11 @@ use chrono::{TimeZone, Utc};
 use serde::Deserialize;
 
 const API: &str = "https://api.lastasylumtracker.com";
+const GIFT_PAGE: &str =
+    "https://lastasylumtracker.com/blog/active-gift-codes-and-how-to-redeem-ios-android";
 const USER_AGENT: &str = "Mozilla/5.0 (compatible; NED-Alliance-Guide/1.0)";
 const CACHE_FOR: Duration = Duration::from_secs(10 * 60);
+const GIFT_CACHE_FOR: Duration = Duration::from_secs(30 * 60);
 
 #[derive(Clone)]
 pub struct AllianceCard {
@@ -36,6 +39,19 @@ pub struct MemberView {
     pub kills: String,
     pub squads: Vec<SquadView>,
     pub search: String,
+}
+
+#[derive(Clone)]
+pub struct GiftCodeView {
+    pub code: String,
+    pub note: String,
+}
+
+#[derive(Clone)]
+pub struct GiftList {
+    pub live: bool,
+    pub lede: String,
+    pub codes: Vec<GiftCodeView>,
 }
 
 #[derive(Clone)]
@@ -95,7 +111,13 @@ struct Cache {
     roster: Roster,
 }
 
+struct GiftCache {
+    stored_at: Instant,
+    list: GiftList,
+}
+
 static CACHE: OnceLock<Mutex<Option<Cache>>> = OnceLock::new();
+static GIFT_CACHE: OnceLock<Mutex<Option<GiftCache>>> = OnceLock::new();
 
 pub fn alliance_card() -> AllianceCard {
     let cache = CACHE.get_or_init(|| Mutex::new(None));
@@ -166,6 +188,125 @@ fn load_alliance_card() -> Result<AllianceCard, String> {
         ),
         note,
     })
+}
+
+pub fn gift_codes() -> GiftList {
+    let cache = GIFT_CACHE.get_or_init(|| Mutex::new(None));
+    if let Ok(guard) = cache.lock() {
+        if let Some(hit) = guard.as_ref() {
+            if hit.stored_at.elapsed() < GIFT_CACHE_FOR {
+                return hit.list.clone();
+            }
+        }
+    }
+
+    let list = load_gift_codes().unwrap_or_else(|err| {
+        tracing::warn!("gift code page unavailable: {err}");
+        fallback_gift_codes()
+    });
+
+    if list.live {
+        if let Ok(mut guard) = cache.lock() {
+            *guard = Some(GiftCache {
+                stored_at: Instant::now(),
+                list: list.clone(),
+            });
+        }
+    }
+    list
+}
+
+fn fallback_gift_codes() -> GiftList {
+    GiftList {
+        live: false,
+        lede: "The tracker gift-code page could not be read. These are the codes collected on 24 December 2026. Validity is not guaranteed. Test each code in game.".to_string(),
+        codes: vec![
+            gift("2026LAPGP", "500 Diamonds, reported valid until 31 December 2026"),
+            gift("LAPSRDEC12", "Listed as new on 14 December"),
+            gift("LAPGSTAR26", "300 Diamonds"),
+            gift("K7N6X9Q2", "200 Diamonds"),
+            gift("GSTAR777", "Reward listings vary"),
+            gift("LAKIND26", "200 Diamonds"),
+            gift("LAW2CAFE", "200 Diamonds"),
+            gift("LADCEX1223", "100 Diamonds"),
+        ],
+    }
+}
+
+fn gift(code: &str, note: &str) -> GiftCodeView {
+    GiftCodeView {
+        code: code.to_string(),
+        note: note.to_string(),
+    }
+}
+
+fn load_gift_codes() -> Result<GiftList, String> {
+    let client = reqwest::blocking::Client::builder()
+        .user_agent(USER_AGENT)
+        .timeout(Duration::from_secs(20))
+        .build()
+        .map_err(|err| err.to_string())?;
+    let response = client
+        .get(GIFT_PAGE)
+        .header("Accept", "text/html")
+        .send()
+        .map_err(|err| err.to_string())?;
+    if !response.status().is_success() {
+        return Err(format!("gift page returned {}", response.status()));
+    }
+    let html = response.text().map_err(|err| err.to_string())?;
+    parse_gift_page(&html)
+}
+
+fn parse_gift_page(html: &str) -> Result<GiftList, String> {
+    let checked = html
+        .split("datetime=\"")
+        .nth(1)
+        .and_then(|rest| rest.split('"').next())
+        .and_then(format_checked)
+        .unwrap_or_else(|| "an unknown time".to_string());
+
+    let mut codes = Vec::new();
+    for item in html.split("class=\"gc-item\"").skip(1) {
+        let block = item.split("</li>").next().unwrap_or(item);
+        let Some(code) = block
+            .split("class=\"gc-code\"")
+            .nth(1)
+            .and_then(|rest| rest.split('>').nth(1))
+            .and_then(|rest| rest.split('<').next())
+            .map(str::trim)
+            .filter(|code| !code.is_empty())
+        else {
+            continue;
+        };
+        let note = if block.contains("gc-new") {
+            "Marked new on the tracker list. The tracker lists it as working."
+        } else {
+            "Listed as working by Last Asylum Tracker."
+        };
+        codes.push(GiftCodeView {
+            code: code.to_string(),
+            note: note.to_string(),
+        });
+    }
+
+    if codes.is_empty() {
+        return Err("gift page had no working codes".to_string());
+    }
+
+    Ok(GiftList {
+        live: true,
+        lede: format!(
+            "Working codes from the Last Asylum Tracker, checked {checked}. The tracker rechecks codes in game about every 6 hours. Rewards are not listed on that page. Test each code in game."
+        ),
+        codes,
+    })
+}
+
+fn format_checked(value: &str) -> Option<String> {
+    chrono::DateTime::parse_from_rfc3339(value)
+        .ok()
+        .map(|when| when.with_timezone(&Utc).format("%d %B %Y, %H:%M UTC").to_string())
 }
 
 pub fn roster() -> Roster {

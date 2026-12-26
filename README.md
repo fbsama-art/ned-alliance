@@ -2,7 +2,7 @@
 
 Public English website for **[NED] Noble Elite Destroyers**, Last Plague Asylum, server 315.
 
-This first version is a Rust server that renders guide pages from the alliance notes. It covers the alliance snapshot, the weekly calendar, Alliance Duel (AvA) tasks and points, the Eras page for Era of Revival and Frozen Era, the events guide, Elixir Scramble, gift codes, Sanctuary upgrades on the home page, and the FAQ. Live Last Asylum Tracker data is not wired in yet. The members page shows the 24 December 2026 totals only.
+This first version is a Rust server that renders guide pages from the alliance notes. It covers the alliance snapshot, the weekly calendar, Alliance Duel (AvA) tasks and points, the Eras page for Era of Revival and Frozen Era, the events guide, Elixir Scramble, gift codes, Sanctuary upgrades on the home page, and the FAQ. When `LAP_API_KEY` is set, the home totals and the members page use the tracker. Gift codes are read from the public tracker page and do not need that key.
 
 ## Run locally
 
@@ -42,7 +42,7 @@ npm run build
 | `/revival` | Redirects to Era of Revival on the Eras page |
 | `/frozen` | Redirects to Frozen Era on the Eras page |
 | `/elixir` | Elixir Scramble |
-| `/codes` | Gift codes collected on 24 December 2026 |
+| `/codes` | Working gift codes read from the Last Asylum Tracker page, with the 24 December 2026 list as a fallback |
 | `/members` | Alliance snapshot. Live roster, power history, and officer activity are not published |
 | `/sanctuary` | Redirects to the Sanctuary level picker on the home page |
 | `/faq` | FAQ, including items still marked unfinished |

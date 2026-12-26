@@ -3,12 +3,12 @@
 <article class="page">
   <header class="page-hero">
     <p class="eyebrow">Gift codes</p>
-    <h1>Recent codes</h1>
-    <p class="lede">Codes found on fan sites on 24 December 2026. Validity is not guaranteed. Test each code in game.</p>
+    <h1>Working codes</h1>
+    <p class="lede">{{ gifts.lede }}</p>
   </header>
 
   <ul class="code-list">
-    {% for item in codes %}
+    {% for item in gifts.codes %}
     <li class="code-card">
       <div>
         <p class="code-value"><code>{{ item.code }}</code></p>
@@ -20,9 +20,14 @@
   </ul>
 
   <section class="note-panel">
-    <h2>Officers</h2>
-    <p>The published list is the set collected on 24 December 2026. This page has no private storage, so officers cannot add or remove a code from the site itself. Send a code to add or retire, and the list can be updated in the site notes.</p>
-    <p class="caveat">Expired or mistyped codes fail in game. A reward listed here can differ from what the game grants.</p>
+    <h2>Where this list comes from</h2>
+    {% if gifts.live %}
+    <p>The codes are read from the <a href="https://lastasylumtracker.com/blog/active-gift-codes-and-how-to-redeem-ios-android" rel="noopener noreferrer">Last Asylum Tracker gift-code page</a>. A code that expires is removed from that page, and this list follows it on the next refresh.</p>
+    {% else %}
+    <p>The tracker page could not be read, so this is the fallback list collected on 24 December 2026.</p>
+    {% endif %}
+    <p>Redeem a code on the official page, <a href="https://gevents.globallap.com/gamecode" rel="noopener noreferrer">gevents.globallap.com/gamecode</a>, then collect the mail in game. Android can also redeem a code in Settings.</p>
+    <p class="caveat">Expired or mistyped codes fail in game. The tracker page does not list the reward for each code.</p>
   </section>
 </article>
 {% endblock %}
