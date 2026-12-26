@@ -185,13 +185,8 @@ function renderRoster(roster) {
   section.className = "member-roster";
   section.setAttribute("aria-labelledby", "roster-heading");
 
-  const head = el("div", "section-head");
-  const heading = el("h2", "", "Roster");
+  const heading = el("h2", "visually-hidden", "Roster");
   heading.id = "roster-heading";
-  head.append(
-    heading,
-    el("p", "", "Open a name to see the squads the tracker last recorded. Hero levels are the levels on that recording."),
-  );
 
   const label = el("label", "member-search");
   label.append(el("span", "", "Find a member"));
@@ -209,7 +204,7 @@ function renderRoster(roster) {
   const list = el("div", "member-list");
   (roster.rows || []).forEach((member) => list.append(renderMemberCard(member)));
 
-  section.append(head, label, empty, list);
+  section.append(heading, label, empty, list);
   slot.replaceChildren(section);
   bindMemberSearch();
 }
@@ -228,7 +223,7 @@ async function loadLiveRoster() {
     const count = document.querySelector("[data-members-count]");
     const note = document.querySelector("[data-members-note]");
     if (lede) {
-      lede.textContent = "Names, ranks, Sanctuary levels, power, kills, and recorded squads from the Last Asylum Tracker. Alliance Duel points are not in that tracker.";
+      lede.textContent = `${roster.members || ""} · Leader ${roster.leader || ""} · Server 315. Open a name for the squads the tracker last recorded.`;
     }
     if (leader) leader.textContent = roster.leader || "";
     if (power) power.textContent = roster.power || "";
