@@ -249,9 +249,7 @@ pub fn alliance_card() -> AllianceCard {
 
 fn alliance_note(roster: &Roster) -> String {
     if roster.live {
-        roster
-            .note
-            .replace(" Squad lines come from each player profile and can be older.", "")
+        String::new()
     } else {
         roster.note.clone()
     }
@@ -1301,6 +1299,8 @@ mod roster_cache_tests {
         assert_eq!(first.power, "1,000");
         assert!(first.rows[0].avatar.contains("tracker-image"));
         assert_eq!(alliance_card().power, "1,000");
+        assert!(alliance_card().note.is_empty());
+        assert!(first.note.contains("stored reading"));
         assert_eq!(faces().len(), 1);
         assert!(roster_path.is_file());
         let calls_after_success = mock.calls.load(Ordering::SeqCst);

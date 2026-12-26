@@ -27,7 +27,9 @@
         <dd>{{ alliance.members }}</dd>
       </div>
     </dl>
+    {% if alliance.note != "" -%}
     <p class="caveat">{{ alliance.note }}</p>
+    {% endif -%}
     <div class="hero-actions">
       <a class="btn primary" href="#today-duel">Today’s duel tasks</a>
       <a class="btn" href="#today-duel">Scroll down ↓</a>
@@ -45,8 +47,7 @@
 
 <section class="home-duel" id="today-duel" data-home-duel aria-labelledby="today-duel-heading">
   <div class="section-head">
-    <h2 id="today-duel-heading">Today’s Alliance Duel</h2>
-    <p>Today’s tasks and points. The day changes at 00:00 server time.</p>
+    <h2 id="today-duel-heading">Today’s Alliance Duel Tasks</h2>
   </div>
   <section class="countdown" data-countdown aria-labelledby="countdown-heading">
     <svg class="countdown-ring" viewBox="0 0 120 120" aria-hidden="true">
