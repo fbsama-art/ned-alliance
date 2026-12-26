@@ -267,7 +267,6 @@
       <button type="button" class="sanctuary-stepper" data-sanctuary-step="1" aria-label="Next Sanctuary level">+</button>
     </div>
   </div>
-  <p class="sanctuary-prompt">Choose a level to see the buildings to raise next.</p>
   {% for choice in sanctuary %}
   {% if choice.has_next %}
   <div class="sanctuary-choice" data-current="{{ choice.current }}">
