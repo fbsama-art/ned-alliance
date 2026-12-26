@@ -1,7 +1,7 @@
 /* Joey portfolio template language: black canvas, oversized headlines, pill navigation, colored cards. */
 
 :root {
-  --header: 172px;
+  --header: 180px;
   --radius: 28px;
 }
 
@@ -38,10 +38,10 @@ body {
 }
 
 .brand-mark {
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: #111;
+  background: transparent;
   box-shadow: none;
 }
 
@@ -540,6 +540,7 @@ tbody tr:hover { background: #1c1c1c; }
     text-align: left;
   }
 
+  .brand-mark { width: 44px; height: 44px; }
   .brand-text { font-size: 0.82rem; }
 
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
