@@ -4,13 +4,23 @@
     String(text || "")
       .split(/\r?\n/)
       .forEach(function (line) {
-        var match = line.trim().match(/^(\d{1,2})\s*[.)]?\s*(.+?)\s*:\s*(.+)$/);
-        if (!match) return;
-        var place = Number(match[1]);
-        var name = match[2].trim().slice(0, 40);
-        var score = match[3].trim().slice(0, 24);
-        if (!name || place < 1 || place > 20) return;
-        rows.push({ place: place, name: name, score: score });
+        var trimmed = line.trim();
+        if (!trimmed || rows.length >= 20) return;
+        var numbered = trimmed.match(/^(\d{1,2})(?:\s*[.)])?\s*(.+?)\s*:\s*(.+)$/);
+        var plain = numbered ? null : trimmed.match(/^(.+?)\s*:\s*(.+)$/);
+        var name;
+        var score;
+        if (numbered) {
+          name = numbered[2].trim().slice(0, 40);
+          score = numbered[3].trim().slice(0, 24);
+        } else if (plain) {
+          name = plain[1].trim().slice(0, 40);
+          score = plain[2].trim().slice(0, 24);
+        } else {
+          return;
+        }
+        if (!name) return;
+        rows.push({ place: rows.length + 1, name: name, score: score });
       });
     return rows;
   }
