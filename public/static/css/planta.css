@@ -165,7 +165,7 @@ body { padding-top: var(--header-space, var(--header)); }
   position: absolute;
   z-index: -1;
   top: -48px;
-  bottom: -28px;
+  bottom: 0;
   left: 50%;
   width: 100vw;
   transform: translateX(-50%);
@@ -297,6 +297,11 @@ body { padding-top: var(--header-space, var(--header)); }
 .section-head h2 {
   font-size: clamp(1.8rem, 3.4vw, 2.6rem);
   letter-spacing: -0.045em;
+}
+
+.home-duel {
+  position: relative;
+  z-index: 1;
 }
 
 .home-duel,
