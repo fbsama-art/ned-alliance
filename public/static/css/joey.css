@@ -1,7 +1,7 @@
 /* Joey portfolio template language: black canvas, oversized headlines, pill navigation, colored cards. */
 
 :root {
-  --header: 148px;
+  --header: 172px;
   --radius: 28px;
 }
 
@@ -31,35 +31,27 @@ body {
 }
 
 .brand {
-  gap: 10px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: #111;
   box-shadow: none;
 }
 
 .brand-text {
-  flex-direction: row;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.brand-text strong {
-  font-family: var(--display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
-.brand-text span {
-  margin: 0;
   color: #fff;
-  font-size: 0.85rem;
-  letter-spacing: 0;
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
 .site-nav {
@@ -532,16 +524,23 @@ tbody tr:hover { background: #1c1c1c; }
 .bottom-nav { display: none !important; }
 
 @media (max-width: 1100px) {
-  :root { --header: 72px; }
+  :root { --header: 92px; }
 
   .header-inner {
     min-height: var(--header);
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 0;
+    padding: 10px 0;
     gap: 12px;
   }
+
+  .brand {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .brand-text { font-size: 0.82rem; }
 
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
 
@@ -598,7 +597,7 @@ tbody tr:hover { background: #1c1c1c; }
 }
 
 @media (max-width: 760px) {
-  :root { --header: 68px; }
+  :root { --header: 88px; }
   body { padding-bottom: 0; }
   .hero h1,
   .page-hero h1 {
