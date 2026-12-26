@@ -20,8 +20,8 @@ html { color-scheme: dark; overflow-x: clip; }
 
 body {
   background:
-    radial-gradient(900px 480px at 85% -40px, rgba(126, 154, 184, 0.16), transparent 58%),
-    linear-gradient(180deg, #1a2129 0%, #141a20 46%, #10151a 100%);
+    radial-gradient(900px 480px at 85% -40px, rgba(196, 112, 62, 0.12), transparent 58%),
+    linear-gradient(180deg, #1a1411 0%, #14100e 46%, #100d0b 100%);
   color: var(--text);
   letter-spacing: -0.011em;
 }
@@ -29,9 +29,10 @@ body {
 .site-header,
 .site-header.is-scrolled {
   background:
-    repeating-linear-gradient(118deg, transparent 0 11px, rgba(213, 226, 238, 0.055) 11px 12px),
-    radial-gradient(900px 480px at 85% -40px, rgba(126, 154, 184, 0.16), transparent 58%),
-    linear-gradient(180deg, #1a2129 0%, #161c22 100%);
+    repeating-linear-gradient(118deg, transparent 0 11px, rgba(255, 226, 196, 0.06) 11px 12px),
+    radial-gradient(760px 280px at 12% 0%, rgba(196, 112, 62, 0.34), transparent 62%),
+    radial-gradient(680px 240px at 88% 100%, rgba(92, 64, 48, 0.22), transparent 64%),
+    linear-gradient(180deg, #241910 0%, #1c1511 100%);
   border-bottom: 1px solid transparent;
   box-shadow: none;
   backdrop-filter: none;
@@ -616,7 +617,7 @@ select:focus {
 .card-grid .guide-card:focus-visible,
 .card-grid .guide-card:nth-child(n):hover,
 .card-grid .guide-card:nth-child(n):focus-visible {
-  background: #1b242e;
+  background: #241c18;
   color: #f6f6f4;
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: none;
@@ -625,11 +626,11 @@ select:focus {
 
 .card-grid .guide-card .card-kicker {
   background: rgba(255, 255, 255, 0.08);
-  color: #d5dde6;
+  color: #e4d5c6;
 }
 
 .card-grid .guide-card p {
-  color: #c5ced6;
+  color: #d2c4b6;
   opacity: 1;
 }
 
@@ -638,7 +639,7 @@ select:focus {
 .card-grid .guide-card:nth-child(n):hover,
 .card-grid .guide-card:nth-child(n):focus-visible {
   transform: translateY(-2px);
-  background: #243140;
+  background: #2e241e;
   border-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -1180,8 +1181,8 @@ select:focus {
 @media (max-width: 1100px) {
   .site-header,
   .site-header.is-scrolled {
-    background-color: #1a2129;
-    background-image: repeating-linear-gradient(118deg, transparent 0 11px, rgba(213, 226, 238, 0.055) 11px 12px);
+    background-color: #241910;
+    background-image: repeating-linear-gradient(118deg, transparent 0 11px, rgba(255, 226, 196, 0.06) 11px 12px);
     backdrop-filter: none;
   }
 
@@ -1192,7 +1193,7 @@ select:focus {
   }
 
   .site-nav {
-    background: #1a2129;
+    background: #241910;
     border: 0;
     border-radius: 0;
     box-shadow: none;
