@@ -15,6 +15,7 @@ const USER_AGENT: &str = "Mozilla/5.0 (compatible; NED-Alliance-Guide/1.0)";
 const CACHE_FOR: Duration = Duration::from_secs(60 * 60);
 const GIFT_CACHE_FOR: Duration = Duration::from_secs(30 * 60);
 const DEFAULT_ROSTER_CACHE: &str = "data/roster-cache.json";
+const DEFAULT_ROSTER_PUBLIC: &str = "data/roster-public.json";
 const DEFAULT_QUOTA_STATE: &str = "data/tracker-quota.json";
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -947,6 +948,14 @@ fn roster_cache_path() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from(DEFAULT_ROSTER_CACHE))
 }
 
+fn roster_public_path() -> PathBuf {
+    std::env::var("LAP_ROSTER_PUBLIC")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(DEFAULT_ROSTER_PUBLIC))
+}
+
 fn quota_state_path() -> PathBuf {
     std::env::var("LAP_QUOTA_STATE")
         .ok()
@@ -968,6 +977,13 @@ fn load_disk_locked(state: &mut Memory) {
     if let Some(saved) = read_json::<SavedRoster>(&roster_cache_path()) {
         if saved.roster.live && !saved.roster.rows.is_empty() {
             state.snapshot = Some(saved);
+        }
+    }
+    if state.snapshot.is_none() {
+        if let Some(saved) = read_json::<SavedRoster>(&roster_public_path()) {
+            if saved.roster.live && !saved.roster.rows.is_empty() {
+                state.snapshot = Some(saved);
+            }
         }
     }
     if let Some(quota) = read_json::<QuotaState>(&quota_state_path()) {
@@ -1205,6 +1221,7 @@ mod roster_cache_tests {
         std::env::set_var("LAP_API_BASE", &mock.base);
         std::env::set_var("LAP_CACHE_SECS", "0");
         std::env::set_var("LAP_ROSTER_CACHE", &roster_path);
+        std::env::set_var("LAP_ROSTER_PUBLIC", dir.join("missing-public.json"));
         std::env::set_var("LAP_QUOTA_STATE", &quota_path);
         reset_for_tests();
 
@@ -1259,6 +1276,7 @@ mod roster_cache_tests {
         std::env::remove_var("LAP_API_BASE");
         std::env::remove_var("LAP_CACHE_SECS");
         std::env::remove_var("LAP_ROSTER_CACHE");
+        std::env::remove_var("LAP_ROSTER_PUBLIC");
         std::env::remove_var("LAP_QUOTA_STATE");
         reset_for_tests();
     }
