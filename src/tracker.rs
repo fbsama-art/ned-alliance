@@ -27,13 +27,34 @@ pub struct HeroView {
     pub level: String,
     pub image: String,
     pub initial: String,
+    pub stars: String,
+    pub quality: String,
+    pub awaken: String,
+    pub tier: String,
+}
+
+#[derive(Clone)]
+pub struct TroopView {
+    pub tier: String,
+    pub count: String,
+    pub image: String,
+}
+
+#[derive(Clone)]
+pub struct TopHeroView {
+    pub hero: HeroView,
+    pub detail: String,
 }
 
 #[derive(Clone)]
 pub struct SquadView {
+    pub number: String,
     pub label: String,
     pub power: String,
-    pub soldiers: String,
+    pub troop_text: String,
+    pub troop_pct: String,
+    pub has_load: bool,
+    pub troops: Vec<TroopView>,
     pub heroes: Vec<HeroView>,
     pub seen: String,
 }
@@ -46,6 +67,8 @@ pub struct MemberView {
     pub power: String,
     pub kills: String,
     pub squads: Vec<SquadView>,
+    pub has_top_hero: bool,
+    pub top_hero: TopHeroView,
     pub search: String,
 }
 
@@ -104,8 +127,16 @@ struct SquadResponse {
     squad: Option<u64>,
     power: Option<u64>,
     soldiers: Option<u64>,
+    soldier_load: Option<u64>,
     seen_at: Option<f64>,
     heroes: Option<Vec<HeroResponse>>,
+    troops: Option<Vec<TroopResponse>>,
+}
+
+#[derive(Deserialize)]
+struct TroopResponse {
+    tier: Option<u64>,
+    n: Option<u64>,
 }
 
 #[derive(Deserialize)]
@@ -113,6 +144,10 @@ struct HeroResponse {
     id: Option<u64>,
     name: Option<String>,
     lv: Option<u64>,
+    star: Option<u64>,
+    q: Option<u64>,
+    awaken: Option<u64>,
+    tier: Option<u64>,
 }
 
 struct Cache {
@@ -383,6 +418,7 @@ fn load_roster() -> Result<Roster, String> {
         let power_value = member.power.unwrap_or(0);
         let mut kills = member.kills;
         let mut squads = Vec::new();
+        let mut top_hero_view = empty_top_hero();
 
         if let Some(uid) = member.uid {
             match get_json::<PlayerResponse>(&client, &key, &format!("/v1/players/{uid}")) {
@@ -390,12 +426,11 @@ fn load_roster() -> Result<Roster, String> {
                     if player.kills.is_some() {
                         kills = player.kills;
                     }
-                    squads = player
-                        .squads
-                        .unwrap_or_default()
-                        .into_iter()
-                        .map(squad_view)
-                        .collect();
+                    let mut recorded = player.squads.unwrap_or_default();
+                    recorded.sort_by_key(|squad| squad.squad.unwrap_or(0));
+                    let top = top_hero(&recorded);
+                    squads = recorded.into_iter().map(squad_view).collect();
+                    top_hero_view = top;
                 }
                 Err(err) => tracing::warn!("tracker profile {uid} unavailable: {err}"),
             }
@@ -410,6 +445,8 @@ fn load_roster() -> Result<Roster, String> {
             kills: kills
                 .map(format_number)
                 .unwrap_or_else(|| "—".to_string()),
+            has_top_hero: top_hero_view.is_some(),
+            top_hero: top_hero_view.unwrap_or_else(empty_top_hero_view),
             squads,
             search,
         });
@@ -454,22 +491,56 @@ fn squad_view(squad: SquadResponse) -> SquadView {
         .into_iter()
         .map(hero_view)
         .collect::<Vec<_>>();
+    let soldiers = squad.soldiers.unwrap_or(0);
+    let load = squad.soldier_load.unwrap_or(0);
+    let troop_text = if load > 0 {
+        format!("{} / {}", format_number(soldiers), format_number(load))
+    } else if squad.soldiers.is_some() {
+        format_number(soldiers)
+    } else {
+        "—".to_string()
+    };
+    let troop_pct = if load > 0 {
+        let pct = ((soldiers as f64 / load as f64) * 100.0).round() as u64;
+        pct.clamp(4, 100).to_string()
+    } else {
+        "0".to_string()
+    };
+    let mut troops = squad
+        .troops
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(troop_view)
+        .collect::<Vec<_>>();
+    troops.sort_by(|left, right| right.tier.cmp(&left.tier));
+    let number = squad.squad.unwrap_or(0);
     SquadView {
-        label: format!("Squad {}", squad.squad.unwrap_or(0)),
+        number: number.to_string(),
+        label: format!("Squad {number}"),
         power: squad
             .power
-            .map(format_number)
+            .map(compact_power)
             .unwrap_or_else(|| "—".to_string()),
-        soldiers: squad
-            .soldiers
-            .map(format_number)
-            .unwrap_or_else(|| "—".to_string()),
+        troop_text,
+        troop_pct,
+        has_load: load > 0,
+        troops,
         heroes,
         seen: squad
             .seen_at
             .and_then(format_utc)
             .unwrap_or_else(|| "date unknown".to_string()),
     }
+}
+
+fn troop_view(troop: TroopResponse) -> Option<TroopView> {
+    let tier = troop.tier.filter(|tier| (1..=10).contains(tier))?;
+    let count = troop.n.filter(|count| *count > 0)?;
+    Some(TroopView {
+        tier: tier.to_string(),
+        count: format_number(count),
+        image: format!("/static/troops/t{tier}.png"),
+    })
 }
 
 fn hero_view(hero: HeroResponse) -> HeroView {
@@ -479,14 +550,116 @@ fn hero_view(hero: HeroResponse) -> HeroView {
         .next()
         .map(|ch| ch.to_uppercase().to_string())
         .unwrap_or_else(|| "?".to_string());
+    let stars = hero.star.unwrap_or(0) / 5;
+    let quality = match hero.q.unwrap_or(0) {
+        q if q >= 5 => "q5",
+        4 => "q4",
+        3 => "q3",
+        _ => "",
+    };
     HeroView {
         image: hero_image(hero.id),
         level: hero
             .lv
             .map(|level| level.to_string())
             .unwrap_or_else(|| "—".to_string()),
+        stars: if stars > 0 {
+            stars.to_string()
+        } else {
+            String::new()
+        },
+        quality: quality.to_string(),
+        awaken: hero
+            .awaken
+            .filter(|value| *value > 0)
+            .map(|value| value.to_string())
+            .unwrap_or_default(),
+        tier: hero
+            .tier
+            .filter(|value| *value > 0)
+            .map(|value| value.to_string())
+            .unwrap_or_default(),
         initial,
         name,
+    }
+}
+
+fn top_hero(squads: &[SquadResponse]) -> Option<TopHeroView> {
+    let mut best: Option<(&HeroResponse, u64, u64)> = None;
+    for squad in squads {
+        let number = squad.squad.unwrap_or(0);
+        for hero in squad.heroes.as_deref().unwrap_or(&[]) {
+            let rank = hero_rank(hero);
+            if best.map(|(_, _, best_rank)| rank > best_rank).unwrap_or(true) {
+                best = Some((hero, number, rank));
+            }
+        }
+    }
+    let (hero, squad, _) = best?;
+    let view = hero_view(HeroResponse {
+        id: hero.id,
+        name: hero.name.clone(),
+        lv: hero.lv,
+        star: hero.star,
+        q: hero.q,
+        awaken: hero.awaken,
+        tier: hero.tier,
+    });
+    let mut bits = vec![format!("Level {}", view.level)];
+    if !view.stars.is_empty() {
+        bits.push(format!("{} stars", view.stars));
+    }
+    if !view.awaken.is_empty() {
+        bits.push(format!("Awakening {}", view.awaken));
+    }
+    if !view.tier.is_empty() {
+        bits.push(format!("T{}", view.tier));
+    }
+    bits.push(format!("in Squad {squad}"));
+    Some(TopHeroView {
+        detail: bits.join(" · "),
+        hero: view,
+    })
+}
+
+fn hero_rank(hero: &HeroResponse) -> u64 {
+    let quality = hero.q.unwrap_or(0);
+    let stars = hero.star.unwrap_or(0) / 5;
+    let level = hero.lv.unwrap_or(0);
+    let awaken = hero.awaken.unwrap_or(0);
+    quality * 100_000_000 + stars * 1_000_000 + level * 100 + awaken
+}
+
+fn empty_top_hero() -> Option<TopHeroView> {
+    None
+}
+
+fn empty_top_hero_view() -> TopHeroView {
+    TopHeroView {
+        hero: HeroView {
+            name: String::new(),
+            level: String::new(),
+            image: String::new(),
+            initial: String::new(),
+            stars: String::new(),
+            quality: String::new(),
+            awaken: String::new(),
+            tier: String::new(),
+        },
+        detail: String::new(),
+    }
+}
+
+fn compact_power(value: u64) -> String {
+    let number = value as f64;
+    if value >= 1_000_000_000 {
+        format!("{:.2}B", number / 1_000_000_000.0)
+    } else if value >= 1_000_000 {
+        format!("{:.1}M", number / 1_000_000.0)
+    } else if value >= 1_000 {
+        format!("{:.1}K", number / 1_000.0)
+    } else {
+        value.to_string()
     }
 }
 

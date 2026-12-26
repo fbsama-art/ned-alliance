@@ -492,8 +492,8 @@ tbody tr:hover { background: #1c1c1c; }
   list-style: none;
   margin: 0 0 14px;
   padding: 0;
-  display: grid;
-  gap: 10px;
+  display: flex;
+  gap: 12px;
 }
 
 .squad-list li {
