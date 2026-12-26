@@ -54,6 +54,16 @@
       {% for member in roster.rows %}
       <details class="member-card" data-member-card data-search="{{ member.search }}">
         <summary>
+          <span class="member-face">
+            {% if member.avatar != "" %}
+            <img class="member-avatar" src="{{ member.avatar }}" alt="" width="40" height="40" loading="lazy">
+            {% else %}
+            <span class="member-avatar is-letter">{{ member.initial }}</span>
+            {% endif %}
+            {% if member.frame != "" %}
+            <img class="member-frame" src="{{ member.frame }}" alt="" width="48" height="48" loading="lazy">
+            {% endif %}
+          </span>
           <span class="member-rank">{{ member.rank }}</span>
           <span class="member-name">{{ member.name }}</span>
           <span class="member-meta">Sanctuary {{ member.sanctuary }}</span>

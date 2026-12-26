@@ -66,6 +66,9 @@ pub struct MemberView {
     pub sanctuary: String,
     pub power: String,
     pub kills: String,
+    pub avatar: String,
+    pub frame: String,
+    pub initial: String,
     pub squads: Vec<SquadView>,
     pub has_top_hero: bool,
     pub top_hero: TopHeroView,
@@ -115,6 +118,8 @@ struct MemberResponse {
     lv: Option<u64>,
     power: Option<u64>,
     kills: Option<u64>,
+    avatar_url: Option<String>,
+    frame_url: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -436,6 +441,11 @@ fn load_roster() -> Result<Roster, String> {
         }
 
         let search = format!("{name} {rank} {sanctuary}").to_lowercase();
+        let initial = name
+            .chars()
+            .next()
+            .map(|letter| letter.to_uppercase().to_string())
+            .unwrap_or_else(|| "?".to_string());
         rows.push(MemberView {
             name,
             rank,
@@ -444,6 +454,9 @@ fn load_roster() -> Result<Roster, String> {
             kills: kills
                 .map(format_number)
                 .unwrap_or_else(|| "—".to_string()),
+            avatar: tracker_image(member.avatar_url),
+            frame: tracker_image(member.frame_url),
+            initial,
             has_top_hero: top_hero_view.is_some(),
             top_hero: top_hero_view.unwrap_or_else(empty_top_hero_view),
             squads,
@@ -660,6 +673,73 @@ fn compact_power(value: u64) -> String {
     } else {
         value.to_string()
     }
+}
+
+fn tracker_image(url: Option<String>) -> String {
+    let Some(url) = url.map(|value| value.trim().to_string()).filter(|value| !value.is_empty()) else {
+        return String::new();
+    };
+    let absolute = if url.starts_with("https://") {
+        url
+    } else if url.starts_with('/') && !url.starts_with("//") {
+        format!("https://lastasylumtracker.com{url}")
+    } else {
+        return String::new();
+    };
+    if !allowed_image(&absolute) {
+        return String::new();
+    }
+    format!("/tracker-image?src={}", urlencoding(&absolute))
+}
+
+fn allowed_image(url: &str) -> bool {
+    url.starts_with("https://lastasylumtracker.com/static/")
+        || url.starts_with("https://phs-image.globallap.com/")
+}
+
+fn urlencoding(value: &str) -> String {
+    let mut out = String::new();
+    for byte in value.bytes() {
+        match byte {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
+                out.push(byte as char);
+            }
+            _ => out.push_str(&format!("%{byte:02X}")),
+        }
+    }
+    out
+}
+
+pub fn fetch_image(url: &str) -> Result<(Vec<u8>, String), String> {
+    if !allowed_image(url) {
+        return Err("image host is not allowed".to_string());
+    }
+    let client = reqwest::blocking::Client::builder()
+        .user_agent(USER_AGENT)
+        .timeout(Duration::from_secs(20))
+        .build()
+        .map_err(|err| err.to_string())?;
+    let response = client
+        .get(url)
+        .send()
+        .map_err(|err| err.to_string())?;
+    if !response.status().is_success() {
+        return Err(format!("image returned {}", response.status()));
+    }
+    let content_type = response
+        .headers()
+        .get(reqwest::header::CONTENT_TYPE)
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or("application/octet-stream")
+        .to_string();
+    if !content_type.starts_with("image/") {
+        return Err("response is not an image".to_string());
+    }
+    let bytes = response.bytes().map_err(|err| err.to_string())?;
+    if bytes.len() > 2_000_000 {
+        return Err("image is too large".to_string());
+    }
+    Ok((bytes.to_vec(), content_type))
 }
 
 fn hero_image(id: Option<u64>) -> String {

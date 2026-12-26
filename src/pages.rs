@@ -5,9 +5,11 @@ use std::{
 
 use askama::Template;
 use axum::{
-    http::StatusCode,
+    extract::Query,
+    http::{header, StatusCode},
     response::{Html, IntoResponse, Redirect, Response},
 };
+use serde::Deserialize;
 use chrono::{DateTime, Datelike, Duration, Utc, Weekday};
 
 #[derive(Clone, Copy)]
@@ -147,6 +149,28 @@ pub async fn codes() -> Response {
         .await
         .unwrap_or_else(|_| crate::tracker::gift_codes());
     render(codes_template(gifts))
+}
+
+#[derive(Deserialize)]
+pub struct ImageQuery {
+    src: String,
+}
+
+pub async fn tracker_image(Query(query): Query<ImageQuery>) -> Response {
+    let fetched = tokio::task::spawn_blocking(move || crate::tracker::fetch_image(&query.src))
+        .await
+        .unwrap_or_else(|_| Err("image lookup failed".to_string()));
+    match fetched {
+        Ok((bytes, content_type)) => (
+            [
+                (header::CONTENT_TYPE, content_type),
+                (header::CACHE_CONTROL, "public, max-age=3600".to_string()),
+            ],
+            bytes,
+        )
+            .into_response(),
+        Err(_) => StatusCode::NOT_FOUND.into_response(),
+    }
 }
 
 pub async fn members() -> Response {

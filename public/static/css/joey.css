@@ -471,7 +471,7 @@ tbody tr:hover { background: #1c1c1c; }
 
 .member-card summary {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1.4fr) 120px 140px 120px;
+  grid-template-columns: 48px 52px minmax(0, 1.4fr) 120px 140px 120px;
   gap: 10px;
   align-items: center;
   padding: 14px 0;
@@ -507,9 +507,19 @@ tbody tr:hover { background: #1c1c1c; }
 
 @media (max-width: 760px) {
   .member-card summary {
-    grid-template-columns: 44px 1fr;
+    grid-template-columns: 48px auto minmax(0, 1fr);
+    grid-template-areas:
+      "face rank name"
+      "face meta power"
+      "face kills kills";
   }
+  .member-face { grid-area: face; }
+  .member-rank { grid-area: rank; }
+  .member-name { grid-area: name; }
+  .member-meta { grid-area: meta; }
   .member-power, .member-kills { text-align: left; }
+  .member-power { grid-area: power; }
+  .member-kills { grid-area: kills; }
 }
 
 .site-footer {

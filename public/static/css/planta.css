@@ -877,6 +877,37 @@ select:focus {
 
 .member-card summary { gap: 12px; }
 
+.member-face {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+}
+
+.member-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #1c1c1c;
+}
+
+.member-avatar.is-letter {
+  display: grid;
+  place-items: center;
+  color: #f6f6f4;
+  font-weight: 700;
+}
+
+.member-frame {
+  position: absolute;
+  inset: 0;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+}
+
 .member-rank {
   display: inline-flex;
   justify-content: center;
