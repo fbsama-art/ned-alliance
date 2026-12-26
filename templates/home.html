@@ -10,6 +10,11 @@
 {% endblock %}
 {% block content %}
 <section class="hero">
+  <svg class="hero-rings" aria-hidden="true" focusable="false">
+    {% for step in 1..=40 %}
+    <circle cx="84%" cy="42%" r="{{ step * 54 }}"></circle>
+    {% endfor %}
+  </svg>
   <div class="hero-copy">
     <h1>Noble Elite<br>Destroyers</h1>
     <p class="lede">Welcome to NED. We’re an active alliance of casual players with a competitive edge. We like to have fun and win. We are looking for players that want to grow with us.</p>
