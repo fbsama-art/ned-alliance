@@ -54,6 +54,16 @@
       {% for member in roster.rows %}
       <details class="member-card" data-member-card data-search="{{ member.search }}">
         <summary>
+          <span class="member-face">
+            {% if member.avatar != "" %}
+            <img class="member-avatar" src="{{ member.avatar }}" alt="" width="40" height="40" loading="lazy">
+            {% else %}
+            <span class="member-avatar is-letter">{{ member.initial }}</span>
+            {% endif %}
+            {% if member.frame != "" %}
+            <img class="member-frame" src="{{ member.frame }}" alt="" width="48" height="48" loading="lazy">
+            {% endif %}
+          </span>
           <span class="member-rank">{{ member.rank }}</span>
           <span class="member-name">{{ member.name }}</span>
           <span class="member-meta">Sanctuary {{ member.sanctuary }}</span>
@@ -63,11 +73,76 @@
         {% if member.squads.is_empty() %}
         <p class="member-nosquad">No squad recording is stored for this player.</p>
         {% else %}
+        {% if member.has_top_hero %}
+        <div class="top-hero">
+          <span class="hero-face is-big {{ member.top_hero.hero.quality }}">
+            {% if member.top_hero.hero.image != "" %}
+            <img src="{{ member.top_hero.hero.image }}" alt="" width="64" height="64" loading="lazy">
+            {% else %}
+            <span class="hero-letter">{{ member.top_hero.hero.initial }}</span>
+            {% endif %}
+            <span class="hero-lv">{{ member.top_hero.hero.level }}</span>
+          </span>
+          <span class="top-hero-copy">
+            <small>Top hero</small>
+            <strong>{{ member.top_hero.hero.name }}</strong>
+            <span>{{ member.top_hero.detail }}</span>
+          </span>
+        </div>
+        {% endif %}
         <ul class="squad-list">
           {% for squad in member.squads %}
-          <li>
-            <p class="squad-head"><strong>{{ squad.label }}</strong> · {{ squad.power }} power · {{ squad.soldiers }} soldiers</p>
-            <p>{{ squad.heroes }}</p>
+          <li class="squad-card">
+            <header class="squad-top">
+              <span class="squad-no">{{ squad.number }}</span>
+              <span class="squad-title">{{ squad.label }}</span>
+              <span class="squad-power"><small>Power</small><b>{{ squad.power }}</b></span>
+            </header>
+            {% if squad.heroes.is_empty() %}
+            <p>No heroes recorded</p>
+            {% else %}
+            <ul class="squad-heroes">
+              {% for hero in squad.heroes %}
+              <li>
+                <span class="hero-face {{ hero.quality }}">
+                  {% if hero.image != "" %}
+                  <img src="{{ hero.image }}" alt="" width="52" height="52" loading="lazy">
+                  {% else %}
+                  <span class="hero-letter">{{ hero.initial }}</span>
+                  {% endif %}
+                  <span class="hero-lv">{{ hero.level }}</span>
+                  {% if hero.awaken != "" %}<span class="hero-awaken">{{ hero.awaken }}</span>{% endif %}
+                </span>
+                <span class="hero-name">{{ hero.name }}</span>
+                {% if hero.stars != "" %}
+                <span class="hero-stars">★{{ hero.stars }}</span>
+                {% else %}
+                <span class="hero-stars is-none" aria-hidden="true">·</span>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+            <div class="squad-troops">
+              <span class="squad-troops-label">Troops</span>
+              {% if squad.has_load %}
+              <span class="squad-bar" aria-hidden="true"><i style="width: {{ squad.troop_pct }}%"></i></span>
+              {% endif %}
+              <span class="squad-troops-value">{{ squad.troop_text }}</span>
+            </div>
+            {% if !squad.troops.is_empty() %}
+            <ul class="troop-list">
+              {% for troop in squad.troops %}
+              <li class="troop-chip">
+                <span class="troop-face">
+                  <img src="{{ troop.image }}" alt="" width="36" height="36" loading="lazy">
+                  <span class="troop-tier">T{{ troop.tier }}</span>
+                </span>
+                <span>{{ troop.count }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+            {% endif %}
             <p class="squad-seen">Seen {{ squad.seen }}</p>
           </li>
           {% endfor %}

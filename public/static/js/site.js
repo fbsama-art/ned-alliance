@@ -67,9 +67,81 @@ if (bottomNav) {
 }
 
 if (header) {
-  const syncHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  const brand = header.querySelector(".brand");
+  const inner = header.querySelector(".header-inner");
+  let brandHeight = 0;
+  let fullHeader = 0;
+  let compactHeader = 68;
+  let fullPadTop = 22;
+  let fullPadBottom = 18;
+  let ticking = false;
+
+  const readSizes = () => {
+    if (!brand || !inner) return;
+    const previousMax = brand.style.maxHeight;
+    const previousOpacity = brand.style.opacity;
+    brand.style.maxHeight = "none";
+    brand.style.opacity = "1";
+    brandHeight = brand.scrollHeight;
+    brand.style.maxHeight = previousMax;
+    brand.style.opacity = previousOpacity;
+    const styles = getComputedStyle(inner);
+    fullPadTop = parseFloat(styles.paddingTop) || 0;
+    fullPadBottom = parseFloat(styles.paddingBottom) || 0;
+    compactHeader = window.matchMedia("(max-width: 1100px)").matches ? 60 : 68;
+    fullHeader = Math.max(header.offsetHeight, brandHeight + compactHeader);
+    document.documentElement.style.setProperty("--header-space", `${fullHeader}px`);
+  };
+
+  const applyHeader = () => {
+    ticking = false;
+    if (!brandHeight) readSizes();
+    const range = Math.max(brandHeight, 1);
+    const progress = Math.min(1, Math.max(0, window.scrollY / range));
+    const hidden = progress >= 0.999;
+    const headerHeight = fullHeader - (fullHeader - compactHeader) * progress;
+    const padTop = fullPadTop - (fullPadTop - 10) * progress;
+    const padBottom = fullPadBottom - (fullPadBottom - 10) * progress;
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+    header.classList.toggle("is-compact", hidden);
+    document.documentElement.classList.toggle("is-compact-header", hidden);
+    document.documentElement.style.setProperty("--header", `${headerHeight}px`);
+    header.style.setProperty("--logo-progress", progress.toFixed(4));
+    if (inner) {
+      inner.style.minHeight = `${headerHeight}px`;
+      inner.style.paddingTop = `${padTop}px`;
+      inner.style.paddingBottom = `${padBottom}px`;
+    }
+    if (brand) {
+      if (hidden) {
+        brand.style.maxHeight = "";
+        brand.style.opacity = "1";
+        brand.style.marginBottom = "0px";
+        brand.setAttribute("aria-hidden", "false");
+        brand.removeAttribute("tabindex");
+      } else {
+        brand.style.maxHeight = `${brandHeight * (1 - progress)}px`;
+        brand.style.opacity = String(1 - progress);
+        brand.style.marginBottom = progress > 0 ? "0px" : "";
+        brand.setAttribute("aria-hidden", "false");
+        brand.removeAttribute("tabindex");
+      }
+    }
+  };
+
+  const syncHeader = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(applyHeader);
+  };
+
+  readSizes();
+  applyHeader();
   window.addEventListener("scroll", syncHeader, { passive: true });
-  syncHeader();
+  window.addEventListener("resize", () => {
+    readSizes();
+    applyHeader();
+  });
 }
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -119,37 +191,44 @@ document.querySelectorAll(".table-wrap").forEach((wrap) => {
   update();
 });
 
+const SERVER_UTC_OFFSET_HOURS = -2;
+
+function serverNow(date = new Date()) {
+  return new Date(date.getTime() + SERVER_UTC_OFFSET_HOURS * 3600000);
+}
+
+function duelWeekday(date = new Date()) {
+  return serverNow(date).getUTCDay();
+}
+
 function utcDuelDay() {
-  const weekday = new Date().getUTCDay();
+  const weekday = duelWeekday();
   return weekday === 0 ? null : weekday;
 }
 
 const todayCard = document.querySelector("[data-today-card]");
 if (todayCard) {
   const dayNumber = utcDuelDay();
-  const kicker = todayCard.querySelector("[data-today-kicker]");
   const title = todayCard.querySelector("[data-today-title]");
   const detail = todayCard.querySelector("[data-today-detail]");
   const cta = todayCard.querySelector("[data-today-cta]");
   if (dayNumber === null) {
-    if (kicker) kicker.textContent = "Sunday · UTC";
     if (title) title.textContent = "Rest day";
     if (detail) {
-      detail.textContent = "The uploaded duel notes treat Sunday as rest: prepare for next week. Confirm the in-game timer, because the weekday mapping still needs checking.";
+      detail.textContent = "There is no Alliance Duel task list. The notes say to prepare for next week.";
     }
     if (cta) {
       cta.textContent = "Open today’s tasks →";
-      cta.setAttribute("href", "/today");
+      cta.setAttribute("href", "#today-duel");
     }
   } else {
     const source = document.querySelector(`#today-data [data-day="${dayNumber}"]`);
     if (source) {
-      if (kicker) kicker.textContent = "Provisional mapping · UTC";
-      if (title) title.textContent = source.getAttribute("data-theme") || "";
+      if (title) title.textContent = source.getAttribute("data-title") || source.getAttribute("data-theme") || "";
       if (detail) detail.textContent = source.getAttribute("data-blurb") || "";
       if (cta) {
         cta.textContent = "See today’s point table →";
-        cta.setAttribute("href", "/today");
+        cta.setAttribute("href", "#today-duel");
       }
     }
   }
@@ -172,70 +251,31 @@ function showHomeDuelDay() {
 }
 showHomeDuelDay();
 
-const SERVER_UTC_OFFSET_HOURS = -2;
-
 function pad(value) {
   return String(value).padStart(2, "0");
 }
 
-function formatLocal(date) {
-  return new Intl.DateTimeFormat(undefined, {
-    weekday: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date);
-}
-
-function clockParts(date, offsetHours) {
-  const shifted = new Date(date.getTime() + offsetHours * 3600000);
-  return {
-    year: shifted.getUTCFullYear(),
-    month: shifted.getUTCMonth(),
-    day: shifted.getUTCDate(),
-    weekday: shifted.getUTCDay(),
-  };
-}
-
-function utcFromClock(clock, weekday, hour, minute, daily) {
-  const offset = clock === "server" ? SERVER_UTC_OFFSET_HOURS : 0;
-  const parts = clockParts(new Date(), offset);
-  const dayShift = daily || weekday === null ? 0 : (weekday - parts.weekday + 7) % 7;
-  const civil = Date.UTC(parts.year, parts.month, parts.day + dayShift, hour, minute);
-  return new Date(civil - offset * 3600000);
-}
-
 const calendarNow = document.querySelector("[data-calendar-now]");
 if (calendarNow) {
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "your local time";
-  calendarNow.textContent = `Times below are shown in ${zone}.`;
+  const server = serverNow();
+  const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  calendarNow.textContent = `Server time is ${weekdays[server.getUTCDay()]} ${pad(server.getUTCHours())}:${pad(server.getUTCMinutes())}.`;
 }
-
-document.querySelectorAll("[data-clock]").forEach((node) => {
-  const clock = node.getAttribute("data-clock");
-  const weekdayAttr = node.getAttribute("data-weekday");
-  const weekday = weekdayAttr === null ? null : Number(weekdayAttr);
-  const daily = node.getAttribute("data-daily") === "true";
-  const hour = Number(node.getAttribute("data-hour"));
-  const minute = Number(node.getAttribute("data-minute") || "0");
-  const start = utcFromClock(clock, weekday, hour, minute, daily);
-  const source = node.textContent.trim();
-  let local = `${formatLocal(start)} your time`;
-  const endHour = node.getAttribute("data-end-hour");
-  if (endHour !== null) {
-    const endMinute = Number(node.getAttribute("data-end-minute") || "0");
-    const end = utcFromClock(clock, weekday, Number(endHour), endMinute, daily);
-    local = `${formatLocal(start)}–${formatLocal(end)} your time`;
-  }
-  node.textContent = "";
-  node.append(source, document.createElement("br"), local);
-});
 
 const calendarWeek = document.querySelector("[data-calendar-week]");
 if (calendarWeek) {
-  const serverNow = new Date(Date.now() + SERVER_UTC_OFFSET_HOURS * 3600000);
-  const today = serverNow.getUTCDay();
+  const today = duelWeekday();
   calendarWeek.querySelectorAll("[data-weekday]").forEach((day) => {
     day.classList.toggle("is-today", Number(day.getAttribute("data-weekday")) === today);
+  });
+  const now = Date.now();
+  calendarWeek.querySelectorAll("[data-era-event]").forEach((item) => {
+    const start = Date.parse(item.getAttribute("data-era-start") || "");
+    const endAttr = item.getAttribute("data-era-end");
+    const end = endAttr ? Date.parse(endAttr) : NaN;
+    const started = Number.isFinite(start) && now >= start;
+    const finished = Number.isFinite(end) && now >= end;
+    item.hidden = !started || finished;
   });
 }
 
@@ -275,12 +315,50 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
   });
 });
 
-document.querySelectorAll('.duel-info[href="#duel-caveats"]').forEach((link) => {
-  link.addEventListener("click", () => {
-    const notes = document.querySelector("#duel-caveats");
-    if (notes && notes.tagName === "DETAILS") notes.open = true;
-  });
-});
+const eraCards = document.querySelectorAll("[data-card-countdown]");
+if (eraCards.length) {
+  const formatRemaining = (remaining) => {
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    const clock = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+    return days > 0 ? `${days}d ${clock}` : clock;
+  };
+  const tickCards = () => {
+    const now = Date.now();
+    eraCards.forEach((card) => {
+      const start = Date.parse(card.getAttribute("data-era-start") || "");
+      const end = Date.parse(card.getAttribute("data-era-end") || "");
+      const kicker = card.querySelector("[data-card-countdown-kicker]");
+      const label = card.querySelector("[data-card-countdown-label]");
+      if (!Number.isFinite(start) || !Number.isFinite(end) || !kicker || !label) return;
+      const kind = card.getAttribute("data-card-countdown");
+      if (kind === "revival") {
+        if (now < start) {
+          kicker.textContent = "Starts in";
+          label.textContent = formatRemaining(start - now);
+        } else if (now < end) {
+          kicker.textContent = "Ends in";
+          label.textContent = formatRemaining(end - now);
+        } else {
+          kicker.textContent = "Finished";
+          label.textContent = "Season 2 started";
+        }
+        return;
+      }
+      if (now < end) {
+        kicker.textContent = "Season 2 starts in";
+        label.textContent = formatRemaining(end - now);
+      } else {
+        kicker.textContent = "Season 2";
+        label.textContent = "Started";
+      }
+    });
+  };
+  tickCards();
+  window.setInterval(tickCards, 1000);
+}
 
 const countdown = document.querySelector("[data-countdown]");
 if (countdown) {
@@ -289,7 +367,8 @@ if (countdown) {
   const circumference = 326.73;
   const tick = () => {
     const now = new Date();
-    const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+    let next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 2);
+    if (now.getTime() >= next) next += 86400000;
     const remaining = Math.max(0, next - now.getTime());
     const hours = Math.floor(remaining / 3600000);
     const minutes = Math.floor((remaining % 3600000) / 60000);
@@ -352,6 +431,30 @@ if (pointNodes.length && "IntersectionObserver" in window) {
   });
 }
 
+const sanctuarySelect = document.querySelector("#sanctuary-level");
+if (sanctuarySelect) {
+  const storageKey = "ned-sanctuary-level";
+  const saved = localStorage.getItem(storageKey);
+  if (saved && [...sanctuarySelect.options].some((option) => option.value === saved)) {
+    sanctuarySelect.value = saved;
+  }
+  const remember = () => {
+    if (sanctuarySelect.value) localStorage.setItem(storageKey, sanctuarySelect.value);
+    else localStorage.removeItem(storageKey);
+  };
+  sanctuarySelect.addEventListener("change", remember);
+  document.querySelectorAll("[data-sanctuary-step]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const delta = Number(button.getAttribute("data-sanctuary-step"));
+      const current = Number(sanctuarySelect.value);
+      const next = current ? current + delta : delta > 0 ? 1 : 0;
+      if (next < 1 || next > 30) return;
+      sanctuarySelect.value = String(next);
+      remember();
+    });
+  });
+}
+
 const dayNumber = utcDuelDay();
 document.querySelectorAll("[data-day]").forEach((node) => {
   if (!node.closest(".day-jump") && !node.classList.contains("day-block")) return;
@@ -359,8 +462,8 @@ document.querySelectorAll("[data-day]").forEach((node) => {
   node.classList.toggle("is-today", isToday);
   const label = node.querySelector("[data-day-label]");
   if (label) {
-    const base = label.textContent.replace(" · provisional today", "");
-    label.textContent = isToday ? `${base} · provisional today` : base;
+    const base = label.textContent.replace(" · today", "");
+    label.textContent = isToday ? `${base} · today` : base;
   }
 });
 

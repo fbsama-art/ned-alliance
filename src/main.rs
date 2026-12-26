@@ -51,6 +51,7 @@ async fn main() {
         .route("/calendar", get(pages::calendar))
         .route("/codes", get(pages::codes))
         .route("/members", get(pages::members))
+        .route("/tracker-image", get(pages::tracker_image))
         .route("/sanctuary", get(pages::sanctuary))
         .route("/faq", get(pages::faq))
         .fallback(pages::not_found)

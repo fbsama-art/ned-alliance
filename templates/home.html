@@ -11,7 +11,6 @@
 {% block content %}
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">[NED] · Server 315 · English</p>
     <h1>Noble Elite<br>Destroyers</h1>
     <p class="lede">Welcome to NED. We’re an active alliance of casual players with a competitive edge. We like to have fun and win. We are looking for players that want to grow with us.</p>
     <dl class="stat-grid hero-stats">
@@ -30,7 +29,7 @@
     </dl>
     <p class="caveat">{{ alliance.note }}</p>
     <div class="hero-actions">
-      <a class="btn primary" href="/today">Today’s duel tasks</a>
+      <a class="btn primary" href="#today-duel">Today’s duel tasks</a>
       <a class="btn" href="#today-duel">Scroll down ↓</a>
       <a class="btn" href="/calendar">This week</a>
       <a class="btn" href="#sanctuary">Sanctuary buildings</a>
@@ -38,10 +37,8 @@
   </div>
 
   <section class="today-card" aria-labelledby="today-heading" data-today-card>
-    <p class="eyebrow" data-today-kicker>{{ today.kicker }}</p>
     <h2 id="today-heading" data-today-title>{{ today.title }}</h2>
     <p data-today-detail>{{ today.detail }}</p>
-    <p class="caveat">Weekday mapping for the duel still needs confirmation. The FAQ says the day may change at 00:00 UTC; check the in-game timer.</p>
     <a class="text-link" href="{{ today.href }}" data-today-cta>{{ today.cta }} →</a>
   </section>
 </section>
@@ -49,15 +46,18 @@
 <section class="home-duel" id="today-duel" data-home-duel aria-labelledby="today-duel-heading">
   <div class="section-head">
     <h2 id="today-duel-heading">Today’s Alliance Duel</h2>
-    <p>Today’s tasks and points. The day follows the UTC date.</p>
+    <p>Today’s tasks and points. The day changes at 00:00 server time.</p>
   </div>
-  <details class="duel-notes" id="duel-caveats">
-    <summary>Day notes</summary>
-    <p><strong>Weekday mapping needs confirmation.</strong> Day 1 is shown here as Monday through Day 6 as Saturday. That mapping is marked “to confirm” in the source.</p>
-    <p><strong>Day change.</strong> The FAQ says the duel day changes at 00:00 UTC according to a player wiki. Check the in-game timer.</p>
-    <p><strong>Points can vary.</strong> The AvA notes say these values can change with each player’s research. Treat the tables as a guide.</p>
-  </details>
-
+  <section class="countdown" data-countdown aria-labelledby="countdown-heading">
+    <svg class="countdown-ring" viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+      <circle class="ring-value" cx="60" cy="60" r="52" data-countdown-ring></circle>
+    </svg>
+    <div class="countdown-copy">
+      <p class="eyebrow" id="countdown-heading">Until the server reset</p>
+      <strong data-countdown-label>--:--:--</strong>
+    </div>
+  </section>
   {% for day in days %}
   <article class="day-block duel-panel {% if today_number == day.number %}is-today{% endif %}" data-home-day="{{ day.number }}" {% if today_number != day.number %}hidden{% endif %}>
     <header class="duel-bar">
@@ -66,9 +66,8 @@
     <div class="duel-body">
       <div class="duel-dayline">
         <h3 class="duel-day">Day {{ day.number }}</h3>
-        <a class="duel-info" href="#duel-caveats" aria-label="Points and day notes">!</a>
       </div>
-      <p class="duel-meta" data-home-day-label>{{ day.weekday }} · provisional today</p>
+      <p class="duel-meta" data-home-day-label>{{ day.weekday }} · today</p>
       <p class="duel-theme">{{ day.theme }}</p>
     {% if day.number == 3 %}
     <h3 class="duel-subhead">Open 1 Raven Gear Chest</h3>
@@ -151,7 +150,6 @@
     <div class="duel-body">
       <div class="duel-dayline">
         <h3 class="duel-day">Sunday</h3>
-        <a class="duel-info" href="#duel-caveats" aria-label="Points and day notes">!</a>
       </div>
       <p class="duel-meta">Sunday · UTC</p>
       <p class="duel-theme">Rest day</p>
@@ -165,26 +163,31 @@
 <section class="home-sanctuary" id="sanctuary" aria-labelledby="sanctuary-heading">
   <div class="section-head">
     <h2 id="sanctuary-heading">Sanctuary upgrades</h2>
-    <p>Pick your current level. The next upgrade is shown first, then every later level through Sanctuary 30.</p>
+    <p>Choose your current level. The buildings for the next upgrade come first, then every later level through Sanctuary 30.</p>
   </div>
   <div class="sanctuary-toolbar">
     <label for="sanctuary-level">Your Sanctuary level</label>
-    <select id="sanctuary-level">
-      <option value="">Choose a level</option>
-      {% for choice in sanctuary %}
-      <option value="{{ choice.current }}">Sanctuary {{ choice.current }}</option>
-      {% endfor %}
-    </select>
+    <div class="sanctuary-picker">
+      <button type="button" class="sanctuary-stepper" data-sanctuary-step="-1" aria-label="Previous Sanctuary level">−</button>
+      <select id="sanctuary-level">
+        <option value="">Choose a level</option>
+        {% for choice in sanctuary %}
+        <option value="{{ choice.current }}">Sanctuary {{ choice.current }}</option>
+        {% endfor %}
+      </select>
+      <button type="button" class="sanctuary-stepper" data-sanctuary-step="1" aria-label="Next Sanctuary level">+</button>
+    </div>
   </div>
-  <p class="sanctuary-prompt">Choose a level to see what to build next.</p>
+  <p class="sanctuary-prompt">Choose a level to see the buildings to raise next.</p>
   {% for choice in sanctuary %}
   {% if choice.has_next %}
   <div class="sanctuary-choice" data-current="{{ choice.current }}">
-    <p class="sanctuary-status">From Sanctuary {{ choice.current }} · {{ choice.later_count }} later {% if choice.later_count == 1 %}level{% else %}levels{% endif %}</p>
     {% for step in choice.later %}
-    <article class="sanctuary-step {% if step.is_next %}is-next{% endif %}">
+    {% if step.is_next %}
+    <article class="sanctuary-step is-next">
+      <p class="sanctuary-kicker">Build these to reach Sanctuary {{ step.level }}</p>
       <div class="sanctuary-step-head">
-        <h3>{% if step.is_next %}Next · {% endif %}Sanctuary {{ step.level }}</h3>
+        <h3>Next · Sanctuary {{ step.level }}</h3>
         <p class="sanctuary-stars">{{ step.stars_label }}</p>
       </div>
       <ul class="sanctuary-chips">
@@ -196,7 +199,33 @@
       <p class="sanctuary-note">{{ step.note }}</p>
       {% endif %}
     </article>
+    {% endif %}
     {% endfor %}
+    {% if choice.later_count > 1 %}
+    <div class="sanctuary-later">
+      <h3>Later levels</h3>
+      <ol>
+        {% for step in choice.later %}
+        {% if !step.is_next %}
+        <li>
+          <div class="sanctuary-later-head">
+            <strong>Sanctuary {{ step.level }}</strong>
+            <span>{{ step.stars_label }}</span>
+          </div>
+          <ul class="sanctuary-chips">
+            {% for building in step.buildings %}
+            <li>{{ building }}</li>
+            {% endfor %}
+          </ul>
+          {% if step.note != "" %}
+          <p class="sanctuary-note">{{ step.note }}</p>
+          {% endif %}
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
   </div>
   {% else %}
   <p class="sanctuary-choice sanctuary-done" data-current="{{ choice.current }}">Sanctuary 30 is the last level in the notes. There is no later upgrade.</p>
@@ -214,7 +243,7 @@
 </section>
 <div hidden id="today-data">
   {% for day in days %}
-  <span data-day="{{ day.number }}" data-theme="{{ day.theme }}" data-blurb="{{ day.today_blurb }}"></span>
+  <span data-day="{{ day.number }}" data-theme="{{ day.theme }}" data-title="{{ day.card_title }}" data-blurb="{{ day.today_blurb }}"></span>
   {% endfor %}
 </div>
 
@@ -237,7 +266,7 @@
     </a>
     <a class="guide-card" href="/eras">
       <span class="card-kicker">Seasons</span>
-      <h3>Eras</h3>
+      <h3>Era</h3>
       <p>Era of Revival and Frozen Era. Open an era to see what happens during it.</p>
     </a>
     <a class="guide-card" href="/calendar">
@@ -271,15 +300,5 @@
       <p>Beginner to advanced questions. Unfinished items stay marked unfinished.</p>
     </a>
   </div>
-</section>
-
-<section class="note-panel">
-  <h2>How to read these notes</h2>
-  <ul>
-    <li>Numbers come from the NED source files and are kept exact.</li>
-    <li>Duel points were taken from alliance duel screenshots and can vary with research.</li>
-    <li>Where the notes disagree, the page shows the caveat instead of choosing one version.</li>
-    <li>Ask R4 and R5 officers if you need help in game.</li>
-  </ul>
 </section>
 {% endblock %}
