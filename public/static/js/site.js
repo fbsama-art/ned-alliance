@@ -113,12 +113,19 @@ if (header) {
       inner.style.paddingBottom = `${padBottom}px`;
     }
     if (brand) {
-      brand.style.maxHeight = `${brandHeight * (1 - progress)}px`;
-      brand.style.opacity = String(1 - progress);
-      brand.style.marginBottom = progress > 0 ? "0px" : "";
-      brand.setAttribute("aria-hidden", hidden ? "true" : "false");
-      if (hidden) brand.setAttribute("tabindex", "-1");
-      else brand.removeAttribute("tabindex");
+      if (hidden) {
+        brand.style.maxHeight = "";
+        brand.style.opacity = "1";
+        brand.style.marginBottom = "0px";
+        brand.setAttribute("aria-hidden", "false");
+        brand.removeAttribute("tabindex");
+      } else {
+        brand.style.maxHeight = `${brandHeight * (1 - progress)}px`;
+        brand.style.opacity = String(1 - progress);
+        brand.style.marginBottom = progress > 0 ? "0px" : "";
+        brand.setAttribute("aria-hidden", "false");
+        brand.removeAttribute("tabindex");
+      }
     }
   };
 
