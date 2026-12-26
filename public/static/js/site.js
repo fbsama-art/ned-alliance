@@ -410,6 +410,30 @@ if (pointNodes.length && "IntersectionObserver" in window) {
   });
 }
 
+const sanctuarySelect = document.querySelector("#sanctuary-level");
+if (sanctuarySelect) {
+  const storageKey = "ned-sanctuary-level";
+  const saved = localStorage.getItem(storageKey);
+  if (saved && [...sanctuarySelect.options].some((option) => option.value === saved)) {
+    sanctuarySelect.value = saved;
+  }
+  const remember = () => {
+    if (sanctuarySelect.value) localStorage.setItem(storageKey, sanctuarySelect.value);
+    else localStorage.removeItem(storageKey);
+  };
+  sanctuarySelect.addEventListener("change", remember);
+  document.querySelectorAll("[data-sanctuary-step]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const delta = Number(button.getAttribute("data-sanctuary-step"));
+      const current = Number(sanctuarySelect.value);
+      const next = current ? current + delta : delta > 0 ? 1 : 0;
+      if (next < 1 || next > 30) return;
+      sanctuarySelect.value = String(next);
+      remember();
+    });
+  });
+}
+
 const dayNumber = utcDuelDay();
 document.querySelectorAll("[data-day]").forEach((node) => {
   if (!node.closest(".day-jump") && !node.classList.contains("day-block")) return;

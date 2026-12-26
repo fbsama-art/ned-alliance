@@ -167,26 +167,31 @@
 <section class="home-sanctuary" id="sanctuary" aria-labelledby="sanctuary-heading">
   <div class="section-head">
     <h2 id="sanctuary-heading">Sanctuary upgrades</h2>
-    <p>Pick your current level. The next upgrade is shown first, then every later level through Sanctuary 30.</p>
+    <p>Choose your current level. The buildings for the next upgrade come first, then every later level through Sanctuary 30.</p>
   </div>
   <div class="sanctuary-toolbar">
     <label for="sanctuary-level">Your Sanctuary level</label>
-    <select id="sanctuary-level">
-      <option value="">Choose a level</option>
-      {% for choice in sanctuary %}
-      <option value="{{ choice.current }}">Sanctuary {{ choice.current }}</option>
-      {% endfor %}
-    </select>
+    <div class="sanctuary-picker">
+      <button type="button" class="sanctuary-stepper" data-sanctuary-step="-1" aria-label="Previous Sanctuary level">−</button>
+      <select id="sanctuary-level">
+        <option value="">Choose a level</option>
+        {% for choice in sanctuary %}
+        <option value="{{ choice.current }}">Sanctuary {{ choice.current }}</option>
+        {% endfor %}
+      </select>
+      <button type="button" class="sanctuary-stepper" data-sanctuary-step="1" aria-label="Next Sanctuary level">+</button>
+    </div>
   </div>
-  <p class="sanctuary-prompt">Choose a level to see what to build next.</p>
+  <p class="sanctuary-prompt">Choose a level to see the buildings to raise next.</p>
   {% for choice in sanctuary %}
   {% if choice.has_next %}
   <div class="sanctuary-choice" data-current="{{ choice.current }}">
-    <p class="sanctuary-status">From Sanctuary {{ choice.current }} · {{ choice.later_count }} later {% if choice.later_count == 1 %}level{% else %}levels{% endif %}</p>
     {% for step in choice.later %}
-    <article class="sanctuary-step {% if step.is_next %}is-next{% endif %}">
+    {% if step.is_next %}
+    <article class="sanctuary-step is-next">
+      <p class="sanctuary-kicker">Build these to reach Sanctuary {{ step.level }}</p>
       <div class="sanctuary-step-head">
-        <h3>{% if step.is_next %}Next · {% endif %}Sanctuary {{ step.level }}</h3>
+        <h3>Next · Sanctuary {{ step.level }}</h3>
         <p class="sanctuary-stars">{{ step.stars_label }}</p>
       </div>
       <ul class="sanctuary-chips">
@@ -198,7 +203,33 @@
       <p class="sanctuary-note">{{ step.note }}</p>
       {% endif %}
     </article>
+    {% endif %}
     {% endfor %}
+    {% if choice.later_count > 1 %}
+    <div class="sanctuary-later">
+      <h3>Later levels</h3>
+      <ol>
+        {% for step in choice.later %}
+        {% if !step.is_next %}
+        <li>
+          <div class="sanctuary-later-head">
+            <strong>Sanctuary {{ step.level }}</strong>
+            <span>{{ step.stars_label }}</span>
+          </div>
+          <ul class="sanctuary-chips">
+            {% for building in step.buildings %}
+            <li>{{ building }}</li>
+            {% endfor %}
+          </ul>
+          {% if step.note != "" %}
+          <p class="sanctuary-note">{{ step.note }}</p>
+          {% endif %}
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
   </div>
   {% else %}
   <p class="sanctuary-choice sanctuary-done" data-current="{{ choice.current }}">Sanctuary 30 is the last level in the notes. There is no later upgrade.</p>
