@@ -20,6 +20,7 @@ pub struct NavItem {
 fn nav(current: &str) -> Vec<NavItem> {
     [
         ("/", "Home"),
+        ("/today", "Today"),
         ("/calendar", "Calendar"),
         ("/ava", "Duel"),
         ("/events", "Events"),
@@ -70,6 +71,22 @@ fn home_template() -> HomeTemplate {
 
 pub async fn home() -> Response {
     render(home_template())
+}
+
+pub async fn today() -> Response {
+    render(today_template())
+}
+
+fn today_template() -> TodayTemplate {
+    TodayTemplate {
+        title: "Today · NED",
+        nav: nav("/today"),
+        today_number: today_duel_number().unwrap_or(0),
+        days: DUEL_DAYS,
+        train: TRAIN_SOLDIER,
+        combat: COMBAT_SOLDIER,
+        chests: RAVEN_CHESTS,
+    }
 }
 
 pub async fn ava() -> Response {
@@ -170,8 +187,8 @@ fn today_brief() -> TodayBrief {
             kicker: "Sunday · UTC",
             title: "Rest day",
             detail: "The uploaded duel notes treat Sunday as rest: prepare for next week. Confirm the in-game timer, because the weekday mapping still needs checking.",
-            href: "/ava",
-            cta: "Open the duel guide",
+            href: "/today",
+            cta: "Open today’s tasks",
         },
         Some(number) => {
             let day = &DUEL_DAYS[(number - 1) as usize];
@@ -179,7 +196,7 @@ fn today_brief() -> TodayBrief {
                 kicker: "Provisional mapping · UTC",
                 title: day.theme,
                 detail: day.today_blurb,
-                href: "#today-duel",
+                href: "/today",
                 cta: "See today’s point table",
             }
         }
@@ -211,6 +228,18 @@ struct HomeTemplate {
     combat: &'static [CombatRow],
     chests: &'static [TrainRow],
     sanctuary: Vec<SanctuaryChoice>,
+}
+
+#[derive(Template)]
+#[template(path = "today.html")]
+struct TodayTemplate {
+    title: &'static str,
+    nav: Vec<NavItem>,
+    today_number: u8,
+    days: &'static [DuelDay],
+    train: &'static [TrainRow],
+    combat: &'static [CombatRow],
+    chests: &'static [TrainRow],
 }
 
 #[derive(Template)]
@@ -1082,6 +1111,10 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::create_dir_all(out_dir)?;
 
     write_page(out_dir.join("index.html"), render_html(home_template())?)?;
+    write_page(
+        out_dir.join("today/index.html"),
+        render_html(today_template())?,
+    )?;
     write_page(
         out_dir.join("ava/index.html"),
         render_html(AvaTemplate {

@@ -13,9 +13,9 @@
   <title>Weekly calendar · NED</title>
   <link rel="icon" href="/static/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/static/ned-logo.png">
-  <link rel="preload" href="/static/fonts/cinzel-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/static/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/static/css/site.css?v=ned-pages">
+  <link rel="preload" href="/static/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/site.css?v=ned-style">
   
 </head>
 <body>
@@ -33,6 +33,8 @@
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         
           <a href="/" >Home</a>
+        
+          <a href="/today" >Today</a>
         
           <a href="/calendar" aria-current="page">Calendar</a>
         
@@ -86,7 +88,7 @@
       </header>
       <ul>
         <li>Alliance Duel Day 2</li>
-        <li>Frozen Era: war declaration <span class="clock-note">server time</span></li>
+        <li>Frozen Era: war declaration <span class="war-badge">War</span> <span class="clock-note">server time</span></li>
       </ul>
     </article>
     <article class="calendar-day" data-weekday="3">
@@ -96,7 +98,7 @@
       </header>
       <ul>
         <li>Alliance Duel Day 3</li>
-        <li>Frozen Era: battle <span class="clock-note">server time</span></li>
+        <li>Frozen Era: battle <span class="war-badge">War</span> <span class="clock-note">server time</span></li>
         <li>Demon King <span class="clock-note">one guide</span></li>
       </ul>
     </article>
@@ -117,7 +119,7 @@
       </header>
       <ul>
         <li>Alliance Duel Day 5</li>
-        <li>Frozen Era: war declaration <span class="clock-note">server time</span></li>
+        <li>Frozen Era: war declaration <span class="war-badge">War</span> <span class="clock-note">server time</span></li>
         <li>Kingdom War tally <span class="clock-note">server time</span></li>
       </ul>
     </article>
@@ -128,7 +130,7 @@
       </header>
       <ul>
         <li>Alliance Duel Day 6</li>
-        <li>Frozen Era: battle <span class="clock-note">server time</span></li>
+        <li>Frozen Era: battle <span class="war-badge">War</span> <span class="clock-note">server time</span></li>
         <li>Royal City fight <span class="clock" data-clock="server" data-weekday="6" data-hour="12" data-minute="0" data-end-hour="16" data-end-minute="0">12:00–16:00 server time</span></li>
         <li>Demon King <span class="clock-note">one guide</span></li>
       </ul>
@@ -170,6 +172,12 @@
       <p>Guide pages for alliance players. Confirm changing rules in game. The member roster is a 24 December 2026 snapshot, not a live tracker feed. <a href="/members">Members</a></p>
     </div>
   </footer>
-  <script src="/static/js/site.js?v=ned-pages" defer></script>
+  <nav class="bottom-nav" aria-label="Phone">
+    <a href="/today" data-bottom="today">Today</a>
+    <a href="/calendar" data-bottom="calendar">Calendar</a>
+    <a href="/members" data-bottom="members">Members</a>
+    <button class="nav-toggle bottom-more" type="button" aria-expanded="false" aria-controls="site-nav">More</button>
+  </nav>
+  <script src="/static/js/site.js?v=ned-style" defer></script>
 </body>
 </html>
