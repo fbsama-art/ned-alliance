@@ -20,7 +20,7 @@ The server listens on `0.0.0.0:3000` by default. Override the port with `PORT`:
 PORT=8080 cargo run
 ```
 
-The home page and the duel page choose the day from the current UTC date: Monday is Day 1 through Saturday is Day 6, and Sunday is rest. That weekday mapping is still marked to confirm in the notes, and the FAQ says the day may change at 00:00 UTC. The live server renders the day at request time. The static export includes every day table, and the page script selects the current UTC day in the browser.
+The home page and the duel page choose the day from Paris time, with the day changing at 03:00: Monday is Day 1 through Saturday is Day 6, and Sunday is rest. That weekday mapping is still marked to confirm in the notes. The live server renders the day at request time. The static export includes every day table, and the page script selects the current duel day in the browser.
 
 The same Rust templates can be exported as a static site for hosts that serve HTML files:
 
@@ -53,4 +53,4 @@ Guide text is translated or copied from the NED source notes. Numbers are kept e
 
 No API keys belong in this repository. Set `LAP_API_KEY` in the server environment to fill the home totals and the members page from the Last Asylum Tracker. The key stays on the server and is not written into the pages. The members page shows name, rank, Sanctuary, power, kills, and recorded squads, with the tracker hero portraits and levels. It does not show weekly activity, map coordinates, or Alliance Duel scores, because the tracker does not publish duel points. Daily power history needs scheduled storage. Weekly activity stays with R4 and R5 and is not published.
 
-Calendar clocks labeled server time are converted with the player-reported offset UTC−2. The NED notes do not name that offset. The Server Time line in the game settings is the check. Alliance Duel day change stays on 00:00 UTC.
+Calendar clocks labeled server time are converted with the player-reported offset UTC−2. The NED notes do not name that offset. The Server Time line in the game settings is the check. Alliance Duel day change is 03:00 Paris time.

@@ -191,8 +191,51 @@ document.querySelectorAll(".table-wrap").forEach((wrap) => {
   update();
 });
 
+function parisParts(date) {
+  const bag = {};
+  for (const part of new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Paris",
+    weekday: "short",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date)) {
+    bag[part.type] = part.value;
+  }
+  const weekdays = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  return {
+    year: Number(bag.year),
+    month: Number(bag.month),
+    day: Number(bag.day),
+    hour: Number(bag.hour),
+    minute: Number(bag.minute),
+    weekday: weekdays[bag.weekday],
+  };
+}
+
+function parisLocalToUtc(year, month, day, hour, minute) {
+  let utc = Date.UTC(year, month - 1, day, hour, minute);
+  for (let i = 0; i < 4; i += 1) {
+    const parts = parisParts(new Date(utc));
+    const seen = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
+    const wanted = Date.UTC(year, month - 1, day, hour, minute);
+    const delta = wanted - seen;
+    if (delta === 0) break;
+    utc += delta;
+  }
+  return new Date(utc);
+}
+
+function duelWeekday(date = new Date()) {
+  const parts = parisParts(date);
+  return parts.hour < 3 ? (parts.weekday + 6) % 7 : parts.weekday;
+}
+
 function utcDuelDay() {
-  const weekday = new Date().getUTCDay();
+  const weekday = duelWeekday();
   return weekday === 0 ? null : weekday;
 }
 
@@ -266,6 +309,12 @@ function clockParts(date, offsetHours) {
 }
 
 function utcFromClock(clock, weekday, hour, minute, daily) {
+  if (clock === "paris") {
+    const parts = parisParts(new Date());
+    const dayShift = daily || weekday === null ? 0 : (weekday - parts.weekday + 7) % 7;
+    const civil = new Date(Date.UTC(parts.year, parts.month - 1, parts.day + dayShift));
+    return parisLocalToUtc(civil.getUTCFullYear(), civil.getUTCMonth() + 1, civil.getUTCDate(), hour, minute);
+  }
   const offset = clock === "server" ? SERVER_UTC_OFFSET_HOURS : 0;
   const parts = clockParts(new Date(), offset);
   const dayShift = daily || weekday === null ? 0 : (weekday - parts.weekday + 7) % 7;
@@ -301,8 +350,7 @@ document.querySelectorAll("[data-clock]").forEach((node) => {
 
 const calendarWeek = document.querySelector("[data-calendar-week]");
 if (calendarWeek) {
-  const serverNow = new Date(Date.now() + SERVER_UTC_OFFSET_HOURS * 3600000);
-  const today = serverNow.getUTCDay();
+  const today = duelWeekday();
   calendarWeek.querySelectorAll("[data-weekday]").forEach((day) => {
     day.classList.toggle("is-today", Number(day.getAttribute("data-weekday")) === today);
   });
@@ -396,8 +444,12 @@ if (countdown) {
   const circumference = 326.73;
   const tick = () => {
     const now = new Date();
-    let next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 2);
-    if (now.getTime() >= next) next += 86400000;
+    const parts = parisParts(now);
+    let next = parisLocalToUtc(parts.year, parts.month, parts.day, 3, 0).getTime();
+    if (now.getTime() >= next) {
+      const tomorrow = parisParts(new Date(next + 26 * 3600000));
+      next = parisLocalToUtc(tomorrow.year, tomorrow.month, tomorrow.day, 3, 0).getTime();
+    }
     const remaining = Math.max(0, next - now.getTime());
     const hours = Math.floor(remaining / 3600000);
     const minutes = Math.floor((remaining % 3600000) / 60000);

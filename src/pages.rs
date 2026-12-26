@@ -8,7 +8,7 @@ use axum::{
     http::StatusCode,
     response::{Html, IntoResponse, Redirect, Response},
 };
-use chrono::{Datelike, Utc, Weekday};
+use chrono::{DateTime, Datelike, FixedOffset, TimeZone, Timelike, Utc, Weekday};
 
 #[derive(Clone, Copy)]
 pub struct NavItem {
@@ -220,8 +220,33 @@ fn today_brief() -> TodayBrief {
     }
 }
 
-fn today_duel_number() -> Option<u8> {
-    match Utc::now().weekday() {
+fn last_sunday(year: i32, month: u32) -> u32 {
+    let last_day = if month == 2 { 28 } else { 31 };
+    let date = chrono::NaiveDate::from_ymd_opt(year, month, last_day).expect("valid month end");
+    last_day - date.weekday().num_days_from_sunday()
+}
+
+fn paris_offset(utc: DateTime<Utc>) -> FixedOffset {
+    let year = utc.year();
+    let start = Utc
+        .with_ymd_and_hms(year, 3, last_sunday(year, 3), 1, 0, 0)
+        .single()
+        .expect("DST start");
+    let end = Utc
+        .with_ymd_and_hms(year, 10, last_sunday(year, 10), 1, 0, 0)
+        .single()
+        .expect("DST end");
+    let hours = if utc >= start && utc < end { 2 } else { 1 };
+    FixedOffset::east_opt(hours * 3600).expect("Paris offset")
+}
+
+fn duel_number_at(utc: DateTime<Utc>) -> Option<u8> {
+    let paris = utc.with_timezone(&paris_offset(utc));
+    let mut date = paris.date_naive();
+    if paris.hour() < 3 {
+        date = date.pred_opt().expect("previous duel day");
+    }
+    match date.weekday() {
         Weekday::Mon => Some(1),
         Weekday::Tue => Some(2),
         Weekday::Wed => Some(3),
@@ -230,6 +255,10 @@ fn today_duel_number() -> Option<u8> {
         Weekday::Sat => Some(6),
         Weekday::Sun => None,
     }
+}
+
+fn today_duel_number() -> Option<u8> {
+    duel_number_at(Utc::now())
 }
 
 #[derive(Template)]
@@ -988,7 +1017,7 @@ const FAQ: &[FaqGroup] = &[
         items: &[
             FaqItem {
                 question: "What time does the day change?",
-                answer: "00:00 UTC according to a player wiki (check the in-game timer). The AvA notes also mark the weekday mapping as still to be confirmed.",
+                answer: "03:00 Paris time. The weekday mapping is still to be confirmed.",
                 unfinished: false,
             },
             FaqItem {
@@ -1203,4 +1232,23 @@ fn copy_dir(from: &Path, to: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod duel_day_tests {
+    use super::duel_number_at;
+    use chrono::{TimeZone, Utc};
+
+    #[test]
+    fn duel_day_changes_at_three_paris() {
+        let before = Utc.with_ymd_and_hms(2026, 12, 26, 1, 59, 0).single().unwrap();
+        let after = Utc.with_ymd_and_hms(2026, 12, 26, 2, 0, 0).single().unwrap();
+        assert_eq!(duel_number_at(before), Some(5));
+        assert_eq!(duel_number_at(after), Some(6));
+
+        let monday_before = Utc.with_ymd_and_hms(2026, 12, 28, 1, 59, 0).single().unwrap();
+        let monday_after = Utc.with_ymd_and_hms(2026, 12, 28, 2, 0, 0).single().unwrap();
+        assert_eq!(duel_number_at(monday_before), None);
+        assert_eq!(duel_number_at(monday_after), Some(1));
+    }
 }
