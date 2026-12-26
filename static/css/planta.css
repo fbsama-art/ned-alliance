@@ -805,6 +805,13 @@ select:focus {
   padding: 16px 16px 16px 18px;
 }
 
+.code-value {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .code-value code {
   display: inline-flex;
   padding: 6px 10px;
@@ -814,6 +821,19 @@ select:focus {
   color: #fff;
   font-size: 1.05rem;
   letter-spacing: 0.06em;
+}
+
+.code-new {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f6f6f4;
+  color: #111;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .code-card .btn {

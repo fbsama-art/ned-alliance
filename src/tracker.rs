@@ -76,6 +76,7 @@ pub struct MemberView {
 pub struct GiftCodeView {
     pub code: String,
     pub note: String,
+    pub is_new: bool,
 }
 
 #[derive(Clone)]
@@ -281,6 +282,7 @@ fn gift(code: &str, note: &str) -> GiftCodeView {
     GiftCodeView {
         code: code.to_string(),
         note: note.to_string(),
+        is_new: false,
     }
 }
 
@@ -323,14 +325,11 @@ fn parse_gift_page(html: &str) -> Result<GiftList, String> {
         else {
             continue;
         };
-        let note = if block.contains("gc-new") {
-            "Marked new on the tracker list. The tracker lists it as working."
-        } else {
-            "Listed as working by Last Asylum Tracker."
-        };
+        let is_new = block.contains("gc-new");
         codes.push(GiftCodeView {
             code: code.to_string(),
-            note: note.to_string(),
+            note: "Listed as working by Last Asylum Tracker.".to_string(),
+            is_new,
         });
     }
 
