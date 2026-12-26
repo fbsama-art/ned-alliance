@@ -377,7 +377,49 @@ body { padding-top: var(--header-space, var(--header)); }
 }
 
 .home-ranks {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   margin-bottom: 28px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 28px;
+  background-color: #141210;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(8, 7, 6, 0.7) 0%,
+      rgba(8, 7, 6, 0.52) 18%,
+      rgba(10, 8, 7, 0.58) 36%,
+      rgba(16, 14, 12, 0.9) 64%,
+      #141210 82%,
+      #141210 100%
+    ),
+    url("/static/art/duel-heroes.jpg?v=heroes1");
+  background-repeat: no-repeat;
+  background-position: center top, center top;
+  background-size: 100% 100%, 100% auto;
+  background-clip: padding-box;
+}
+
+.home-ranks .section-head p {
+  color: #f3eee8;
+}
+
+.home-ranks .section-head h2,
+.home-ranks .section-head p,
+.home-ranks .rank-card h3,
+.home-ranks .rank-note,
+.home-ranks .rank-empty,
+.home-ranks .rank-name,
+.home-ranks .rank-score,
+.home-ranks .rank-place {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.55);
+}
+
+.home-ranks .rank-card {
+  background: rgba(14, 12, 10, 0.78);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .rank-switch {
@@ -648,6 +690,10 @@ body { padding-top: var(--header-space, var(--header)); }
 }
 
 @media (max-width: 640px) {
+  .home-ranks {
+    padding: 14px 10px 12px;
+    border-radius: 22px;
+  }
   .rank-card {
     padding-left: 12px;
     padding-right: 12px;
