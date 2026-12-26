@@ -682,6 +682,23 @@ body { padding-top: var(--header-space, var(--header)); }
   display: none;
 }
 
+.admin-rank-paste {
+  display: grid;
+  gap: 6px;
+}
+
+.admin-rank-paste textarea {
+  width: 100%;
+  min-height: 8rem;
+  border: 1px solid var(--hairline);
+  background: #1c1c1c;
+  color: #f6f6f4;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  resize: vertical;
+}
+
 .participation-table {
   width: 100%;
   border-collapse: collapse;
