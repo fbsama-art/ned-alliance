@@ -38,10 +38,10 @@ body {
 
 .site-header.is-scrolled {
   border-bottom-color: var(--hairline);
-  background: #161c22;
 }
 
-body:has(.hero) .site-header:not(.is-scrolled) {
+body:has(.hero) .site-header,
+body:has(.hero) .site-header.is-scrolled {
   background:
     radial-gradient(760px 280px at 12% 0%, rgba(196, 112, 62, 0.34), transparent 62%),
     radial-gradient(680px 240px at 88% 100%, rgba(92, 64, 48, 0.22), transparent 64%),
@@ -55,43 +55,6 @@ body:has(.hero) .site-header:not(.is-scrolled) {
   left: 0;
   width: 100%;
   overflow-anchor: none;
-  isolation: isolate;
-}
-
-.site-header::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 240px 170px at 50% 40%, rgba(158, 184, 210, 0.34), transparent 72%),
-    linear-gradient(108deg, transparent 0 36%, rgba(213, 226, 238, 0.16) 48%, transparent 60%);
-  background-repeat: no-repeat;
-  background-size: 100% 100%, 240% 100%;
-  animation: header-sheen 10s ease-in-out infinite;
-}
-
-body:has(.hero) .site-header:not(.is-scrolled)::after {
-  background:
-    radial-gradient(ellipse 260px 190px at 50% 40%, rgba(232, 168, 104, 0.46), transparent 72%),
-    linear-gradient(108deg, transparent 0 36%, rgba(255, 214, 170, 0.18) 48%, transparent 60%);
-  background-repeat: no-repeat;
-  background-size: 100% 100%, 240% 100%;
-}
-
-.site-header.is-compact::after {
-  opacity: 0.45;
-}
-
-.header-inner {
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes header-sheen {
-  0%, 100% { background-position: center, 0% 0; }
-  50% { background-position: center, 100% 0; }
 }
 
 body { padding-top: var(--header-space, var(--header)); }
@@ -1219,25 +1182,9 @@ select:focus {
     backdrop-filter: none;
   }
 
-  body:has(.hero) .site-header:not(.is-scrolled) {
+  body:has(.hero) .site-header,
+  body:has(.hero) .site-header.is-scrolled {
     background: #241910;
-  }
-
-  .site-header::after,
-  body:has(.hero) .site-header:not(.is-scrolled)::after {
-    background:
-      radial-gradient(ellipse 150px 120px at 78px 50%, rgba(158, 184, 210, 0.32), transparent 74%),
-      linear-gradient(108deg, transparent 0 36%, rgba(213, 226, 238, 0.14) 48%, transparent 60%);
-    background-repeat: no-repeat;
-    background-size: 100% 100%, 240% 100%;
-  }
-
-  body:has(.hero) .site-header:not(.is-scrolled)::after {
-    background:
-      radial-gradient(ellipse 150px 120px at 78px 50%, rgba(232, 168, 104, 0.42), transparent 74%),
-      linear-gradient(108deg, transparent 0 36%, rgba(255, 214, 170, 0.16) 48%, transparent 60%);
-    background-repeat: no-repeat;
-    background-size: 100% 100%, 240% 100%;
   }
 
   .site-nav {
@@ -1247,7 +1194,7 @@ select:focus {
     box-shadow: none;
   }
 
-  body:has(.hero) .site-header:not(.is-scrolled) .site-nav {
+  body:has(.hero) .site-nav {
     background: #241910;
   }
 
@@ -1447,9 +1394,5 @@ select:focus {
   .card-grid .guide-card,
   .site-nav a {
     transition: none;
-  }
-
-  .site-header::after {
-    animation: none;
   }
 }
