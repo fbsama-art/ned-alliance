@@ -16,5 +16,11 @@
     { "source": "/sanctuary", "destination": "/sanctuary/index.html" },
     { "source": "/faq", "destination": "/faq/index.html" },
     { "source": "/admin", "destination": "/api/admin" }
-  ]
+  ],
+  "crons": [
+    { "path": "/api/tracker-refresh", "schedule": "0 * * * *" }
+  ],
+  "functions": {
+    "api/tracker-refresh.js": { "maxDuration": 60 }
+  }
 }
