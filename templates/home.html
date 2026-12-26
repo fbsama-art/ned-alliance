@@ -27,7 +27,9 @@
         <dd>{{ alliance.members }}</dd>
       </div>
     </dl>
+    {% if alliance.note != "" -%}
     <p class="caveat">{{ alliance.note }}</p>
+    {% endif -%}
     <div class="hero-actions">
       <a class="btn primary" href="#today-duel">Today’s duel tasks</a>
       <a class="btn" href="#today-duel">Scroll down ↓</a>
