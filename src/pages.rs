@@ -1304,6 +1304,7 @@ mod members_page_tests {
                     avatar: "/static/faces/alpha.png".to_string(),
                     frame: String::new(),
                     initial: "A".to_string(),
+                    profile_missing: false,
                     squads: vec![crate::tracker::SquadView {
                         number: "1".to_string(),
                         label: "Squad 1".to_string(),
@@ -1350,6 +1351,7 @@ mod members_page_tests {
                     frame: String::new(),
                     initial: "B".to_string(),
                     squads: Vec::new(),
+                    profile_missing: true,
                     has_top_hero: false,
                     top_hero: crate::tracker::TopHeroView {
                         hero: crate::tracker::HeroView {
@@ -1386,7 +1388,7 @@ mod members_page_tests {
         assert!(html.contains("/static/faces/alpha.png"));
         assert!(html.contains("member-avatar is-letter"));
         assert!(html.contains(">B</span>"));
-        assert!(html.contains("No squad recording is stored for this player."));
+        assert!(html.contains("Player profile is missing. Power, sanctuary, kills, and squads are not shown from the alliance card."));
         assert!(!html.contains("Find a member"));
     }
 

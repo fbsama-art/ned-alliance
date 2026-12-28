@@ -699,7 +699,11 @@ function memberFaceMarkup(row) {
   return face.outerHTML;
 }
 
-function memberSquadMarkup(squads) {
+function memberSquadMarkup(row) {
+  if (row && row.profileMissing) {
+    return `<p class="member-missing">Player profile is missing. Power, sanctuary, kills, and squads are not shown from the alliance card.</p>`;
+  }
+  const squads = row && row.squads;
   if (!Array.isArray(squads) || !squads.length) {
     return `<p class="member-nosquad">No squad recording is stored for this player.</p>`;
   }
@@ -738,16 +742,18 @@ function renderMembers(page, roster) {
   const note = page.querySelector("[data-members-note]");
   if (!list) return;
   if (lede) {
-    lede.textContent = `${roster.rows.length} players from the saved tracker copy. Each row shows the in-game image, power, kills, and squads.`;
+    lede.textContent = `${roster.rows.length} players from the saved tracker copy. Each row shows the in-game image, and power, sanctuary, kills, and squads from the player profile.`;
   }
   if (note && roster.note) note.textContent = roster.note;
   list.replaceChildren();
   roster.rows.forEach((row) => {
     const article = document.createElement("article");
     article.className = "member-row";
-    article.innerHTML = `<header class="member-head">${memberFaceMarkup(row)}<span class="member-id"><strong class="member-name"></strong><span class="member-meta"></span></span><span class="member-stat"><small>Power</small><b></b></span><span class="member-stat"><small>Kills</small><b></b></span></header>${memberSquadMarkup(row.squads)}`;
+    article.innerHTML = `<header class="member-head">${memberFaceMarkup(row)}<span class="member-id"><strong class="member-name"></strong><span class="member-meta"></span></span><span class="member-stat"><small>Power</small><b></b></span><span class="member-stat"><small>Kills</small><b></b></span></header>${memberSquadMarkup(row)}`;
     article.querySelector(".member-name").textContent = row.name || "";
-    article.querySelector(".member-meta").textContent = `${row.rank || "—"} · Sanctuary ${row.sanctuary || "—"}`;
+    article.querySelector(".member-meta").textContent = row.profileMissing
+      ? `${row.rank || "—"} · Profile missing`
+      : `${row.rank || "—"} · Sanctuary ${row.sanctuary || "—"}`;
     const stats = article.querySelectorAll(".member-stat b");
     if (stats[0]) stats[0].textContent = row.power || "—";
     if (stats[1]) stats[1].textContent = row.kills || "—";

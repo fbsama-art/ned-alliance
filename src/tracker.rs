@@ -84,6 +84,8 @@ pub struct MemberView {
     pub frame: String,
     pub initial: String,
     pub squads: Vec<SquadView>,
+    #[serde(default)]
+    pub profile_missing: bool,
     pub has_top_hero: bool,
     pub top_hero: TopHeroView,
     pub search: String,
@@ -142,15 +144,14 @@ struct MemberResponse {
     name: Option<String>,
     nick_name: Option<String>,
     rank_label: Option<String>,
-    lv: Option<u64>,
-    power: Option<u64>,
-    kills: Option<u64>,
     avatar_url: Option<String>,
     frame_url: Option<String>,
 }
 
 #[derive(Deserialize)]
 struct PlayerResponse {
+    lv: Option<u64>,
+    power: Option<u64>,
     kills: Option<u64>,
     squads: Option<Vec<SquadResponse>>,
 }
@@ -513,14 +514,13 @@ fn load_roster(previous: Option<&Roster>) -> Result<(Roster, Vec<FaceView>), Str
             .rank_label
             .filter(|value| !value.is_empty())
             .unwrap_or_else(|| "—".to_string());
-        let sanctuary = member
-            .lv
-            .map(|value| value.to_string())
-            .unwrap_or_else(|| "—".to_string());
-        let power_value = member.power;
-        let mut kills = member.kills;
+        // Power, sanctuary, kills, and squads come only from the player profile.
+        let mut sanctuary = "—".to_string();
+        let mut power_value = None;
+        let mut kills = None;
         let mut squads = Vec::new();
         let mut top_hero_view = empty_top_hero();
+        let mut profile_missing = true;
         let previous_row = previous.and_then(|roster| {
             roster.rows.iter().find(|row| row.name.eq_ignore_ascii_case(&name))
         });
@@ -528,9 +528,12 @@ fn load_roster(previous: Option<&Roster>) -> Result<(Roster, Vec<FaceView>), Str
         if let Some(uid) = member.uid {
             match get_json::<PlayerResponse>(&client, &mut rejected, &format!("/v1/players/{uid}")) {
                 Ok(player) => {
-                    if player.kills.is_some() {
-                        kills = player.kills;
+                    profile_missing = false;
+                    if let Some(level) = player.lv {
+                        sanctuary = level.to_string();
                     }
+                    power_value = player.power;
+                    kills = player.kills;
                     let mut recorded = player.squads.unwrap_or_default();
                     recorded.sort_by_key(|squad| squad.squad.unwrap_or(0));
                     let top = top_hero(&recorded);
@@ -540,18 +543,6 @@ fn load_roster(previous: Option<&Roster>) -> Result<(Roster, Vec<FaceView>), Str
                 // Without a usable key the reading cannot be completed, so the last one stays.
                 Err(err) if next_key(&rejected).is_none() => return Err(err),
                 Err(err) => tracing::warn!("tracker profile {uid} unavailable: {err}"),
-            }
-        }
-
-        if squads.is_empty() {
-            if let Some(previous_row) = previous_row {
-                if kills.is_none() && previous_row.kills != "—" {
-                    kills = Some(parse_number(&previous_row.kills));
-                }
-                squads = previous_row.squads.clone();
-                if previous_row.has_top_hero {
-                    top_hero_view = Some(previous_row.top_hero.clone());
-                }
             }
         }
 
@@ -601,6 +592,7 @@ fn load_roster(previous: Option<&Roster>) -> Result<(Roster, Vec<FaceView>), Str
             avatar,
             frame,
             initial,
+            profile_missing,
             has_top_hero: top_hero_view.is_some(),
             top_hero: top_hero_view.unwrap_or_else(empty_top_hero_view),
             squads,
@@ -627,12 +619,7 @@ fn load_roster(previous: Option<&Roster>) -> Result<(Roster, Vec<FaceView>), Str
         alliance.member_count.unwrap_or(rows.len() as u64),
         alliance.capacity.unwrap_or(100)
     );
-    let note = match alliance.updated_at.and_then(format_utc) {
-        Some(when) => format!(
-            "Tracker copy of the alliance card, updated {when}. This is the stored reading, not a live lookup. Squad lines come from each player profile and can be older."
-        ),
-        None => "Tracker copy of the alliance card. This is the stored reading, not a live lookup.".to_string(),
-    };
+    let note = profile_note(alliance.updated_at.and_then(format_utc).as_deref());
 
     Ok((
         apply_displayed_power(Roster {
@@ -647,6 +634,15 @@ fn load_roster(previous: Option<&Roster>) -> Result<(Roster, Vec<FaceView>), Str
         }),
         faces,
     ))
+}
+
+fn profile_note(updated: Option<&str>) -> String {
+    let when = updated
+        .map(|value| format!(" The alliance card was updated {value}."))
+        .unwrap_or_default();
+    format!(
+        "Member names and ranks come from the alliance card.{when} Power, sanctuary, kills, and squads come from each player profile. A free key still receives the tracker's stored copy. A Pro key is required for a live lookup. This page shows that saved copy, not a live lookup."
+    )
 }
 
 fn member_power_value(value: &str) -> Option<u64> {
@@ -1346,6 +1342,7 @@ mod roster_cache_tests {
             members: Vec<(&'static str, Option<u64>)>,
         },
         QuotaExceeded,
+        ProfileGap,
     }
 
     fn spawn_mock() -> MockTracker {
@@ -1423,12 +1420,38 @@ mod roster_cache_tests {
                             ),
                         )
                     }
-                    MockMode::Roster { power, .. } | MockMode::Members { card_power: power, .. } => (
+                    MockMode::Roster { power, .. } => (
                         "200 OK",
                         format!(
-                            "{{\"kills\":9,\"squads\":[{{\"squad\":1,\"power\":{power},\"soldiers\":10,\"soldier_load\":20,\"heroes\":[{{\"id\":10007,\"name\":\"Hero\",\"lv\":40,\"star\":5,\"q\":5}}]}}]}}"
+                            "{{\"lv\":27,\"power\":{power},\"kills\":9,\"squads\":[{{\"squad\":1,\"power\":{power},\"soldiers\":10,\"soldier_load\":20,\"heroes\":[{{\"id\":10007,\"name\":\"Hero\",\"lv\":40,\"star\":5,\"q\":5}}]}}]}}"
                         ),
                     ),
+                    MockMode::ProfileGap if path.starts_with("/v1/alliances/") => (
+                        "200 OK",
+                        "{\"leader_name\":\"Alpha\",\"power\":9999,\"member_count\":1,\"capacity\":100,\"updated_at\":1798072350,\"members\":[{\"uid\":11,\"name\":\"Alpha\",\"rank_label\":\"R5\",\"lv\":27,\"power\":1000,\"kills\":9,\"avatar_url\":\"https://lastasylumtracker.com/static/a.png\",\"frame_url\":\"https://lastasylumtracker.com/static/f.png\"}]}".to_string(),
+                    ),
+                    MockMode::ProfileGap => (
+                        "200 OK",
+                        "{\"lv\":30,\"power\":97800000,\"kills\":2276033,\"squads\":[{\"squad\":1,\"power\":16500000,\"soldiers\":10,\"soldier_load\":20,\"heroes\":[{\"id\":10007,\"name\":\"Hero\",\"lv\":40,\"star\":5,\"q\":5}]}]}".to_string(),
+                    ),
+                    MockMode::Members { members, .. } => {
+                        let uid = path
+                            .rsplit('/')
+                            .next()
+                            .and_then(|value| value.parse::<usize>().ok())
+                            .unwrap_or(0);
+                        let power = members.get(uid.saturating_sub(1)).and_then(|(_, power)| *power);
+                        let power_json = match power {
+                            Some(value) => value.to_string(),
+                            None => "null".to_string(),
+                        };
+                        (
+                            "200 OK",
+                            format!(
+                                "{{\"lv\":27,\"power\":{power_json},\"kills\":9,\"squads\":[{{\"squad\":1,\"power\":10,\"soldiers\":10,\"soldier_load\":20,\"heroes\":[{{\"id\":10007,\"name\":\"Hero\",\"lv\":40,\"star\":5,\"q\":5}}]}}]}}"
+                            ),
+                        )
+                    }
                 };
                 let remaining = if status.starts_with("429") { 0 } else { 800 };
                 let response = format!(
@@ -1461,7 +1484,7 @@ mod roster_cache_tests {
         assert!(first.rows[0].avatar.contains("tracker-image"));
         assert_eq!(alliance_card().power, "1,000");
         assert!(alliance_card().note.is_empty());
-        assert!(first.note.contains("stored reading"));
+        assert!(first.note.contains("A free key still receives the tracker's stored copy"));
         assert_eq!(faces().len(), 1);
         assert!(dir.join("roster-cache.json").is_file());
         let calls_after_success = mock.calls.load(Ordering::SeqCst);
@@ -1602,6 +1625,26 @@ mod roster_cache_tests {
             "—"
         );
         assert!(missing.note.contains("Missing power for Bravo was left out of the alliance total"));
+
+        clear_test_state(&dir);
+    }
+
+    #[test]
+    fn profile_power_and_sanctuary_replace_alliance_card_values() {
+        let _serial = SERIAL.lock().unwrap_or_else(|err| err.into_inner());
+        let mock = spawn_mock();
+        let dir = use_test_state("profile-gap", &mock, &[("LAP_API_KEY", "test-key")]);
+        *mock.mode.lock().unwrap() = MockMode::ProfileGap;
+
+        let roster = roster();
+        assert_eq!(roster.rows[0].sanctuary, "30");
+        assert_eq!(roster.rows[0].power, "97,800,000");
+        assert_eq!(roster.rows[0].kills, "2,276,033");
+        assert!(!roster.rows[0].profile_missing);
+        assert_eq!(roster.power, "97,800,000");
+        assert_eq!(roster.card_power, "9,999");
+        assert!(roster.note.contains("free key still receives the tracker's stored copy"));
+        assert!(roster.note.contains("Pro key is required for a live lookup"));
 
         clear_test_state(&dir);
     }

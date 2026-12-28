@@ -21,6 +21,10 @@ let alliance = {
     { uid: 2, name: "Bravo", rank_label: "R4", lv: 26, power: 2500, active: 700 },
   ],
 };
+let profiles = {
+  1: { lv: 27, power: 1000, kills: 9, squads: [{ squad: 1, power: 10, heroes: [{ id: 1, name: "Hero" }] }] },
+  2: { lv: 26, power: 2500, kills: 9, squads: [{ squad: 1, power: 10, heroes: [{ id: 1, name: "Hero" }] }] },
+};
 let server;
 let sql;
 let refreshTrackerSnapshot;
@@ -37,7 +41,9 @@ before(async () => {
       response.end(JSON.stringify(body));
     };
     if (request.url === "/v1/alliances/315/NED") return send(200, alliance);
-    return send(200, { kills: 9, squads: [{ squad: 1, power: 10, heroes: [{ id: 1, name: "Hero" }] }] });
+    const uid = Number(String(request.url).slice("/v1/players/".length));
+    if (profiles[uid] === "missing") return send(404, { detail: "not_found" });
+    return send(200, profiles[uid] || { kills: 9, squads: [] });
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   process.env.LAP_API_BASE = `http://127.0.0.1:${server.address().port}`;
@@ -60,6 +66,10 @@ beforeEach(async () => {
       { uid: 1, name: "Alpha", rank_label: "R5", lv: 27, power: 1000, active: 700 },
       { uid: 2, name: "Bravo", rank_label: "R4", lv: 26, power: 2500, active: 700 },
     ],
+  };
+  profiles = {
+    1: { lv: 27, power: 1000, kills: 9, squads: [{ squad: 1, power: 10, heroes: [{ id: 1, name: "Hero" }] }] },
+    2: { lv: 26, power: 2500, kills: 9, squads: [{ squad: 1, power: 10, heroes: [{ id: 1, name: "Hero" }] }] },
   };
   await sql("delete from tracker_snapshot");
 });
@@ -99,6 +109,10 @@ test("a roster change updates the summed alliance power", async () => {
       { uid: 3, name: "Charlie", rank_label: "R1", lv: 20, power: 400, active: 100 },
     ],
   };
+  profiles = {
+    1: { lv: 27, power: 1000, kills: 9, squads: [{ squad: 1, power: 10, heroes: [{ id: 1, name: "Hero" }] }] },
+    3: { lv: 20, power: 400, kills: 4, squads: [{ squad: 1, power: 10, heroes: [{ id: 1, name: "Hero" }] }] },
+  };
   assert.equal((await refreshTrackerSnapshot({ force: true })).reason, "ok");
   const roster = await publicRoster();
   assert.equal(roster.leader, "Charlie");
@@ -110,8 +124,9 @@ test("a roster change updates the summed alliance power", async () => {
 test("a missing member power is left out of the sum and named", async () => {
   alliance.members = [
     { uid: 1, name: "Alpha", rank_label: "R5", lv: 27, power: 1000, active: 700 },
-    { uid: 2, name: "Bravo", rank_label: "R4", lv: 26, active: 700 },
+    { uid: 2, name: "Bravo", rank_label: "R4", lv: 26, power: 2500, active: 700 },
   ];
+  profiles[2] = { lv: 26, kills: 8, squads: [] };
   assert.equal((await refreshTrackerSnapshot()).reason, "ok");
   const roster = await publicRoster();
   assert.equal(roster.power, "1,000");
@@ -139,6 +154,43 @@ test("an old saved snapshot still serves the member sum", async () => {
   const roster = await publicRoster();
   assert.equal(roster.power, "3,500");
   assert.equal(roster.card_power, "3,912,088,517");
+});
+
+test("profile power and sanctuary replace the alliance-card values", async () => {
+  profiles = {
+    1: { lv: 30, power: 97800000, kills: 2276033, squads: [{ squad: 1, power: 16500000, heroes: [{ id: 1, name: "Hero" }] }] },
+    2: { lv: 21, power: 4000, kills: 12, squads: [{ squad: 1, power: 10, heroes: [{ id: 1, name: "Hero" }] }] },
+  };
+  assert.equal((await refreshTrackerSnapshot()).reason, "ok");
+  const roster = await publicRoster();
+  const alpha = roster.rows.find((row) => row.name === "Alpha");
+  const bravo = roster.rows.find((row) => row.name === "Bravo");
+  assert.equal(alpha.sanctuary, "30");
+  assert.equal(alpha.power, "97,800,000");
+  assert.equal(alpha.kills, "2,276,033");
+  assert.equal(alpha.profileMissing, false);
+  assert.equal(bravo.sanctuary, "21");
+  assert.equal(bravo.power, "4,000");
+  assert.notEqual(alpha.power, "1,000");
+  assert.notEqual(alpha.sanctuary, "27");
+  assert.equal(roster.power, "97,804,000");
+  assert.equal(roster.card_power, "9,999");
+  assert.match(roster.note, /free key still receives the tracker's stored copy/);
+  assert.match(roster.note, /Pro key is required for a live lookup/);
+});
+
+test("a missing player profile does not fall back to alliance-card power or sanctuary", async () => {
+  profiles[2] = "missing";
+  assert.equal((await refreshTrackerSnapshot()).reason, "ok");
+  const roster = await publicRoster();
+  const bravo = roster.rows.find((row) => row.name === "Bravo");
+  assert.equal(bravo.profileMissing, true);
+  assert.equal(bravo.power, "—");
+  assert.equal(bravo.sanctuary, "—");
+  assert.equal(bravo.kills, "—");
+  assert.deepEqual(bravo.squads, []);
+  assert.equal(roster.power, "1,000");
+  assert.deepEqual(roster.missing_power, ["Bravo"]);
 });
 
 test("sumMemberPowers does not add a missing power as zero", () => {
