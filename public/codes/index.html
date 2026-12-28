@@ -2,6 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+(function () {
+  var key = "ned-site-mode";
+  var mode = "beginner";
+  try {
+    if (localStorage.getItem(key) === "advanced") mode = "advanced";
+  } catch (err) {}
+  document.documentElement.setAttribute("data-site-mode", mode);
+  if (mode !== "advanced") {
+    var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
+    if (path !== "/" && path !== "/index.html") location.replace("/");
+  }
+})();
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="NED (Noble Elite Destroyers), Last Plague Asylum server 315. Daily Alliance Duel help and era guides.">
   <meta property="og:title" content="NED Alliance">
@@ -15,9 +29,9 @@
   <link rel="apple-touch-icon" href="/static/ned-logo.png?v=ring6">
   <link rel="preload" href="/static/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/static/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/static/css/site.css?v=squad-cards6">
-  <link rel="stylesheet" href="/static/css/joey.css?v=duel-rank2">
-  <link rel="stylesheet" href="/static/css/planta.css?v=admin-fold1">
+  <link rel="stylesheet" href="/static/css/site.css?v=modes1">
+  <link rel="stylesheet" href="/static/css/joey.css?v=modes1">
+  <link rel="stylesheet" href="/static/css/planta.css?v=modes1">
   
 </head>
 <body>
@@ -368,8 +382,21 @@
       <a class="brand" href="/" aria-label="Noble Elite Destroyers">
         <img class="brand-mark" src="/static/ned-logo.png?v=ring6" alt="" width="156" height="156">
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true"></span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <div class="mode-switch-logo">
+        
+        <div class="mode-switch">
+  <span class="mode-switch-kicker" id="mode-logo-label">Mode</span>
+  <button class="mode-toggle" type="button" role="switch" aria-checked="false" aria-labelledby="mode-logo-label" data-mode-toggle>
+    <span class="mode-toggle-track" aria-hidden="true">
+      <span class="mode-toggle-name">Beginner</span>
+      <span class="mode-toggle-name">Advanced</span>
+      <span class="mode-toggle-thumb"></span>
+    </span>
+  </button>
+</div>
+      </div>
+      <button class="nav-toggle advanced-only" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true"></span></button>
+      <nav id="site-nav" class="site-nav advanced-only" aria-label="Primary">
         
           <a href="/" >Home</a>
         
@@ -388,6 +415,19 @@
           <a href="/faq" >FAQ</a>
         
       </nav>
+      <div class="mode-switch-menu">
+        
+        <div class="mode-switch">
+  <span class="mode-switch-kicker" id="mode-menu-label">Mode</span>
+  <button class="mode-toggle" type="button" role="switch" aria-checked="false" aria-labelledby="mode-menu-label" data-mode-toggle>
+    <span class="mode-toggle-track" aria-hidden="true">
+      <span class="mode-toggle-name">Beginner</span>
+      <span class="mode-toggle-name">Advanced</span>
+      <span class="mode-toggle-thumb"></span>
+    </span>
+  </button>
+</div>
+      </div>
     </div>
   </header>
   <main id="content" class="wrap">
@@ -396,7 +436,7 @@
   <header class="page-hero">
     <p class="eyebrow">Gift codes</p>
     <h1>Working codes</h1>
-    <p class="lede">Working codes from the Last Asylum Tracker, checked 26 December 2026, 17:35 UTC. The tracker rechecks codes in game about every 6 hours. Rewards are not listed on that page. Test each code in game.</p>
+    <p class="lede">Working codes from the Last Asylum Tracker, checked 28 December 2026, 17:55 UTC. The tracker rechecks codes in game about every 6 hours. Rewards are not listed on that page. Test each code in game.</p>
   </header>
 
   <ul class="code-list">
@@ -415,14 +455,6 @@
         <p class="code-note">Listed as working by Last Asylum Tracker.</p>
       </div>
       <button class="btn" type="button" data-copy="2wpE">Copy</button>
-    </li>
-    
-    <li class="code-card">
-      <div>
-        <p class="code-value"><code>LA2026NEW</code></p>
-        <p class="code-note">Listed as working by Last Asylum Tracker.</p>
-      </div>
-      <button class="btn" type="button" data-copy="LA2026NEW">Copy</button>
     </li>
     
     <li class="code-card">
@@ -545,9 +577,10 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p class="footer-brand"><strong>NED</strong> · Noble Elite Destroyers · Server 315</p>
-      <p>Guide pages for alliance players. <a href="/members">Members</a></p>
+      <p class="advanced-only">Guide pages for alliance players. <a href="/members">Members</a></p>
+      <p class="beginner-only">Beginner view. Slide the mode switch to Advanced for the full guides.</p>
     </div>
   </footer>
-  <script src="/static/js/site.js?v=squad-cards6" defer></script>
+  <script src="/static/js/site.js?v=modes1" defer></script>
 </body>
 </html>
