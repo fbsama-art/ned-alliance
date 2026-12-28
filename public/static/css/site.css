@@ -1298,38 +1298,6 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   outline-color: #fff;
 }
 
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 18px 0 10px;
-}
-
-.stat-grid div {
-  padding: 12px 14px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-top: 2px solid var(--gold);
-}
-
-.stat-grid dt {
-  margin: 0 0 4px;
-  color: var(--gold);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.stat-grid dd {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 1.05rem;
-  color: var(--gold-bright);
-}
-
-.hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
 .calendar-now {
   margin: 0 0 16px;
   color: var(--gold-strong);
@@ -1468,9 +1436,7 @@ code {
   }
 
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .calendar-week,
-  .stat-grid,
-  .hero-stats { grid-template-columns: 1fr; }
+  .calendar-week { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 900px) {
@@ -1691,7 +1657,6 @@ code {
 .note-panel,
 .calendar-day,
 .code-card,
-.stat-grid div,
 .sanctuary-step,
 .faq-item,
 .day-block {
@@ -1704,8 +1669,7 @@ code {
 .guide-card,
 .today-card,
 .calendar-day,
-.code-card,
-.stat-grid div {
+.code-card {
   border-top: 1px solid var(--line);
 }
 
@@ -1723,7 +1687,6 @@ code {
 .num,
 .duel-score,
 .duel-score span,
-.stat-grid dd,
 .duel-level-grid strong,
 .combat-table td.num,
 .duel-task-table td.num {

@@ -255,45 +255,6 @@ body { padding-top: var(--header-space, var(--header)); }
   stroke-width: 1.5;
 }
 
-.hero-stats {
-  gap: 0;
-  margin-top: 26px;
-  padding-top: 18px;
-  border-top: 1px solid var(--hairline);
-}
-
-.hero-stats div {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 4px;
-  padding: 4px 18px 4px 0;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.hero-stats div + div {
-  padding-left: 18px;
-  border-left: 1px solid var(--hairline);
-}
-
-.hero-stats dt {
-  color: #9d9d98;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-
-.hero-stats dd {
-  color: #fff;
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-
 .caveat {
   color: #c6c6c1;
   border-left-color: rgba(255, 255, 255, 0.28);
@@ -332,7 +293,6 @@ body { padding-top: var(--header-space, var(--header)); }
 .note-panel,
 .calendar-day,
 .code-card,
-.stat-grid div,
 .sanctuary-step,
 .faq-item,
 .day-block,
@@ -1166,25 +1126,6 @@ select:focus {
   letter-spacing: 0.08em;
 }
 
-.stat-grid { gap: 12px; }
-
-.stat-grid div {
-  padding: 16px 16px 15px;
-}
-
-.stat-grid dt {
-  color: #9d9d98;
-  letter-spacing: 0.08em;
-}
-
-.stat-grid dd {
-  margin-top: 6px;
-  color: #fff;
-  font-size: 1.15rem;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
 .calendar-now {
   display: inline-flex;
   align-items: center;
@@ -1465,20 +1406,7 @@ select:focus {
   }
 }
 
-@media (max-width: 980px) {
-  .hero-stats div + div {
-    padding-left: 0;
-    border-left: 0;
-    padding-top: 12px;
-    border-top: 1px solid var(--hairline);
-  }
-}
-
 @media (max-width: 760px) {
-  .hero-stats {
-    grid-template-columns: 1fr;
-  }
-
   .today-card,
   .code-card {
     padding: 18px;
@@ -1495,32 +1423,6 @@ select:focus {
     align-items: flex-start;
     flex-direction: column;
     gap: 4px;
-  }
-}
-
-.hero-stats div,
-.hero-stats div + div {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  padding: 4px 18px 4px 0;
-}
-
-.hero-stats div + div {
-  padding-left: 18px;
-  border-left: 1px solid var(--hairline);
-}
-
-@media (max-width: 980px) {
-  .hero-stats div,
-  .hero-stats div + div {
-    padding: 12px 0 4px;
-    border-left: 0;
-  }
-
-  .hero-stats div + div {
-    border-top: 1px solid var(--hairline);
   }
 }
 

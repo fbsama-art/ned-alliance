@@ -177,7 +177,6 @@ main.wrap { padding: 12px 0 96px; }
 .note-panel,
 .calendar-day,
 .code-card,
-.stat-grid div,
 .sanctuary-step,
 .faq-item,
 .day-block,
@@ -200,23 +199,6 @@ main.wrap { padding: 12px 0 96px; }
 .today-card h2 {
   font-size: clamp(2rem, 4vw, 3rem);
   letter-spacing: -0.04em;
-}
-
-.stat-grid { gap: 12px; }
-
-.stat-grid div {
-  border-top: 0;
-  padding: 16px 18px;
-}
-
-.stat-grid dt {
-  color: #bdbdbd;
-  letter-spacing: 0.04em;
-}
-
-.stat-grid dd {
-  color: #fff;
-  font-size: 1.2rem;
 }
 
 .section-head h2 {
