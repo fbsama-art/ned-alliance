@@ -187,26 +187,13 @@ pub async fn tracker_image(Query(query): Query<ImageQuery>) -> Response {
 }
 
 pub async fn members() -> Response {
-    let roster = tokio::task::spawn_blocking(crate::tracker::roster)
-        .await
-        .unwrap_or_else(|_| crate::tracker::Roster {
-            live: false,
-            leader: "IKS-HdeN".to_string(),
-            power: "3,911,802,018".to_string(),
-            card_power: String::new(),
-            missing_power: Vec::new(),
-            members: "93 / 100".to_string(),
-            note: "Power and members are the figures recorded on 24 December 2026. They are not a live reading.".to_string(),
-            rows: Vec::new(),
-        });
-    render(members_template(roster))
+    render(members_template())
 }
 
-fn members_template(roster: crate::tracker::Roster) -> MembersTemplate {
+fn members_template() -> MembersTemplate {
     MembersTemplate {
         title: "Members · NED",
         nav: nav("/members"),
-        roster,
     }
 }
 
@@ -398,7 +385,6 @@ struct CodesTemplate {
 struct MembersTemplate {
     title: &'static str,
     nav: Vec<NavItem>,
-    roster: crate::tracker::Roster,
 }
 
 pub struct TodayBrief {
@@ -1225,7 +1211,7 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     )?;
     write_page(
         out_dir.join("members/index.html"),
-        render_html(members_template(crate::tracker::roster()))?,
+        render_html(members_template())?,
     )?;
     write_page(
         out_dir.join("sanctuary/index.html"),
@@ -1292,6 +1278,29 @@ fn copy_dir(from: &Path, to: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod members_page_tests {
+    use super::members_template;
+    use askama::Template;
+
+    #[test]
+    fn members_page_keeps_nav_and_omits_roster() {
+        let html = members_template().render().expect("members template");
+        assert!(html.contains(">Members<"));
+        assert!(html.contains("href=\"/members\""));
+        assert!(html.contains("aria-current=\"page\""));
+        assert!(!html.contains("data-members-roster"));
+        assert!(!html.contains("data-members-page"));
+        assert!(!html.contains("data-members-note"));
+        assert!(!html.contains("member-card"));
+        assert!(!html.contains("member-power"));
+        assert!(!html.contains("squad-list"));
+        assert!(!html.contains("Find a member"));
+        assert!(!html.contains("Tracker copy of the alliance card"));
+        assert!(!html.contains("What is not published here"));
+    }
 }
 
 #[cfg(test)]
