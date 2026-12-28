@@ -203,8 +203,16 @@ if (header) {
     }
   };
 
+  const settleHeaderAnimation = () => {
+    if (!header.getAnimations) return;
+    header.getAnimations().forEach((animation) => {
+      try { animation.finish(); } catch (_err) {}
+    });
+  };
+
   const readSizes = () => {
     if (!brand || !inner || !mark) return;
+    settleHeaderAnimation();
     resetInlineHeader();
     brandHeight = brand.scrollHeight;
     fullMark = mark.getBoundingClientRect().width || (narrowHeader() ? 112 : 156);
@@ -314,12 +322,24 @@ if (header) {
 
     const logoTarget = lerpBox(start.logo, compact.logo, progress);
     if (logoTarget && start.logo && compact.logo && advancedMode() && !narrowHeader()) {
-      const travel = Math.min(1, progress / 0.62);
-      logoTarget.x = start.logo.x + (compact.logo.x - start.logo.x) * travel;
+      const travel = Math.min(1, progress / 0.42);
+      const startLeft = start.logo.x - start.logo.width / 2;
+      const endLeft = compact.logo.x - compact.logo.width / 2;
+      logoTarget.x = startLeft + (endLeft - startLeft) * travel + markSize / 2;
     }
     if (logoTarget) {
       const half = markSize / 2;
       logoTarget.x = Math.min(Math.max(logoTarget.x, half + 4), window.innerWidth - half - 4);
+      if (advancedMode() && !narrowHeader() && start.nav && compact.nav) {
+        const navTarget = lerpBox(start.nav, compact.nav, progress);
+        const navHeight = start.nav.height + (compact.nav.height - start.nav.height) * progress;
+        const navWidth = start.nav.width + (compact.nav.width - start.nav.width) * progress;
+        const navTop = navTarget.y - navHeight / 2;
+        const navLeft = navTarget.x - navWidth / 2;
+        const overlapsNav = logoTarget.x + half > navLeft - 10;
+        const clearCenter = navTop - 12 - half;
+        if (overlapsNav && logoTarget.y > clearCenter) logoTarget.y = clearCenter;
+      }
       logoTarget.y = Math.max(logoTarget.y, half + 2);
     }
     if (advancedMode() && !narrowHeader()) {
@@ -334,26 +354,14 @@ if (header) {
 
     placeAt(brand, logoTarget);
 
-    if (advancedMode() && !narrowHeader() && navBar && brand && logoTarget) {
-      const navBox = navBar.getBoundingClientRect();
-      const markBox = mark.getBoundingClientRect();
-      const overlapX = Math.min(markBox.right, navBox.right) - Math.max(markBox.left, navBox.left);
-      const clearance = 12;
-      if (navBox.width && overlapX > 0 && markBox.bottom > navBox.top - clearance) {
-        const lift = markBox.bottom - (navBox.top - clearance);
-        const nextTop = Math.max(2, markBox.top - lift);
-        const applied = markBox.top - nextTop;
-        const current = brand.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
-        const dx = current ? Number(current[1]) : 0;
-        const dy = current ? Number(current[2]) : 0;
-        brand.style.transform = `translate(${dx}px, ${dy - applied}px)`;
+    if (!(advancedMode() && !narrowHeader())) {
+      if (!narrowHeader()) {
+        const switchEnd = compact.menuSwitch || compact.logoSwitch;
+        placeAt(logoSwitch, lerpBox(start.logoSwitch, switchEnd, progress));
+      } else {
+        placeAt(logoSwitch, lerpBox(start.logoSwitch, compact.logoSwitch, progress));
+        if (advancedMode()) placeAt(navToggle, lerpBox(start.toggle, compact.toggle, progress));
       }
-    } else if (!narrowHeader()) {
-      const switchEnd = compact.menuSwitch || compact.logoSwitch;
-      placeAt(logoSwitch, lerpBox(start.logoSwitch, switchEnd, progress));
-    } else {
-      placeAt(logoSwitch, lerpBox(start.logoSwitch, compact.logoSwitch, progress));
-      if (advancedMode()) placeAt(navToggle, lerpBox(start.toggle, compact.toggle, progress));
     }
   };
 
@@ -363,8 +371,23 @@ if (header) {
     requestAnimationFrame(applyHeader);
   };
 
-  readSizes();
-  applyHeader();
+  const bootHeader = () => {
+    readSizes();
+    applyHeader();
+  };
+  const bootHeaderWhenSettled = () => {
+    const animations = header.getAnimations ? header.getAnimations() : [];
+    const pending = animations.filter((animation) => animation.playState === "running" || animation.playState === "pending");
+    if (!pending.length) {
+      bootHeader();
+      return;
+    }
+    Promise.all(pending.map((animation) => animation.finished.catch(() => {}))).then(bootHeader);
+  };
+  bootHeader();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(bootHeaderWhenSettled);
+  else bootHeaderWhenSettled();
+  window.addEventListener("load", bootHeader);
   window.addEventListener("scroll", syncHeader, { passive: true });
   window.addEventListener("resize", () => {
     readSizes();
