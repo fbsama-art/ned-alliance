@@ -1,3 +1,64 @@
 {% extends "layout.html" %}
 {% block content %}
+<article class="page page-members" data-members-page>
+  <header class="page-hero">
+    <h1>Members</h1>
+    <p class="lede" data-members-lede>{% if roster.live %}{{ roster.rows.len() }} players from the saved tracker copy. Each row shows the in-game image, power, kills, and squads.{% else %}The saved roster is not available yet.{% endif %}</p>
+    {% if roster.live && roster.note != "" %}
+    <p class="caveat" data-members-note>{{ roster.note }}</p>
+    {% endif %}
+  </header>
+
+  <div class="member-list" data-members-list>
+    {% for member in roster.rows %}
+    <article class="member-row">
+      <header class="member-head">
+        <span class="member-face">
+          {% if member.avatar != "" %}
+          <img class="member-avatar" src="{{ member.avatar }}" alt="" width="40" height="40" loading="lazy" data-initial="{{ member.initial }}">
+          {% else %}
+          <span class="member-avatar is-letter">{{ member.initial }}</span>
+          {% endif %}
+          {% if member.frame != "" %}
+          <img class="member-frame" src="{{ member.frame }}" alt="" width="48" height="48" loading="lazy">
+          {% endif %}
+        </span>
+        <span class="member-id">
+          <strong class="member-name">{{ member.name }}</strong>
+          <span class="member-meta">{{ member.rank }} · Sanctuary {{ member.sanctuary }}</span>
+        </span>
+        <span class="member-stat"><small>Power</small><b>{{ member.power }}</b></span>
+        <span class="member-stat"><small>Kills</small><b>{{ member.kills }}</b></span>
+      </header>
+      {% if member.squads.is_empty() %}
+      <p class="member-nosquad">No squad recording is stored for this player.</p>
+      {% else %}
+      <ul class="member-squads">
+        {% for squad in member.squads %}
+        <li class="member-squad">
+          <p class="member-squad-top"><span>{{ squad.label }}</span><span>Power {{ squad.power }}</span></p>
+          {% if squad.heroes.is_empty() %}
+          <p class="member-squad-heroes">No heroes recorded</p>
+          {% else %}
+          <ul class="member-squad-heroes">
+            {% for hero in squad.heroes %}
+            <li>
+              {% if hero.image != "" %}
+              <img src="{{ hero.image }}" alt="" width="36" height="36" loading="lazy">
+              {% else %}
+              <span class="hero-letter">{{ hero.initial }}</span>
+              {% endif %}
+              <span>{{ hero.name }} · Lv {{ hero.level }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</article>
 {% endblock %}

@@ -1907,6 +1907,131 @@ code {
   .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+.page-members .caveat {
+  margin-top: 14px;
+}
+
+.member-list {
+  display: grid;
+  gap: 14px;
+}
+
+.member-row {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg-elev);
+}
+
+.member-head {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.member-id {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.member-name {
+  overflow-wrap: anywhere;
+}
+
+.member-meta,
+.member-stat small,
+.member-nosquad,
+.member-squad-heroes {
+  color: var(--muted);
+}
+
+.member-stat {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  min-width: 5.5rem;
+}
+
+.member-stat b {
+  font-variant-numeric: tabular-nums;
+}
+
+.member-nosquad {
+  margin: 12px 0 0;
+}
+
+.member-squads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-squad {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #101010;
+}
+
+.member-squad-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.member-squad-heroes {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-squad-heroes li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.member-squad-heroes img,
+.member-squad-heroes .hero-letter {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #1c1c1c;
+  flex: none;
+}
+
+.member-squad-heroes .hero-letter {
+  display: grid;
+  place-items: center;
+  color: #f6f6f4;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .member-head {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .member-stat {
+    justify-items: start;
+    min-width: 0;
+  }
+  .member-stat {
+    grid-column: 2;
+  }
+  .member-squads {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,
