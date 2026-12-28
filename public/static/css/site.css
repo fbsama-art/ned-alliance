@@ -77,6 +77,16 @@ body::after {
 
 body.nav-open { overflow: hidden; }
 
+html:not([data-site-mode="advanced"]) .advanced-only,
+html:not([data-site-mode="advanced"]) .advanced-home {
+  display: none !important;
+}
+
+html[data-site-mode="advanced"] .beginner-only,
+html[data-site-mode="advanced"] .beginner-home {
+  display: none !important;
+}
+
 img { max-width: 100%; }
 
 a { color: var(--text); }

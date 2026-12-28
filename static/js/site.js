@@ -31,6 +31,41 @@ function setFaceImage(image, src) {
   });
 }
 
+const MODE_KEY = "ned-site-mode";
+
+function currentMode() {
+  return document.documentElement.getAttribute("data-site-mode") === "advanced" ? "advanced" : "beginner";
+}
+
+function syncModeToggles(mode) {
+  document.querySelectorAll("[data-mode-toggle]").forEach((toggle) => {
+    toggle.setAttribute("aria-checked", mode === "advanced" ? "true" : "false");
+  });
+}
+
+function setSiteMode(mode) {
+  const next = mode === "advanced" ? "advanced" : "beginner";
+  try {
+    localStorage.setItem(MODE_KEY, next);
+  } catch (_err) {}
+  document.documentElement.setAttribute("data-site-mode", next);
+  syncModeToggles(next);
+  const path = (location.pathname || "/").replace(/\/+$/, "") || "/";
+  if (next === "beginner" && path !== "/" && path !== "/index.html") {
+    location.replace("/");
+    return;
+  }
+  window.dispatchEvent(new Event("resize"));
+  window.dispatchEvent(new Event("ned-mode-change"));
+}
+
+syncModeToggles(currentMode());
+document.querySelectorAll("[data-mode-toggle]").forEach((toggle) => {
+  toggle.addEventListener("click", () => {
+    setSiteMode(currentMode() === "advanced" ? "beginner" : "advanced");
+  });
+});
+
 const toggles = [...document.querySelectorAll(".nav-toggle")];
 const nav = document.querySelector("#site-nav");
 const header = document.querySelector(".site-header");
@@ -163,7 +198,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 if (!reduceMotion && "IntersectionObserver" in window) {
   document.documentElement.classList.add("motion");
   const nodes = document.querySelectorAll(
-    ".hero, .page-hero, .home-duel, .home-sanctuary, .day-jump, .day-block, .era-list, .faq-group, .page > section, .note-panel, .caveat-stack, .calendar-day, .code-card, .site-footer"
+    ".hero, .page-hero, .home-duel, .home-sanctuary, .day-jump, .day-block, .era-list, .faq-group, .page > section, .note-panel, .caveat-stack, .calendar-day, .code-card, .site-footer, .beginner-start, .beginner-era, .beginner-codes"
   );
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -182,9 +217,21 @@ if (!reduceMotion && "IntersectionObserver" in window) {
 
   nodes.forEach(watch);
 
-  const watchVisible = () => nodes.forEach(watch);
+  const watchVisible = () => {
+    nodes.forEach(watch);
+    nodes.forEach((node) => {
+      if (!node.classList.contains("reveal") || node.classList.contains("is-in")) return;
+      if (node.getClientRects().length === 0) return;
+      const box = node.getBoundingClientRect();
+      if (box.bottom > 0 && box.top < window.innerHeight) node.classList.add("is-in");
+    });
+  };
   window.addEventListener("hashchange", watchVisible);
   window.addEventListener("load", watchVisible);
+  window.addEventListener("ned-mode-change", () => {
+    watchVisible();
+    requestAnimationFrame(watchVisible);
+  });
 }
 
 document.querySelectorAll(".table-wrap").forEach((wrap) => {
@@ -221,12 +268,12 @@ function utcDuelDay() {
   return weekday === 0 ? null : weekday;
 }
 
-const todayCard = document.querySelector("[data-today-card]");
-if (todayCard) {
+document.querySelectorAll("[data-today-card]").forEach((todayCard) => {
   const dayNumber = utcDuelDay();
   const title = todayCard.querySelector("[data-today-title]");
   const detail = todayCard.querySelector("[data-today-detail]");
   const cta = todayCard.querySelector("[data-today-cta]");
+  const duelHref = todayCard.closest(".beginner-home") ? "#beginner-duel" : "#today-duel";
   if (dayNumber === null) {
     if (title) title.textContent = "Rest day";
     if (detail) {
@@ -234,7 +281,7 @@ if (todayCard) {
     }
     if (cta) {
       cta.textContent = "Open today’s tasks →";
-      cta.setAttribute("href", "#today-duel");
+      cta.setAttribute("href", duelHref);
     }
   } else {
     const source = document.querySelector(`#today-data [data-day="${dayNumber}"]`);
@@ -243,25 +290,25 @@ if (todayCard) {
       if (detail) detail.textContent = source.getAttribute("data-blurb") || "";
       if (cta) {
         cta.textContent = "See today’s point table →";
-        cta.setAttribute("href", "#today-duel");
+        cta.setAttribute("href", duelHref);
       }
     }
   }
-}
+});
 
-const homeDuel = document.querySelector("[data-home-duel]");
 function showHomeDuelDay() {
-  if (!homeDuel) return;
   const current = utcDuelDay();
-  homeDuel.querySelectorAll("[data-home-day]").forEach((block) => {
-    const isToday = current !== null && block.getAttribute("data-home-day") === String(current);
-    block.hidden = !isToday;
-    block.classList.toggle("is-today", isToday);
-  });
-  const rest = homeDuel.querySelector("[data-home-rest]");
-  if (rest) rest.hidden = current !== null;
-  homeDuel.querySelectorAll(".table-wrap").forEach((wrap) => {
-    if (typeof wrap._updateScrollHint === "function") wrap._updateScrollHint();
+  document.querySelectorAll("[data-home-duel]").forEach((homeDuel) => {
+    homeDuel.querySelectorAll("[data-home-day]").forEach((block) => {
+      const isToday = current !== null && block.getAttribute("data-home-day") === String(current);
+      block.hidden = !isToday;
+      block.classList.toggle("is-today", isToday);
+    });
+    const rest = homeDuel.querySelector("[data-home-rest]");
+    if (rest) rest.hidden = current !== null;
+    homeDuel.querySelectorAll(".table-wrap").forEach((wrap) => {
+      if (typeof wrap._updateScrollHint === "function") wrap._updateScrollHint();
+    });
   });
 }
 showHomeDuelDay();
@@ -584,10 +631,8 @@ if (eraCards.length) {
   window.setInterval(tickCards, 1000);
 }
 
-const countdown = document.querySelector("[data-countdown]");
-if (countdown) {
-  const label = countdown.querySelector("[data-countdown-label]");
-  const ring = countdown.querySelector("[data-countdown-ring]");
+const countdowns = [...document.querySelectorAll("[data-countdown]")];
+if (countdowns.length) {
   const circumference = 326.73;
   const tick = () => {
     const now = new Date();
@@ -597,13 +642,16 @@ if (countdown) {
     const hours = Math.floor(remaining / 3600000);
     const minutes = Math.floor((remaining % 3600000) / 60000);
     const seconds = Math.floor((remaining % 60000) / 1000);
-    if (label) {
-      label.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-    }
-    if (ring) {
-      const elapsed = 1 - remaining / 86400000;
-      ring.style.strokeDashoffset = String(circumference * elapsed);
-    }
+    const text = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+    countdowns.forEach((countdown) => {
+      const label = countdown.querySelector("[data-countdown-label]");
+      const ring = countdown.querySelector("[data-countdown-ring]");
+      if (label) label.textContent = text;
+      if (ring) {
+        const elapsed = 1 - remaining / 86400000;
+        ring.style.strokeDashoffset = String(circumference * elapsed);
+      }
+    });
   };
   tick();
   window.setInterval(tick, 1000);
@@ -649,10 +697,14 @@ if (pointNodes.length && "IntersectionObserver" in window) {
       pointObserver.unobserve(entry.target);
     });
   }, { threshold: 0.4 });
-  pointNodes.forEach((node) => {
-    if (node.closest("[hidden]")) return;
-    pointObserver.observe(node);
-  });
+  const watchPoints = () => {
+    pointNodes.forEach((node) => {
+      if (node.closest("[hidden]") || node.getClientRects().length === 0) return;
+      pointObserver.observe(node);
+    });
+  };
+  watchPoints();
+  window.addEventListener("ned-mode-change", watchPoints);
 }
 
 const sanctuarySelect = document.querySelector("#sanctuary-level");

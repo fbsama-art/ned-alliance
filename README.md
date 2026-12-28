@@ -22,6 +22,8 @@ PORT=8080 cargo run
 
 The home page and the duel page choose the day from server time, with the day changing at 00:00 server time: Monday is Day 1 through Saturday is Day 6, and Sunday is rest. That weekday mapping is still marked to confirm in the notes. The live server renders the day at request time. The static export includes every day table, and the page script selects the current duel day in the browser.
 
+The site has two modes. A first visit opens in Beginner. The choice is saved in that browser only (`localStorage` key `ned-site-mode`) and is not stored on the server. Beginner shows a short landing page: the alliance welcome, today’s duel tasks, era basics, and gift codes, with no site menu. Advanced is the full site, including the menu. A sliding switch at the top right of the logo bar and the menu bar changes the mode. In Beginner, any other page URL returns to the beginner landing until the visitor switches to Advanced.
+
 The same Rust templates can be exported as a static site for hosts that serve HTML files:
 
 ```bash
@@ -33,7 +35,7 @@ npm run build
 
 | Path | Content |
 |---|---|
-| `/` | Alliance presentation, today’s duel countdown, task table, the daily and weekly Alliance Duel top 20, Sanctuary level picker for the next buildings, and links to the guides. Leader, power, and member count are not shown |
+| `/` | Beginner landing by default: alliance welcome, today’s duel tasks, era basics, and gift codes. Advanced mode shows the current home page: today’s duel countdown, task table, the daily and weekly Alliance Duel top 20, Sanctuary level picker, and links to the guides. Leader, power, and member count are not shown |
 | `/today` | Redirects to today’s Alliance Duel on the home page |
 | `/calendar` | Weekly duel and event calendar, with clocks shown in server time |
 | `/ava` | Weekday Alliance Duel themes and point tables |

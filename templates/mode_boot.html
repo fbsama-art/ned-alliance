@@ -1,0 +1,14 @@
+<script>
+(function () {
+  var key = "ned-site-mode";
+  var mode = "beginner";
+  try {
+    if (localStorage.getItem(key) === "advanced") mode = "advanced";
+  } catch (err) {}
+  document.documentElement.setAttribute("data-site-mode", mode);
+  if (mode !== "advanced") {
+    var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
+    if (path !== "/" && path !== "/index.html") location.replace("/");
+  }
+})();
+</script>

@@ -59,10 +59,13 @@ fn render_html<T: Template>(template: T) -> Result<String, askama::Error> {
 }
 
 fn home_template() -> HomeTemplate {
-    home_template_with(crate::tracker::faces())
+    home_template_with(crate::tracker::faces(), crate::tracker::gift_codes())
 }
 
-fn home_template_with(faces: Vec<crate::tracker::FaceView>) -> HomeTemplate {
+fn home_template_with(
+    faces: Vec<crate::tracker::FaceView>,
+    gifts: crate::tracker::GiftList,
+) -> HomeTemplate {
     let today_number = today_duel_number().unwrap_or(0);
     HomeTemplate {
         title: "NED · Noble Elite Destroyers",
@@ -75,6 +78,7 @@ fn home_template_with(faces: Vec<crate::tracker::FaceView>) -> HomeTemplate {
         chests: RAVEN_CHESTS,
         sanctuary: sanctuary_choices(),
         ranks: crate::rankings::board(today_number, &faces),
+        gifts,
     }
 }
 
@@ -82,7 +86,10 @@ pub async fn home() -> Response {
     let faces = tokio::task::spawn_blocking(crate::tracker::faces)
         .await
         .unwrap_or_else(|_| Vec::new());
-    render(home_template_with(faces))
+    let gifts = tokio::task::spawn_blocking(crate::tracker::gift_codes)
+        .await
+        .unwrap_or_else(|_| crate::tracker::gift_codes());
+    render(home_template_with(faces, gifts))
 }
 
 pub async fn today() -> Response {
@@ -322,6 +329,7 @@ struct HomeTemplate {
     chests: &'static [TrainRow],
     sanctuary: Vec<SanctuaryChoice>,
     ranks: crate::rankings::RankBoard,
+    gifts: crate::tracker::GiftList,
 }
 
 #[derive(Template)]
@@ -1403,6 +1411,28 @@ mod members_page_tests {
         assert!(!html.contains("data-home-members"));
         assert!(!html.contains("Alliance snapshot"));
         assert!(!html.contains("Leader, power, and member count"));
+    }
+
+    #[test]
+    fn home_page_includes_beginner_landing_and_mode_toggles() {
+        let html = super::home_template().render().expect("home template");
+        assert!(html.contains("data-mode-toggle"));
+        assert!(html.contains("mode-switch-logo"));
+        assert!(html.contains("mode-switch-menu"));
+        assert!(html.contains("beginner-home"));
+        assert!(html.contains("Today’s Alliance Duel Tasks"));
+        assert!(html.contains("Era basics"));
+        assert!(html.contains("Gift codes"));
+        assert!(html.contains("Welcome to NED"));
+        assert!(html.contains(">Home<"));
+        assert!(html.contains(">Calendar<"));
+        assert!(html.contains(">Duel<"));
+        assert!(html.contains(">Events<"));
+        assert!(html.contains(">All Era<"));
+        assert!(html.contains(">Gift Codes<"));
+        assert!(html.contains(">Members<"));
+        assert!(html.contains(">FAQ<"));
+        assert!(html.contains("ned-site-mode"));
     }
 }
 

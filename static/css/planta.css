@@ -1561,3 +1561,214 @@ select:focus {
   width: 0;
   height: 0;
 }
+
+/* Beginner / advanced mode */
+.mode-switch-logo,
+.mode-switch-menu {
+  z-index: 4;
+}
+
+.mode-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mode-switch-kicker {
+  color: #d8d0c6;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mode-toggle {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mode-toggle-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 168px;
+  height: 36px;
+  padding: 3px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: #141414;
+}
+
+.mode-toggle-name {
+  position: relative;
+  z-index: 1;
+  color: #c8c8c4;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  pointer-events: none;
+}
+
+.mode-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  background: #f6f6f4;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.22s var(--ease);
+}
+
+html[data-site-mode="advanced"] .mode-toggle-thumb {
+  transform: translateX(100%);
+}
+
+html:not([data-site-mode="advanced"]) .mode-toggle-name:first-child,
+html[data-site-mode="advanced"] .mode-toggle-name:nth-child(2) {
+  color: #111;
+}
+
+html:not([data-site-mode="advanced"]) .mode-toggle-name:nth-child(2) {
+  color: #ffffff;
+}
+
+.mode-toggle:focus-visible {
+  outline: 2px solid #f6f6f4;
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.mode-switch-logo {
+  position: absolute;
+  top: 16px;
+  right: 0;
+}
+
+.mode-switch-menu {
+  display: none;
+}
+
+.site-header.is-compact .mode-switch-logo { display: none; }
+
+.site-header.is-compact .mode-switch-menu {
+  display: flex;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+@media (min-width: 1101px) {
+  html[data-site-mode="advanced"] .site-header:not(.is-compact) .mode-switch-menu {
+    display: flex;
+    position: absolute;
+    right: 0;
+    bottom: 16px;
+  }
+
+  html[data-site-mode="advanced"] .site-header:not(.is-compact) .site-nav {
+    padding-right: 8px;
+  }
+
+  .site-header.is-compact .header-inner {
+    padding-right: 188px;
+    padding-left: 56px;
+  }
+}
+
+html:not([data-site-mode="advanced"]) {
+  --header: 188px;
+}
+
+html:not([data-site-mode="advanced"]) .header-inner {
+  min-height: 188px;
+}
+
+html:not([data-site-mode="advanced"]) .site-header.is-compact .header-inner {
+  justify-content: space-between;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.beginner-hero { align-items: stretch; }
+
+.beginner-server {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.beginner-start { margin: 8px 0 28px; }
+
+.beginner-start h2,
+.beginner-codes h2,
+.beginner-era h2 { margin-top: 0; }
+
+.beginner-start ul,
+.beginner-era .guide-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.beginner-era { margin: 36px 0; }
+
+.beginner-era-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.beginner-era .guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  text-decoration: none;
+  cursor: default;
+}
+
+.beginner-era .guide-card:hover,
+.beginner-era .guide-card:focus-visible {
+  transform: none;
+}
+
+.beginner-era .guide-card ul { color: var(--muted); }
+
+.beginner-era .guide-card li + li { margin-top: 6px; }
+
+.beginner-codes { margin: 12px 0 28px; }
+
+@media (max-width: 1100px) {
+  .mode-switch-kicker { display: none; }
+
+  .mode-toggle-track { width: 148px; height: 34px; }
+
+  .mode-switch-logo,
+  .site-header.is-compact .mode-switch-menu {
+    position: static;
+    transform: none;
+    margin-left: auto;
+  }
+
+  html[data-site-mode="advanced"] .nav-toggle { margin-left: 8px; }
+
+  html:not([data-site-mode="advanced"]) {
+    --header: 132px;
+  }
+
+  html:not([data-site-mode="advanced"]) .header-inner {
+    min-height: 132px;
+  }
+}
+
+@media (max-width: 760px) {
+  .beginner-era-grid { grid-template-columns: 1fr; }
+  .mode-toggle-track { width: 132px; }
+  .mode-toggle-name { font-size: 0.66rem; }
+}
