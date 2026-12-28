@@ -344,24 +344,16 @@ if (header) {
     }
     if (advancedMode() && !narrowHeader()) {
       placeAt(navBar, lerpBox(start.nav, compact.nav, progress));
-      placeAt(menuSwitch, lerpBox(start.menuSwitch, compact.menuSwitch, progress));
-      if (logoSwitch) {
-        logoSwitch.style.opacity = String(Math.max(0, 1 - progress));
-        logoSwitch.style.pointerEvents = progress > 0.2 ? "none" : "";
-        placeAt(logoSwitch, start.logoSwitch);
-      }
     }
 
     placeAt(brand, logoTarget);
 
-    if (!(advancedMode() && !narrowHeader())) {
-      if (!narrowHeader()) {
-        const switchEnd = compact.menuSwitch || compact.logoSwitch;
-        placeAt(logoSwitch, lerpBox(start.logoSwitch, switchEnd, progress));
-      } else {
-        placeAt(logoSwitch, lerpBox(start.logoSwitch, compact.logoSwitch, progress));
-        if (advancedMode()) placeAt(navToggle, lerpBox(start.toggle, compact.toggle, progress));
-      }
+    if (!narrowHeader()) {
+      const switchEnd = compact.logoSwitch || compact.menuSwitch;
+      placeAt(logoSwitch, lerpBox(start.logoSwitch, switchEnd, progress));
+    } else {
+      placeAt(logoSwitch, lerpBox(start.logoSwitch, compact.logoSwitch, progress));
+      if (advancedMode()) placeAt(navToggle, lerpBox(start.toggle, compact.toggle, progress));
     }
   };
 
