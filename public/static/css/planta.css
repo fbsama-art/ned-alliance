@@ -1631,8 +1631,12 @@ html[data-site-mode="advanced"] .mode-toggle-thumb {
 }
 
 html:not([data-site-mode="advanced"]) .mode-toggle-name:first-child,
-html[data-site-mode="advanced"] .mode-toggle-name:last-child {
+html[data-site-mode="advanced"] .mode-toggle-name:nth-child(2) {
   color: #111;
+}
+
+html:not([data-site-mode="advanced"]) .mode-toggle-name:nth-child(2) {
+  color: #ffffff;
 }
 
 .mode-toggle:focus-visible {
