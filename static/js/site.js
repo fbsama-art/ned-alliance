@@ -31,26 +31,6 @@ function setFaceImage(image, src) {
   });
 }
 
-async function loadSavedRoster() {
-  const homeLeader = document.querySelector("[data-home-leader]");
-  const homePower = document.querySelector("[data-home-power]");
-  const homeMembers = document.querySelector("[data-home-members]");
-  if (!homeLeader && !homePower && !homeMembers) return;
-  try {
-    const response = await fetch("/api/roster", { credentials: "same-origin" });
-    if (!response.ok) return;
-    const roster = await response.json();
-    if (!roster || !roster.live) return;
-    if (homeLeader) homeLeader.textContent = roster.leader || homeLeader.textContent;
-    if (homePower) homePower.textContent = roster.power || homePower.textContent;
-    if (homeMembers) homeMembers.textContent = roster.members || homeMembers.textContent;
-  } catch (_err) {
-    // Keep the page already rendered when the saved roster route is unavailable.
-  }
-}
-
-loadSavedRoster();
-
 const toggles = [...document.querySelectorAll(".nav-toggle")];
 const nav = document.querySelector("#site-nav");
 const header = document.querySelector(".site-header");
