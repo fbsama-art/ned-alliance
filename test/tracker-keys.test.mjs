@@ -44,7 +44,7 @@ before(async () => {
       }));
       return send(200, { leader_name: leader, power: 1000, member_count: MEMBERS, members }, headers);
     }
-    return send(200, { kills: 9, squads: [{ squad: 1, power: 10, heroes: [{ id: 1, name: "Hero" }] }] }, headers);
+    return send(200, { lv: 27, power: 100, kills: 9, squads: [{ squad: 1, power: 10, heroes: [{ id: 1, name: "Hero" }] }] }, headers);
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   process.env.LAP_API_BASE = `http://127.0.0.1:${server.address().port}`;

@@ -1943,6 +1943,7 @@ code {
 .member-meta,
 .member-stat small,
 .member-nosquad,
+.member-missing,
 .member-squad-heroes {
   color: var(--muted);
 }
@@ -1958,7 +1959,8 @@ code {
   font-variant-numeric: tabular-nums;
 }
 
-.member-nosquad {
+.member-nosquad,
+.member-missing {
   margin: 12px 0 0;
 }
 
