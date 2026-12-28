@@ -193,6 +193,8 @@ pub async fn members() -> Response {
             live: false,
             leader: "IKS-HdeN".to_string(),
             power: "3,911,802,018".to_string(),
+            card_power: String::new(),
+            missing_power: Vec::new(),
             members: "93 / 100".to_string(),
             note: "Power and members are the figures recorded on 24 December 2026. They are not a live reading.".to_string(),
             rows: Vec::new(),
