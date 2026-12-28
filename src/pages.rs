@@ -1291,6 +1291,15 @@ mod members_page_tests {
         assert!(html.contains(">Members<"));
         assert!(html.contains("href=\"/members\""));
         assert!(html.contains("aria-current=\"page\""));
+        let main = html
+            .split("<main id=\"content\" class=\"wrap\">")
+            .nth(1)
+            .and_then(|rest| rest.split("</main>").next())
+            .expect("members main");
+        assert!(main.trim().is_empty());
+        assert!(!html.contains("page-members"));
+        assert!(!html.contains("page-hero-members"));
+        assert!(!html.contains("<h1>"));
         assert!(!html.contains("data-members-roster"));
         assert!(!html.contains("data-members-page"));
         assert!(!html.contains("data-members-note"));
