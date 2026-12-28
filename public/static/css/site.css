@@ -1632,7 +1632,7 @@ code {
 
 /* Style guide layer */
 .site-header {
-  overflow: hidden;
+  overflow: visible;
   isolation: isolate;
   background: rgba(11, 14, 23, 0.88);
   border-bottom: 1px solid var(--line);

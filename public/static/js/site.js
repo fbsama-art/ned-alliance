@@ -118,29 +118,126 @@ if (bottomNav) {
 
 if (header) {
   const brand = header.querySelector(".brand");
+  const mark = header.querySelector(".brand-mark");
   const inner = header.querySelector(".header-inner");
+  const navBar = header.querySelector(".site-nav");
+  const logoSwitch = header.querySelector(".mode-switch-logo");
+  const menuSwitch = header.querySelector(".mode-switch-menu");
+  const navToggle = header.querySelector(".nav-toggle");
   let brandHeight = 0;
   let fullHeader = 0;
   let compactHeader = 68;
   let fullPadTop = 22;
   let fullPadBottom = 18;
+  let fullMark = 156;
+  let compactMark = 44;
   let ticking = false;
+  const start = { logo: null, nav: null, logoSwitch: null, menuSwitch: null, toggle: null };
+  const compact = { logo: null, nav: null, logoSwitch: null, menuSwitch: null, toggle: null, header: 68 };
+
+  const narrowHeader = () => window.matchMedia("(max-width: 1100px)").matches;
+  const advancedMode = () => document.documentElement.getAttribute("data-site-mode") === "advanced";
+
+  const clearMotion = (node) => {
+    if (!node) return;
+    node.style.transform = "";
+    node.style.opacity = "";
+    node.style.pointerEvents = "";
+    node.style.left = "";
+    node.style.top = "";
+    node.style.right = "";
+    node.style.bottom = "";
+  };
+
+  const boxOf = (node) => {
+    if (!node || getComputedStyle(node).display === "none") return null;
+    const rect = node.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    return {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+      width: rect.width,
+      height: rect.height,
+    };
+  };
+
+  const lerpBox = (from, to, progress) => {
+    if (!from && !to) return null;
+    if (!from) return to;
+    if (!to) return from;
+    return {
+      x: from.x + (to.x - from.x) * progress,
+      y: from.y + (to.y - from.y) * progress,
+    };
+  };
+
+  const placeAt = (node, target) => {
+    const layout = boxOf(node);
+    if (!node || !layout || !target) return;
+    node.style.transform = `translate(${target.x - layout.x}px, ${target.y - layout.y}px)`;
+  };
+
+  const resetInlineHeader = () => {
+    header.classList.remove("is-compact", "is-morphing");
+    document.documentElement.classList.remove("is-compact-header");
+    header.style.height = "";
+    clearMotion(brand);
+    clearMotion(navBar);
+    clearMotion(logoSwitch);
+    clearMotion(menuSwitch);
+    clearMotion(navToggle);
+    if (mark) {
+      mark.style.width = "";
+      mark.style.height = "";
+    }
+    if (brand) {
+      brand.style.maxHeight = "none";
+      brand.style.opacity = "1";
+      brand.style.overflow = "visible";
+    }
+    if (inner) {
+      inner.style.minHeight = "";
+      inner.style.height = "";
+      inner.style.paddingTop = "";
+      inner.style.paddingBottom = "";
+    }
+  };
 
   const readSizes = () => {
-    if (!brand || !inner) return;
-    const previousMax = brand.style.maxHeight;
-    const previousOpacity = brand.style.opacity;
-    brand.style.maxHeight = "none";
-    brand.style.opacity = "1";
+    if (!brand || !inner || !mark) return;
+    resetInlineHeader();
     brandHeight = brand.scrollHeight;
-    brand.style.maxHeight = previousMax;
-    brand.style.opacity = previousOpacity;
+    fullMark = mark.getBoundingClientRect().width || (narrowHeader() ? 112 : 156);
+    compactMark = narrowHeader() ? 40 : 44;
     const styles = getComputedStyle(inner);
     fullPadTop = parseFloat(styles.paddingTop) || 0;
     fullPadBottom = parseFloat(styles.paddingBottom) || 0;
-    compactHeader = window.matchMedia("(max-width: 1100px)").matches ? 60 : 68;
-    fullHeader = Math.max(header.offsetHeight, brandHeight + compactHeader);
+    const compactGuess = narrowHeader() ? 60 : 68;
+    fullHeader = Math.max(header.offsetHeight, brandHeight + compactGuess);
+    document.documentElement.style.setProperty("--header", `${fullHeader}px`);
     document.documentElement.style.setProperty("--header-space", `${fullHeader}px`);
+    inner.style.minHeight = `${fullHeader}px`;
+    start.logo = boxOf(mark);
+    start.nav = boxOf(navBar);
+    start.logoSwitch = boxOf(logoSwitch);
+    start.menuSwitch = boxOf(menuSwitch);
+    start.toggle = boxOf(navToggle);
+
+    document.documentElement.style.setProperty("--header", `${compactGuess}px`);
+    inner.style.minHeight = `${compactGuess}px`;
+    header.style.height = `${compactGuess}px`;
+    header.classList.add("is-compact");
+    compact.logo = boxOf(mark);
+    compact.nav = boxOf(navBar);
+    compact.logoSwitch = boxOf(logoSwitch);
+    compact.menuSwitch = boxOf(menuSwitch);
+    compact.toggle = boxOf(navToggle);
+    compact.header = header.getBoundingClientRect().height || compactGuess;
+    compactHeader = compact.header;
+    header.classList.remove("is-compact");
+    header.style.height = "";
+    inner.style.minHeight = "";
+    document.documentElement.style.setProperty("--header", `${fullHeader}px`);
   };
 
   const applyHeader = () => {
@@ -148,34 +245,115 @@ if (header) {
     if (!brandHeight) readSizes();
     const range = Math.max(brandHeight, 1);
     const progress = Math.min(1, Math.max(0, window.scrollY / range));
-    const hidden = progress >= 0.999;
+    const settled = progress <= 0 || progress >= 0.999;
     const headerHeight = fullHeader - (fullHeader - compactHeader) * progress;
     const padTop = fullPadTop - (fullPadTop - 10) * progress;
     const padBottom = fullPadBottom - (fullPadBottom - 10) * progress;
+    const markSize = fullMark + (compactMark - fullMark) * progress;
     header.classList.toggle("is-scrolled", window.scrollY > 8);
-    header.classList.toggle("is-compact", hidden);
-    document.documentElement.classList.toggle("is-compact-header", hidden);
-    document.documentElement.style.setProperty("--header", `${headerHeight}px`);
+    header.classList.toggle("is-compact", progress >= 0.999);
+    header.classList.toggle("is-morphing", !settled);
+    document.documentElement.classList.toggle("is-compact-header", progress >= 0.999);
+    document.documentElement.style.setProperty("--header", `${progress >= 0.999 ? compactHeader : headerHeight}px`);
     header.style.setProperty("--logo-progress", progress.toFixed(4));
-    if (inner) {
-      inner.style.minHeight = `${headerHeight}px`;
-      inner.style.paddingTop = `${padTop}px`;
-      inner.style.paddingBottom = `${padBottom}px`;
-    }
-    if (brand) {
-      if (hidden) {
-        brand.style.maxHeight = "";
+
+    if (settled) {
+      header.style.height = progress >= 0.999 ? `${compactHeader}px` : "";
+      if (progress <= 0) {
+        document.documentElement.style.setProperty("--header", `${fullHeader}px`);
+      }
+      if (inner) {
+        inner.style.minHeight = progress >= 0.999 ? `${compactHeader}px` : `${fullHeader}px`;
+        inner.style.height = "";
+        inner.style.paddingTop = "";
+        inner.style.paddingBottom = "";
+      }
+      clearMotion(brand);
+      clearMotion(navBar);
+      clearMotion(logoSwitch);
+      clearMotion(menuSwitch);
+      clearMotion(navToggle);
+      if (mark) {
+        mark.style.width = "";
+        mark.style.height = "";
+      }
+      if (brand) {
+        brand.style.maxHeight = "none";
         brand.style.opacity = "1";
-        brand.style.marginBottom = "0px";
-        brand.setAttribute("aria-hidden", "false");
-        brand.removeAttribute("tabindex");
-      } else {
-        brand.style.maxHeight = `${brandHeight * (1 - progress)}px`;
-        brand.style.opacity = String(1 - progress);
-        brand.style.marginBottom = progress > 0 ? "0px" : "";
+        brand.style.overflow = "visible";
+        brand.style.marginBottom = "";
         brand.setAttribute("aria-hidden", "false");
         brand.removeAttribute("tabindex");
       }
+      return;
+    }
+
+    header.style.height = `${headerHeight}px`;
+    if (inner) {
+      inner.style.minHeight = `${headerHeight}px`;
+      inner.style.height = `${headerHeight}px`;
+      inner.style.paddingTop = `${padTop}px`;
+      inner.style.paddingBottom = `${padBottom}px`;
+    }
+    if (brand && mark) {
+      brand.style.maxHeight = "none";
+      brand.style.opacity = "1";
+      brand.style.overflow = "visible";
+      brand.style.marginBottom = "0px";
+      mark.style.width = `${markSize}px`;
+      mark.style.height = `${markSize}px`;
+      brand.setAttribute("aria-hidden", "false");
+      brand.removeAttribute("tabindex");
+    }
+
+    clearMotion(brand);
+    clearMotion(navBar);
+    clearMotion(logoSwitch);
+    clearMotion(menuSwitch);
+    clearMotion(navToggle);
+
+    const logoTarget = lerpBox(start.logo, compact.logo, progress);
+    if (logoTarget && start.logo && compact.logo && advancedMode() && !narrowHeader()) {
+      const travel = Math.min(1, progress / 0.62);
+      logoTarget.x = start.logo.x + (compact.logo.x - start.logo.x) * travel;
+    }
+    if (logoTarget) {
+      const half = markSize / 2;
+      logoTarget.x = Math.min(Math.max(logoTarget.x, half + 4), window.innerWidth - half - 4);
+      logoTarget.y = Math.max(logoTarget.y, half + 2);
+    }
+    if (advancedMode() && !narrowHeader()) {
+      placeAt(navBar, lerpBox(start.nav, compact.nav, progress));
+      placeAt(menuSwitch, lerpBox(start.menuSwitch, compact.menuSwitch, progress));
+      if (logoSwitch) {
+        logoSwitch.style.opacity = String(Math.max(0, 1 - progress));
+        logoSwitch.style.pointerEvents = progress > 0.2 ? "none" : "";
+        placeAt(logoSwitch, start.logoSwitch);
+      }
+    }
+
+    placeAt(brand, logoTarget);
+
+    if (advancedMode() && !narrowHeader() && navBar && brand && logoTarget) {
+      const navBox = navBar.getBoundingClientRect();
+      const markBox = mark.getBoundingClientRect();
+      const overlapX = Math.min(markBox.right, navBox.right) - Math.max(markBox.left, navBox.left);
+      const clearance = 12;
+      if (navBox.width && overlapX > 0 && markBox.bottom > navBox.top - clearance) {
+        const lift = markBox.bottom - (navBox.top - clearance);
+        const nextTop = Math.max(2, markBox.top - lift);
+        const applied = markBox.top - nextTop;
+        const current = brand.style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
+        const dx = current ? Number(current[1]) : 0;
+        const dy = current ? Number(current[2]) : 0;
+        brand.style.transform = `translate(${dx}px, ${dy - applied}px)`;
+      }
+    } else if (!narrowHeader()) {
+      const switchEnd = compact.menuSwitch || compact.logoSwitch;
+      placeAt(logoSwitch, lerpBox(start.logoSwitch, switchEnd, progress));
+    } else {
+      placeAt(logoSwitch, lerpBox(start.logoSwitch, compact.logoSwitch, progress));
+      if (advancedMode()) placeAt(navToggle, lerpBox(start.toggle, compact.toggle, progress));
     }
   };
 
@@ -189,6 +367,10 @@ if (header) {
   applyHeader();
   window.addEventListener("scroll", syncHeader, { passive: true });
   window.addEventListener("resize", () => {
+    readSizes();
+    applyHeader();
+  });
+  window.addEventListener("ned-mode-change", () => {
     readSizes();
     applyHeader();
   });
