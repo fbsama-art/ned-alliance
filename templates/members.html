@@ -35,29 +35,80 @@
       {% elif member.squads.is_empty() %}
       <p class="member-nosquad">No squad recording is stored for this player.</p>
       {% else %}
-      <ul class="member-squads">
-        {% for squad in member.squads %}
-        <li class="member-squad">
-          <p class="member-squad-top"><span>{{ squad.label }}</span><span>Power {{ squad.power }}</span></p>
-          {% if squad.heroes.is_empty() %}
-          <p class="member-squad-heroes">No heroes recorded</p>
-          {% else %}
-          <ul class="member-squad-heroes">
-            {% for hero in squad.heroes %}
-            <li>
-              {% if hero.image != "" %}
-              <img src="{{ hero.image }}" alt="" width="36" height="36" loading="lazy">
-              {% else %}
-              <span class="hero-letter">{{ hero.initial }}</span>
+      <section class="member-squad-panel">
+        <header class="member-squad-panel-head">
+          <h2>Squads</h2>
+        </header>
+        {% if member.has_top_hero %}
+        <div class="member-best">
+          <span class="member-best-face {{ member.top_hero.hero.quality }}">
+            {% if member.top_hero.hero.image != "" %}
+            <img src="{{ member.top_hero.hero.image }}" alt="" width="52" height="52" loading="lazy">
+            {% else %}
+            <span class="hero-letter">{{ member.top_hero.hero.initial }}</span>
+            {% endif %}
+            <span class="member-hero-level">{{ member.top_hero.hero.level }}</span>
+          </span>
+          <span class="member-best-copy">
+            <small>Best hero</small>
+            <strong>{{ member.top_hero.hero.name }}</strong>
+            <span>{{ member.top_hero.detail }}</span>
+          </span>
+        </div>
+        {% endif %}
+        <ul class="member-squads">
+          {% for squad in member.squads %}
+          <li class="member-squad">
+            <header class="member-squad-top">
+              <span class="member-squad-num">{{ squad.number }}</span>
+              <strong>{{ squad.label }}</strong>
+              <span class="member-squad-power"><small>Power</small><b>{{ squad.power }}</b></span>
+            </header>
+            {% if squad.heroes.is_empty() %}
+            <p class="member-squad-empty">No heroes recorded</p>
+            {% else %}
+            <ul class="member-squad-heroes">
+              {% for hero in squad.heroes %}
+              <li>
+                <span class="member-hero-face {{ hero.quality }}">
+                  {% if hero.image != "" %}
+                  <img src="{{ hero.image }}" alt="" width="56" height="56" loading="lazy">
+                  {% else %}
+                  <span class="hero-letter">{{ hero.initial }}</span>
+                  {% endif %}
+                  <span class="member-hero-level">{{ hero.level }}</span>
+                </span>
+                <span class="member-hero-name">{{ hero.name }}</span>
+                {% if hero.stars != "" %}
+                <span class="member-hero-stars">★{{ hero.stars }}</span>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+            <p class="member-squad-troops">
+              <span>Troops</span>
+              {% if squad.has_load %}
+              <span class="member-troop-bar" aria-hidden="true"><span style="width: {{ squad.troop_pct }}%"></span></span>
               {% endif %}
-              <span>{{ hero.name }} · Lv {{ hero.level }}</span>
-            </li>
-            {% endfor %}
-          </ul>
-          {% endif %}
-        </li>
-        {% endfor %}
-      </ul>
+              <b>{{ squad.troop_text }}</b>
+            </p>
+            {% if !squad.troops.is_empty() %}
+            <ul class="member-troop-list">
+              {% for troop in squad.troops %}
+              <li>
+                <img src="{{ troop.image }}" alt="" width="28" height="28" loading="lazy">
+                <span>T{{ troop.tier }}</span>
+                <b>{{ troop.count }}</b>
+              </li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+            <p class="member-squad-seen">Last seen {{ squad.seen }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
       {% endif %}
     </article>
     {% endfor %}
