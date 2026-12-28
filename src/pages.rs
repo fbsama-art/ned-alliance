@@ -59,13 +59,10 @@ fn render_html<T: Template>(template: T) -> Result<String, askama::Error> {
 }
 
 fn home_template() -> HomeTemplate {
-    home_template_with(crate::tracker::alliance_card(), crate::tracker::faces())
+    home_template_with(crate::tracker::faces())
 }
 
-fn home_template_with(
-    alliance: crate::tracker::AllianceCard,
-    faces: Vec<crate::tracker::FaceView>,
-) -> HomeTemplate {
+fn home_template_with(faces: Vec<crate::tracker::FaceView>) -> HomeTemplate {
     let today_number = today_duel_number().unwrap_or(0);
     HomeTemplate {
         title: "NED · Noble Elite Destroyers",
@@ -77,28 +74,15 @@ fn home_template_with(
         combat: COMBAT_SOLDIER,
         chests: RAVEN_CHESTS,
         sanctuary: sanctuary_choices(),
-        alliance,
         ranks: crate::rankings::board(today_number, &faces),
     }
 }
 
 pub async fn home() -> Response {
-    let loaded = tokio::task::spawn_blocking(|| {
-        (crate::tracker::alliance_card(), crate::tracker::faces())
-    })
-    .await
-    .unwrap_or_else(|_| {
-        (
-            crate::tracker::AllianceCard {
-                leader: "IKS-HdeN".to_string(),
-                power: "3,911,802,018".to_string(),
-                members: "93 / 100".to_string(),
-                note: "Power and members are the figures recorded on 24 December 2026. They are not a live reading.".to_string(),
-            },
-            Vec::new(),
-        )
-    });
-    render(home_template_with(loaded.0, loaded.1))
+    let faces = tokio::task::spawn_blocking(crate::tracker::faces)
+        .await
+        .unwrap_or_else(|_| Vec::new());
+    render(home_template_with(faces))
 }
 
 pub async fn today() -> Response {
@@ -191,18 +175,22 @@ pub async fn members() -> Response {
         .await
         .unwrap_or_else(|_| crate::tracker::Roster {
             live: false,
-            leader: "IKS-HdeN".to_string(),
-            power: "3,911,802,018".to_string(),
+            leader: String::new(),
+            power: String::new(),
             card_power: String::new(),
             missing_power: Vec::new(),
-            members: "93 / 100".to_string(),
-            note: "Power and members are the figures recorded on 24 December 2026. They are not a live reading.".to_string(),
+            members: String::new(),
+            note: String::new(),
             rows: Vec::new(),
         });
-    render(members_template(roster))
+    render(members_template_with(roster))
 }
 
-fn members_template(roster: crate::tracker::Roster) -> MembersTemplate {
+fn members_template() -> MembersTemplate {
+    members_template_with(crate::tracker::roster())
+}
+
+fn members_template_with(roster: crate::tracker::Roster) -> MembersTemplate {
     MembersTemplate {
         title: "Members · NED",
         nav: nav("/members"),
@@ -333,7 +321,6 @@ struct HomeTemplate {
     combat: &'static [CombatRow],
     chests: &'static [TrainRow],
     sanctuary: Vec<SanctuaryChoice>,
-    alliance: crate::tracker::AllianceCard,
     ranks: crate::rankings::RankBoard,
 }
 
@@ -1225,7 +1212,7 @@ pub fn export_site(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     )?;
     write_page(
         out_dir.join("members/index.html"),
-        render_html(members_template(crate::tracker::roster()))?,
+        render_html(members_template())?,
     )?;
     write_page(
         out_dir.join("sanctuary/index.html"),
@@ -1292,6 +1279,127 @@ fn copy_dir(from: &Path, to: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod members_page_tests {
+    use askama::Template;
+
+    fn sample_roster() -> crate::tracker::Roster {
+        crate::tracker::Roster {
+            live: true,
+            leader: "Leader".to_string(),
+            power: "1,000".to_string(),
+            card_power: String::new(),
+            missing_power: Vec::new(),
+            members: "2 / 100".to_string(),
+            note: "Tracker copy of the alliance card.".to_string(),
+            rows: vec![
+                crate::tracker::MemberView {
+                    name: "Alpha".to_string(),
+                    rank: "R5".to_string(),
+                    sanctuary: "27".to_string(),
+                    power: "1,000".to_string(),
+                    kills: "42".to_string(),
+                    avatar: "/static/faces/alpha.png".to_string(),
+                    frame: String::new(),
+                    initial: "A".to_string(),
+                    squads: vec![crate::tracker::SquadView {
+                        number: "1".to_string(),
+                        label: "Squad 1".to_string(),
+                        power: "1.0M".to_string(),
+                        troop_text: "10 / 20".to_string(),
+                        troop_pct: "50".to_string(),
+                        has_load: true,
+                        troops: Vec::new(),
+                        heroes: vec![crate::tracker::HeroView {
+                            name: "Hero".to_string(),
+                            level: "40".to_string(),
+                            image: String::new(),
+                            initial: "H".to_string(),
+                            stars: String::new(),
+                            quality: String::new(),
+                            awaken: String::new(),
+                            tier: String::new(),
+                        }],
+                        seen: "date unknown".to_string(),
+                    }],
+                    has_top_hero: false,
+                    top_hero: crate::tracker::TopHeroView {
+                        hero: crate::tracker::HeroView {
+                            name: String::new(),
+                            level: String::new(),
+                            image: String::new(),
+                            initial: "?".to_string(),
+                            stars: String::new(),
+                            quality: String::new(),
+                            awaken: String::new(),
+                            tier: String::new(),
+                        },
+                        detail: String::new(),
+                    },
+                    search: "alpha r5 27".to_string(),
+                },
+                crate::tracker::MemberView {
+                    name: "Bravo".to_string(),
+                    rank: "R4".to_string(),
+                    sanctuary: "20".to_string(),
+                    power: "800".to_string(),
+                    kills: "—".to_string(),
+                    avatar: String::new(),
+                    frame: String::new(),
+                    initial: "B".to_string(),
+                    squads: Vec::new(),
+                    has_top_hero: false,
+                    top_hero: crate::tracker::TopHeroView {
+                        hero: crate::tracker::HeroView {
+                            name: String::new(),
+                            level: String::new(),
+                            image: String::new(),
+                            initial: "?".to_string(),
+                            stars: String::new(),
+                            quality: String::new(),
+                            awaken: String::new(),
+                            tier: String::new(),
+                        },
+                        detail: String::new(),
+                    },
+                    search: "bravo r4 20".to_string(),
+                },
+            ],
+        }
+    }
+
+    #[test]
+    fn members_page_lists_power_kills_squads_and_images() {
+        let html = super::members_template_with(sample_roster())
+            .render()
+            .expect("members template");
+        assert!(html.contains(">Members<"));
+        assert!(html.contains("href=\"/members\""));
+        assert!(html.contains("aria-current=\"page\""));
+        assert!(html.contains("data-members-page"));
+        assert!(html.contains("Alpha"));
+        assert!(html.contains("1,000"));
+        assert!(html.contains("42"));
+        assert!(html.contains("Squad 1"));
+        assert!(html.contains("/static/faces/alpha.png"));
+        assert!(html.contains("member-avatar is-letter"));
+        assert!(html.contains(">B</span>"));
+        assert!(html.contains("No squad recording is stored for this player."));
+        assert!(!html.contains("Find a member"));
+    }
+
+    #[test]
+    fn home_page_omits_alliance_snapshot() {
+        let html = super::home_template().render().expect("home template");
+        assert!(!html.contains("hero-stats"));
+        assert!(!html.contains("data-home-leader"));
+        assert!(!html.contains("data-home-power"));
+        assert!(!html.contains("data-home-members"));
+        assert!(!html.contains("Alliance snapshot"));
+        assert!(!html.contains("Leader, power, and member count"));
+    }
 }
 
 #[cfg(test)]

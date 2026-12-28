@@ -1298,38 +1298,6 @@ tr.milestone { box-shadow: inset 3px 0 0 var(--gold); }
   outline-color: #fff;
 }
 
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 18px 0 10px;
-}
-
-.stat-grid div {
-  padding: 12px 14px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-top: 2px solid var(--gold);
-}
-
-.stat-grid dt {
-  margin: 0 0 4px;
-  color: var(--gold);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.stat-grid dd {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 1.05rem;
-  color: var(--gold-bright);
-}
-
-.hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
 .calendar-now {
   margin: 0 0 16px;
   color: var(--gold-strong);
@@ -1468,9 +1436,7 @@ code {
   }
 
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .calendar-week,
-  .stat-grid,
-  .hero-stats { grid-template-columns: 1fr; }
+  .calendar-week { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 900px) {
@@ -1691,7 +1657,6 @@ code {
 .note-panel,
 .calendar-day,
 .code-card,
-.stat-grid div,
 .sanctuary-step,
 .faq-item,
 .day-block {
@@ -1704,8 +1669,7 @@ code {
 .guide-card,
 .today-card,
 .calendar-day,
-.code-card,
-.stat-grid div {
+.code-card {
   border-top: 1px solid var(--line);
 }
 
@@ -1723,7 +1687,6 @@ code {
 .num,
 .duel-score,
 .duel-score span,
-.stat-grid dd,
 .duel-level-grid strong,
 .combat-table td.num,
 .duel-task-table td.num {
@@ -1942,6 +1905,131 @@ code {
 
 @media (min-width: 980px) {
   .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.page-members .caveat {
+  margin-top: 14px;
+}
+
+.member-list {
+  display: grid;
+  gap: 14px;
+}
+
+.member-row {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg-elev);
+}
+
+.member-head {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.member-id {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.member-name {
+  overflow-wrap: anywhere;
+}
+
+.member-meta,
+.member-stat small,
+.member-nosquad,
+.member-squad-heroes {
+  color: var(--muted);
+}
+
+.member-stat {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  min-width: 5.5rem;
+}
+
+.member-stat b {
+  font-variant-numeric: tabular-nums;
+}
+
+.member-nosquad {
+  margin: 12px 0 0;
+}
+
+.member-squads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-squad {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #101010;
+}
+
+.member-squad-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.member-squad-heroes {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-squad-heroes li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.member-squad-heroes img,
+.member-squad-heroes .hero-letter {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #1c1c1c;
+  flex: none;
+}
+
+.member-squad-heroes .hero-letter {
+  display: grid;
+  place-items: center;
+  color: #f6f6f4;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .member-head {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .member-stat {
+    justify-items: start;
+    min-width: 0;
+  }
+  .member-stat {
+    grid-column: 2;
+  }
+  .member-squads {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
