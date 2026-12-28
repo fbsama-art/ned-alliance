@@ -12,7 +12,10 @@ if (databaseUrl === "") {
 // not passed. Page opens still read the saved snapshot and do not call this.
 const result = await refreshTrackerSnapshot({ force: true });
 console.log(`tracker refresh: ${result.reason}`);
-if (!result.refreshed) {
+if (result.reason === "quota") {
+  // The saved snapshot stays in place, so a used-up quota does not stop a publish.
+  console.log("tracker refresh: every key is out of quota, keeping the saved snapshot");
+} else if (!result.refreshed) {
   console.error(`tracker refresh failed: ${result.reason}`);
   process.exit(1);
 }

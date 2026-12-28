@@ -1,4 +1,5 @@
 use std::{
+    collections::BTreeMap,
     fs,
     path::{Path, PathBuf},
     sync::{Mutex, OnceLock},
@@ -9,6 +10,14 @@ use chrono::{Duration as ChronoDuration, TimeZone, Utc};
 use serde::{Deserialize, Serialize};
 
 const API: &str = "https://api.lastasylumtracker.com";
+/// Tried in this order. Logs and saved state use these names, never the values.
+const KEY_NAMES: [&str; 5] = [
+    "LAP_API_KEY",
+    "LAP_API_KEY_2",
+    "LAP_API_KEY_3",
+    "LAP_API_KEY_4",
+    "LAP_API_KEY_5",
+];
 const GIFT_PAGE: &str =
     "https://lastasylumtracker.com/blog/active-gift-codes-and-how-to-redeem-ios-android";
 const USER_AGENT: &str = "Mozilla/5.0 (compatible; NED-Alliance-Guide/1.0)";
@@ -184,8 +193,19 @@ struct SavedRoster {
 
 #[derive(Clone, Default, Serialize, Deserialize)]
 struct QuotaState {
-    blocked_until: Option<i64>,
-    remaining: Option<u64>,
+    #[serde(default)]
+    keys: BTreeMap<String, KeyQuota>,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
+struct KeyQuota {
+    remaining: u64,
+    resets_at: i64,
+}
+
+struct ApiKey {
+    name: &'static str,
+    value: String,
 }
 
 struct Memory {
@@ -225,12 +245,9 @@ pub fn start_refresh_loop() {
 fn refresh_wait() -> Duration {
     with_memory(|state| {
         load_disk_locked(state);
-        let now = Utc::now().timestamp();
-        if let Some(until) = state.quota.blocked_until {
-            if until > now {
-                let secs = (until - now).clamp(1, 60) as u64;
-                return Duration::from_secs(secs);
-            }
+        if let Some(until) = all_keys_blocked_until(state) {
+            let secs = (until - Utc::now().timestamp()).clamp(1, 60) as u64;
+            return Duration::from_secs(secs);
         }
         Duration::from_secs(30)
     })
@@ -400,11 +417,7 @@ fn refresh_if_needed() {
     let _guard = refresh_lock().lock().unwrap_or_else(|err| err.into_inner());
     let should_refresh = with_memory(|state| {
         load_disk_locked(state);
-        clear_expired_quota_locked(state);
-        if !api_key_ready() {
-            return false;
-        }
-        if quota_blocked_locked(state) {
+        if configured_keys().is_empty() || all_keys_blocked_until(state).is_some() {
             return false;
         }
         if state.snapshot.is_none() {
@@ -420,7 +433,7 @@ fn refresh_if_needed() {
         if age < cache_for().as_secs() as i64 {
             return false;
         }
-        if let Some(remaining) = state.quota.remaining {
+        if let Some(remaining) = known_remaining(state) {
             let needed = 1 + saved.roster.rows.len() as u64;
             if remaining < needed {
                 tracing::info!(
@@ -452,7 +465,7 @@ fn refresh_if_needed() {
         Err(err) => {
             tracing::warn!("tracker roster unavailable: {err}");
             with_memory(|state| {
-                if quota_blocked_locked(state) {
+                if all_keys_blocked_until(state).is_some() {
                     state.refresh_after_unblock = true;
                 }
             });
@@ -472,21 +485,17 @@ fn fallback_roster() -> Roster {
 }
 
 fn load_roster(previous: Option<&Roster>) -> Result<(Roster, Vec<FaceView>), String> {
-    let key = std::env::var("LAP_API_KEY").map_err(|_| "LAP_API_KEY is not set".to_string())?;
-    if key.trim().is_empty() {
-        return Err("LAP_API_KEY is empty".to_string());
-    }
-
+    // Keys the tracker refused with 401. They are tried again on the next refresh.
+    let mut rejected = Vec::new();
     let client = reqwest::blocking::Client::builder()
         .user_agent(USER_AGENT)
         .timeout(Duration::from_secs(20))
         .build()
         .map_err(|err| err.to_string())?;
 
-    let alliance: AllianceResponse = get_json(&client, &key, "/v1/alliances/315/NED")?;
+    let alliance: AllianceResponse = get_json(&client, &mut rejected, "/v1/alliances/315/NED")?;
     let mut rows = Vec::new();
     let mut faces = Vec::new();
-    let mut stop_profiles = false;
     for member in alliance.members.unwrap_or_default() {
         let raw_name = member.name.clone();
         let nick_name = member.nick_name.clone();
@@ -511,27 +520,20 @@ fn load_roster(previous: Option<&Roster>) -> Result<(Roster, Vec<FaceView>), Str
         });
 
         if let Some(uid) = member.uid {
-            if stop_profiles || quota_blocked() {
-                stop_profiles = true;
-            } else {
-                match get_json::<PlayerResponse>(&client, &key, &format!("/v1/players/{uid}")) {
-                    Ok(player) => {
-                        if player.kills.is_some() {
-                            kills = player.kills;
-                        }
-                        let mut recorded = player.squads.unwrap_or_default();
-                        recorded.sort_by_key(|squad| squad.squad.unwrap_or(0));
-                        let top = top_hero(&recorded);
-                        squads = recorded.into_iter().map(squad_view).collect();
-                        top_hero_view = top;
+            match get_json::<PlayerResponse>(&client, &mut rejected, &format!("/v1/players/{uid}")) {
+                Ok(player) => {
+                    if player.kills.is_some() {
+                        kills = player.kills;
                     }
-                    Err(err) => {
-                        tracing::warn!("tracker profile {uid} unavailable: {err}");
-                        if quota_blocked() {
-                            stop_profiles = true;
-                        }
-                    }
+                    let mut recorded = player.squads.unwrap_or_default();
+                    recorded.sort_by_key(|squad| squad.squad.unwrap_or(0));
+                    let top = top_hero(&recorded);
+                    squads = recorded.into_iter().map(squad_view).collect();
+                    top_hero_view = top;
                 }
+                // Without a usable key the reading cannot be completed, so the last one stays.
+                Err(err) if next_key(&rejected).is_none() => return Err(err),
+                Err(err) => tracing::warn!("tracker profile {uid} unavailable: {err}"),
             }
         }
 
@@ -961,32 +963,60 @@ fn hero_image(id: Option<u64>) -> String {
 
 fn get_json<T: for<'de> Deserialize<'de>>(
     client: &reqwest::blocking::Client,
-    key: &str,
+    rejected: &mut Vec<&'static str>,
     path: &str,
 ) -> Result<T, String> {
-    let response = client
-        .get(format!("{}{path}", api_base()))
-        .header("Authorization", format!("Bearer {key}"))
-        .header("Accept", "application/json")
-        .send()
-        .map_err(|err| err.to_string())?;
-    let status = response.status();
-    remember_quota_headers(response.headers());
-    if status.as_u16() == 429 {
-        block_quota_until_reset();
-        return Err(format!("{path} returned {status}"));
+    loop {
+        let Some(key) = next_key(rejected) else {
+            return Err(format!("{path}: no tracker key can be used"));
+        };
+        let reset = next_quota_reset();
+        let response = client
+            .get(format!("{}{path}", api_base()))
+            .header("Authorization", format!("Bearer {}", key.value))
+            .header("Accept", "application/json")
+            .send()
+            .map_err(|err| err.to_string())?;
+        let status = response.status();
+        let remaining = if status.as_u16() == 429 {
+            Some(0)
+        } else {
+            remaining_from(response.headers())
+        };
+        if let Some(remaining) = remaining {
+            remember_quota(key.name, remaining, reset);
+        }
+        match status.as_u16() {
+            429 => tracing::info!("{} has no tracker quota left", key.name),
+            401 => {
+                tracing::warn!("{} was refused by the tracker", key.name);
+                rejected.push(key.name);
+            }
+            _ if status.is_success() => {
+                return response.json::<T>().map_err(|err| err.to_string());
+            }
+            _ => return Err(format!("{path} returned {status}")),
+        }
     }
-    if !status.is_success() {
-        return Err(format!("{path} returned {status}"));
-    }
-    response.json::<T>().map_err(|err| err.to_string())
 }
 
-fn api_key_ready() -> bool {
-    std::env::var("LAP_API_KEY")
-        .ok()
-        .map(|value| !value.trim().is_empty())
-        .unwrap_or(false)
+fn configured_keys() -> Vec<ApiKey> {
+    KEY_NAMES
+        .into_iter()
+        .filter_map(|name| {
+            let value = std::env::var(name).ok()?.trim().to_string();
+            (!value.is_empty()).then_some(ApiKey { name, value })
+        })
+        .collect()
+}
+
+fn next_key(rejected: &[&'static str]) -> Option<ApiKey> {
+    with_memory(|state| {
+        load_disk_locked(state);
+        configured_keys()
+            .into_iter()
+            .find(|key| !rejected.contains(&key.name) && blocked_until(state, key.name).is_none())
+    })
 }
 
 fn api_base() -> String {
@@ -1087,59 +1117,55 @@ fn write_json<T: Serialize>(path: &Path, value: &T) {
     }
 }
 
-fn remember_quota_headers(headers: &reqwest::header::HeaderMap) {
-    let remaining = headers
+fn remaining_from(headers: &reqwest::header::HeaderMap) -> Option<u64> {
+    headers
         .get("X-RateLimit-Remaining")
         .and_then(|value| value.to_str().ok())
-        .and_then(|value| value.parse::<u64>().ok());
-    if remaining.is_none() {
-        return;
-    }
+        .and_then(|value| value.parse::<u64>().ok())
+}
+
+fn remember_quota(name: &str, remaining: u64, resets_at: i64) {
     with_memory(|state| {
         load_disk_locked(state);
-        state.quota.remaining = remaining;
-        if remaining == Some(0) {
-            state.quota.blocked_until = Some(next_quota_reset());
-            state.refresh_after_unblock = true;
-        }
+        state
+            .quota
+            .keys
+            .insert(name.to_string(), KeyQuota { remaining, resets_at });
         persist_quota(&state.quota);
     });
 }
 
-fn block_quota_until_reset() {
-    with_memory(|state| {
-        load_disk_locked(state);
-        state.quota.remaining = Some(0);
-        state.quota.blocked_until = Some(next_quota_reset());
-        state.refresh_after_unblock = true;
-        persist_quota(&state.quota);
-    });
-}
-
-fn quota_blocked() -> bool {
-    with_memory(|state| {
-        load_disk_locked(state);
-        clear_expired_quota_locked(state);
-        quota_blocked_locked(state)
-    })
-}
-
-fn quota_blocked_locked(state: &Memory) -> bool {
+/// The saved count for a key, until the reset that makes it out of date.
+fn current_quota<'a>(state: &'a Memory, name: &str) -> Option<&'a KeyQuota> {
     state
         .quota
-        .blocked_until
-        .map(|until| until > Utc::now().timestamp())
-        .unwrap_or(false)
+        .keys
+        .get(name)
+        .filter(|quota| quota.resets_at > Utc::now().timestamp())
 }
 
-fn clear_expired_quota_locked(state: &mut Memory) {
-    if let Some(until) = state.quota.blocked_until {
-        if until <= Utc::now().timestamp() {
-            state.quota.blocked_until = None;
-            state.quota.remaining = None;
-            persist_quota(&state.quota);
-        }
-    }
+fn blocked_until(state: &Memory, name: &str) -> Option<i64> {
+    current_quota(state, name)
+        .filter(|quota| quota.remaining == 0)
+        .map(|quota| quota.resets_at)
+}
+
+/// The first reset, when every configured key is out of quota.
+fn all_keys_blocked_until(state: &Memory) -> Option<i64> {
+    configured_keys()
+        .iter()
+        .map(|key| blocked_until(state, key.name))
+        .collect::<Option<Vec<_>>>()?
+        .into_iter()
+        .min()
+}
+
+/// Requests left across the configured keys, or `None` when any key has no known count.
+fn known_remaining(state: &Memory) -> Option<u64> {
+    configured_keys()
+        .iter()
+        .map(|key| current_quota(state, key.name).map(|quota| quota.remaining))
+        .sum()
 }
 
 fn next_quota_reset() -> i64 {
@@ -1210,6 +1236,47 @@ mod roster_cache_tests {
         base: String,
         calls: Arc<AtomicUsize>,
         mode: Arc<Mutex<MockMode>>,
+        exhausted: Arc<Mutex<Vec<&'static str>>>,
+        keys_seen: Arc<Mutex<Vec<String>>>,
+    }
+
+    // The tests share process environment variables and the global roster memory.
+    static SERIAL: Mutex<()> = Mutex::new(());
+
+    fn use_test_state(name: &str, mock: &MockTracker, keys: &[(&str, &str)]) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("ned-{name}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).expect("test dir");
+        for name in KEY_NAMES {
+            std::env::remove_var(name);
+        }
+        for (name, value) in keys {
+            std::env::set_var(name, value);
+        }
+        std::env::set_var("LAP_API_BASE", &mock.base);
+        std::env::set_var("LAP_CACHE_SECS", "0");
+        std::env::set_var("LAP_ROSTER_CACHE", dir.join("roster-cache.json"));
+        std::env::set_var("LAP_ROSTER_PUBLIC", dir.join("missing-public.json"));
+        std::env::set_var("LAP_QUOTA_STATE", dir.join("tracker-quota.json"));
+        reset_for_tests();
+        dir
+    }
+
+    fn clear_test_state(dir: &Path) {
+        let _ = fs::remove_dir_all(dir);
+        for name in KEY_NAMES {
+            std::env::remove_var(name);
+        }
+        for name in [
+            "LAP_API_BASE",
+            "LAP_CACHE_SECS",
+            "LAP_ROSTER_CACHE",
+            "LAP_ROSTER_PUBLIC",
+            "LAP_QUOTA_STATE",
+        ] {
+            std::env::remove_var(name);
+        }
+        reset_for_tests();
     }
 
     #[derive(Clone)]
@@ -1228,6 +1295,10 @@ mod roster_cache_tests {
         }));
         let calls_thread = calls.clone();
         let mode_thread = mode.clone();
+        let exhausted = Arc::new(Mutex::new(Vec::new()));
+        let exhausted_thread = exhausted.clone();
+        let keys_seen = Arc::new(Mutex::new(Vec::new()));
+        let keys_thread = keys_seen.clone();
         thread::spawn(move || {
             for stream in listener.incoming() {
                 let Ok(mut stream) = stream else { continue };
@@ -1240,7 +1311,16 @@ mod roster_cache_tests {
                     .and_then(|line| line.split_whitespace().nth(1))
                     .unwrap_or("/");
                 calls_thread.fetch_add(1, Ordering::SeqCst);
-                let mode = mode_thread.lock().unwrap().clone();
+                let key = request
+                    .lines()
+                    .find_map(|line| line.split_once("Bearer ").map(|(_, key)| key.trim().to_string()))
+                    .unwrap_or_default();
+                let mode = if exhausted_thread.lock().unwrap().contains(&key.as_str()) {
+                    MockMode::QuotaExceeded
+                } else {
+                    mode_thread.lock().unwrap().clone()
+                };
+                keys_thread.lock().unwrap().push(key);
                 let (status, body) = match mode {
                     MockMode::QuotaExceeded => (
                         "429 Too Many Requests",
@@ -1271,26 +1351,16 @@ mod roster_cache_tests {
             base: format!("http://{addr}"),
             calls,
             mode,
+            exhausted,
+            keys_seen,
         }
     }
 
     #[test]
     fn keeps_last_roster_when_refresh_fails_then_updates_after_success() {
+        let _serial = SERIAL.lock().unwrap_or_else(|err| err.into_inner());
         let mock = spawn_mock();
-        let dir = std::env::temp_dir().join(format!("ned-roster-cache-{}", std::process::id()));
-        let _ = fs::create_dir_all(&dir);
-        let roster_path = dir.join("roster-cache.json");
-        let quota_path = dir.join("tracker-quota.json");
-        let _ = fs::remove_file(&roster_path);
-        let _ = fs::remove_file(&quota_path);
-
-        std::env::set_var("LAP_API_KEY", "test-key");
-        std::env::set_var("LAP_API_BASE", &mock.base);
-        std::env::set_var("LAP_CACHE_SECS", "0");
-        std::env::set_var("LAP_ROSTER_CACHE", &roster_path);
-        std::env::set_var("LAP_ROSTER_PUBLIC", dir.join("missing-public.json"));
-        std::env::set_var("LAP_QUOTA_STATE", &quota_path);
-        reset_for_tests();
+        let dir = use_test_state("roster-cache", &mock, &[("LAP_API_KEY", "test-key")]);
 
         let first = roster();
         assert!(first.live);
@@ -1302,7 +1372,7 @@ mod roster_cache_tests {
         assert!(alliance_card().note.is_empty());
         assert!(first.note.contains("stored reading"));
         assert_eq!(faces().len(), 1);
-        assert!(roster_path.is_file());
+        assert!(dir.join("roster-cache.json").is_file());
         let calls_after_success = mock.calls.load(Ordering::SeqCst);
         assert!(calls_after_success >= 2);
 
@@ -1328,9 +1398,9 @@ mod roster_cache_tests {
             power: 2500,
         };
         with_memory(|state| {
-            state.quota.blocked_until = Some(Utc::now().timestamp() - 1);
-            state.quota.remaining = Some(0);
-            state.refresh_after_unblock = true;
+            for quota in state.quota.keys.values_mut() {
+                quota.resets_at = Utc::now().timestamp() - 1;
+            }
             persist_quota(&state.quota);
         });
         let updated = roster();
@@ -1339,14 +1409,64 @@ mod roster_cache_tests {
         assert_eq!(alliance_card().leader, "Bravo");
         assert_eq!(faces()[0].name, "Bravo");
 
-        let _ = fs::remove_file(&roster_path);
-        let _ = fs::remove_file(&quota_path);
-        std::env::remove_var("LAP_API_KEY");
-        std::env::remove_var("LAP_API_BASE");
-        std::env::remove_var("LAP_CACHE_SECS");
-        std::env::remove_var("LAP_ROSTER_CACHE");
-        std::env::remove_var("LAP_ROSTER_PUBLIC");
-        std::env::remove_var("LAP_QUOTA_STATE");
+        clear_test_state(&dir);
+    }
+
+    #[test]
+    fn switches_keys_on_quota_and_skips_empty_ones() {
+        let _serial = SERIAL.lock().unwrap_or_else(|err| err.into_inner());
+        let mock = spawn_mock();
+        let dir = use_test_state(
+            "key-switch",
+            &mock,
+            &[
+                ("LAP_API_KEY", "one"),
+                ("LAP_API_KEY_2", ""),
+                ("LAP_API_KEY_3", "  "),
+                ("LAP_API_KEY_4", "four"),
+                ("LAP_API_KEY_5", "five"),
+            ],
+        );
+        mock.exhausted.lock().unwrap().push("one");
+
+        assert_eq!(roster().rows[0].name, "Alpha");
+        assert_eq!(*mock.keys_seen.lock().unwrap(), ["one", "four", "four"]);
+
+        // A restart reads the saved quota state and does not try the used-up key again.
         reset_for_tests();
+        mock.keys_seen.lock().unwrap().clear();
+        assert_eq!(roster().rows[0].name, "Alpha");
+        assert_eq!(*mock.keys_seen.lock().unwrap(), ["four", "four"]);
+        let saved = fs::read_to_string(dir.join("tracker-quota.json")).unwrap();
+        assert!(saved.contains("LAP_API_KEY_4") && !saved.contains("four"));
+
+        clear_test_state(&dir);
+    }
+
+    #[test]
+    fn keeps_last_roster_without_calls_when_all_five_keys_are_exhausted() {
+        let _serial = SERIAL.lock().unwrap_or_else(|err| err.into_inner());
+        let mock = spawn_mock();
+        let values = ["one", "two", "three", "four", "five"];
+        let keys = KEY_NAMES.into_iter().zip(values).collect::<Vec<_>>();
+        let dir = use_test_state("all-exhausted", &mock, &keys);
+        assert_eq!(roster().power, "1,000");
+
+        *mock.mode.lock().unwrap() = MockMode::Roster {
+            name: "Bravo",
+            power: 2500,
+        };
+        mock.exhausted.lock().unwrap().extend(values);
+        mock.keys_seen.lock().unwrap().clear();
+        assert_eq!(roster().power, "1,000");
+        assert_eq!(*mock.keys_seen.lock().unwrap(), values);
+
+        reset_for_tests();
+        let kept = roster();
+        assert!(kept.live);
+        assert_eq!(kept.rows[0].name, "Alpha");
+        assert_eq!(mock.keys_seen.lock().unwrap().len(), values.len());
+
+        clear_test_state(&dir);
     }
 }
