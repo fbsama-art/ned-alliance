@@ -15,6 +15,7 @@ const quota = new Map();
 const refused = new Set();
 let calls = [];
 let leader = "Alpha";
+let duringRefresh = async () => {};
 let server;
 let sql;
 let refreshTrackerSnapshot;
@@ -22,7 +23,9 @@ let refreshRoute;
 let rosterRoute;
 
 before(async () => {
-  server = createServer((request, response) => {
+  server = createServer(async (request, response) => {
+    // Port scanners on a dev machine also reach this server.
+    if (!request.url.startsWith("/v1/")) return response.writeHead(404).end();
     const key = (request.headers.authorization || "").replace("Bearer ", "");
     calls.push(key);
     const send = (status, body, headers = {}) => {
@@ -35,6 +38,7 @@ before(async () => {
     quota.set(key, left - 1);
     const headers = { "x-ratelimit-remaining": String(left - 1) };
     if (request.url === "/v1/alliances/315/NED") {
+      await duringRefresh();
       const members = Array.from({ length: MEMBERS }, (_, index) => ({
         uid: index + 1, name: `Member ${index + 1}`, rank_label: "R1", lv: 27, power: 100, active: 700,
       }));
@@ -46,6 +50,11 @@ before(async () => {
   process.env.LAP_API_BASE = `http://127.0.0.1:${server.address().port}`;
   process.env.CRON_SECRET = "test-cron-secret";
   ({ sql } = await import("../lib/db.js"));
+  // Shadows now() so a test can set the database time. A null time is the real clock.
+  await sql("create table public.test_clock as select null::timestamptz as at");
+  await sql(`create function public.now() returns timestamptz language sql as
+    'select coalesce((select at from public.test_clock), pg_catalog.now())'`);
+  await sql("set search_path = public, pg_catalog");
   ({ refreshTrackerSnapshot } = await import("../lib/tracker-refresh.js"));
   ({ GET: refreshRoute } = await import("../api/tracker-refresh.js"));
   ({ GET: rosterRoute } = await import("../api/roster.js"));
@@ -58,7 +67,9 @@ beforeEach(async () => {
   refused.clear();
   calls = [];
   leader = "Alpha";
+  duringRefresh = async () => {};
   setKeys(VALUES);
+  await setClock(null);
   await sql("delete from tracker_snapshot");
 });
 
@@ -66,6 +77,18 @@ function setKeys(values) {
   NAMES.forEach((name, index) => {
     process.env[name] = values[index] ?? "";
   });
+}
+
+const setClock = (at) => sql("update public.test_clock set at = $1::timestamptz", [at]);
+
+// Runs the refresh route the way the hourly cron calls it.
+async function cronAt(startedAt, finishedAt) {
+  await setClock(startedAt);
+  duringRefresh = () => setClock(finishedAt);
+  const response = await refreshRoute(
+    new Request("http://site.test/api/tracker-refresh", { headers: { authorization: "Bearer test-cron-secret" } }),
+  );
+  return (await response.json()).reason;
 }
 
 const keysUsed = () => [...new Set(calls)];
@@ -156,4 +179,46 @@ test("adding a key lifts the stop left by the previous keys", async () => {
   calls = [];
   assert.equal((await refreshTrackerSnapshot({ force: true })).reason, "ok");
   assert.deepEqual(keysUsed(), ["value-two"]);
+});
+
+test("each hourly run refreshes when it starts less than an hour after the last one finished", async () => {
+  assert.equal(await cronAt("2026-12-28T14:00:05Z", "2026-12-28T14:00:40Z"), "ok");
+  assert.equal(await cronAt("2026-12-28T15:00:02Z", "2026-12-28T15:00:45Z"), "ok");
+  assert.equal(await cronAt("2026-12-28T16:00:20Z", "2026-12-28T16:00:50Z"), "ok");
+  assert.equal(calls.length, 3 * (1 + MEMBERS));
+});
+
+test("a failed run does not delay the next hourly run", async () => {
+  VALUES.forEach((value) => refused.add(value));
+  assert.equal(await cronAt("2026-12-28T14:00:05Z"), "error");
+  assert.equal(await cronAt("2026-12-28T14:30:00Z"), "not_due");
+  refused.clear();
+  assert.equal(await cronAt("2026-12-28T15:00:02Z", "2026-12-28T15:00:40Z"), "ok");
+});
+
+test("repeated and overlapping calls refresh once in the same hour", async () => {
+  await setClock("2026-12-28T14:00:05Z");
+  const results = await Promise.all(Array.from({ length: 4 }, () => refreshTrackerSnapshot()));
+  assert.deepEqual(results.map((result) => result.reason).sort(), ["not_due", "not_due", "not_due", "ok"]);
+  assert.equal(await cronAt("2026-12-28T14:00:50Z"), "not_due");
+  assert.equal(await cronAt("2026-12-28T14:59:59Z"), "not_due");
+  assert.equal(calls.length, 1 + MEMBERS);
+});
+
+test("a run still going when the hour changes is not joined by a second one", async () => {
+  await setClock("2026-12-28T14:59:50Z");
+  let overlapping;
+  duringRefresh = async () => {
+    await setClock("2026-12-28T15:00:05Z");
+    overlapping = await refreshTrackerSnapshot();
+  };
+  assert.equal((await refreshTrackerSnapshot()).reason, "ok");
+  assert.equal(overlapping.reason, "not_due");
+  assert.equal(calls.length, 1 + MEMBERS);
+  assert.equal(await cronAt("2026-12-28T16:00:02Z", "2026-12-28T16:00:40Z"), "ok");
+});
+
+test("a run that was cut off does not block the next hour", async () => {
+  await sql("insert into tracker_snapshot (id, attempted_at, last_status) values (1, '2026-12-28T14:00:05Z', 'refreshing')");
+  assert.equal(await cronAt("2026-12-28T15:00:02Z", "2026-12-28T15:00:40Z"), "ok");
 });
