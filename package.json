@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node scripts/build-static.js && node scripts/migrate.mjs && node scripts/refresh-tracker.mjs",
     "dev": "node scripts/serve-app.js",
-    "refresh-tracker": "node scripts/refresh-tracker.mjs"
+    "refresh-tracker": "node scripts/refresh-tracker.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
