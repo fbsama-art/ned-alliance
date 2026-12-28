@@ -1679,12 +1679,12 @@ html:not([data-site-mode="advanced"]) .mode-toggle-name:nth-child(2) {
 }
 
 .mode-switch-menu {
-  display: none;
+  display: none !important;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-.site-header.is-compact .mode-switch-logo { display: none; }
-
-.site-header.is-compact .mode-switch-menu {
+.site-header.is-compact .mode-switch-logo {
   display: flex;
   position: absolute;
   top: 50%;
@@ -1693,17 +1693,6 @@ html:not([data-site-mode="advanced"]) .mode-toggle-name:nth-child(2) {
 }
 
 @media (min-width: 1101px) {
-  html[data-site-mode="advanced"] .site-header:not(.is-compact) .mode-switch-menu {
-    display: flex;
-    position: absolute;
-    right: 0;
-    bottom: 16px;
-  }
-
-  html[data-site-mode="advanced"] .site-header:not(.is-compact) .site-nav {
-    padding-right: 8px;
-  }
-
   .site-header.is-compact .header-inner {
     padding-right: 188px;
     padding-left: 56px;
