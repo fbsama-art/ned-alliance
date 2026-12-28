@@ -1385,6 +1385,8 @@ mod members_page_tests {
         assert!(html.contains("1,000"));
         assert!(html.contains("42"));
         assert!(html.contains("Squad 1"));
+        assert!(html.contains("member-squad-panel"));
+        assert!(html.contains("Last seen"));
         assert!(html.contains("/static/faces/alpha.png"));
         assert!(html.contains("member-avatar is-letter"));
         assert!(html.contains(">B</span>"));

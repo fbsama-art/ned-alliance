@@ -699,6 +699,14 @@ function memberFaceMarkup(row) {
   return face.outerHTML;
 }
 
+function heroFaceMarkup(hero, size) {
+  const quality = hero && (hero.quality === "q5" || hero.quality === "q4" || hero.quality === "q3") ? hero.quality : "";
+  const image = hero && typeof hero.image === "string" && hero.image.startsWith("/static/heroes/")
+    ? `<img src="${hero.image}" alt="" width="${size}" height="${size}" loading="lazy">`
+    : `<span class="hero-letter"></span>`;
+  return `<span class="member-hero-face ${quality}">${image}<span class="member-hero-level"></span></span>`;
+}
+
 function memberSquadMarkup(row) {
   if (row && row.profileMissing) {
     return `<p class="member-missing">Player profile is missing. Power, sanctuary, kills, and squads are not shown from the alliance card.</p>`;
@@ -707,19 +715,30 @@ function memberSquadMarkup(row) {
   if (!Array.isArray(squads) || !squads.length) {
     return `<p class="member-nosquad">No squad recording is stored for this player.</p>`;
   }
+  const top = row.topHero || row.top_hero;
+  const best = row.hasTopHero || row.has_top_hero
+    ? `<div class="member-best">${heroFaceMarkup(top && top.hero, 52).replace("member-hero-face", "member-best-face")}<span class="member-best-copy"><small>Best hero</small><strong></strong><span></span></span></div>`
+    : "";
   const items = squads.map((squad) => {
     const heroes = Array.isArray(squad.heroes) ? squad.heroes : [];
     const heroList = heroes.length
-      ? `<ul class="member-squad-heroes">${heroes.map((hero) => {
-          const image = typeof hero.image === "string" && hero.image.startsWith("/static/heroes/")
-            ? `<img src="${hero.image}" alt="" width="36" height="36" loading="lazy">`
-            : `<span class="hero-letter"></span>`;
-          return `<li>${image}<span></span></li>`;
+      ? `<ul class="member-squad-heroes">${heroes.map((hero) => `<li>${heroFaceMarkup(hero, 56)}<span class="member-hero-name"></span><span class="member-hero-stars"></span></li>`).join("")}</ul>`
+      : `<p class="member-squad-empty">No heroes recorded</p>`;
+    const troops = Array.isArray(squad.troops) ? squad.troops : [];
+    const troopList = troops.length
+      ? `<ul class="member-troop-list">${troops.map((troop) => {
+          const image = typeof troop.image === "string" && troop.image.startsWith("/static/troops/")
+            ? `<img src="${troop.image}" alt="" width="28" height="28" loading="lazy">`
+            : "";
+          return `<li>${image}<span></span><b></b></li>`;
         }).join("")}</ul>`
-      : `<p class="member-squad-heroes">No heroes recorded</p>`;
-    return `<li class="member-squad"><p class="member-squad-top"><span></span><span></span></p>${heroList}</li>`;
+      : "";
+    const bar = squad.hasLoad || squad.has_load
+      ? `<span class="member-troop-bar" aria-hidden="true"><span></span></span>`
+      : "";
+    return `<li class="member-squad"><header class="member-squad-top"><span class="member-squad-num"></span><strong></strong><span class="member-squad-power"><small>Power</small><b></b></span></header>${heroList}<p class="member-squad-troops"><span>Troops</span>${bar}<b></b></p>${troopList}<p class="member-squad-seen"></p></li>`;
   }).join("");
-  return `<ul class="member-squads">${items}</ul>`;
+  return `<section class="member-squad-panel"><header class="member-squad-panel-head"><h2>Squads</h2></header>${best}<ul class="member-squads">${items}</ul></section>`;
 }
 
 function bindMemberImages(root) {
@@ -757,24 +776,57 @@ function renderMembers(page, roster) {
     const stats = article.querySelectorAll(".member-stat b");
     if (stats[0]) stats[0].textContent = row.power || "—";
     if (stats[1]) stats[1].textContent = row.kills || "—";
+    const best = article.querySelector(".member-best");
+    const topHero = (row.topHero || row.top_hero || {}).hero || {};
+    if (best) {
+      const letter = best.querySelector(".hero-letter");
+      if (letter) letter.textContent = String(topHero.initial || "?").slice(0, 1);
+      const level = best.querySelector(".member-hero-level");
+      if (level) level.textContent = topHero.level || "—";
+      const name = best.querySelector("strong");
+      if (name) name.textContent = topHero.name || "Hero";
+      const detail = best.querySelector(".member-best-copy span:last-child");
+      if (detail) detail.textContent = (row.topHero || row.top_hero || {}).detail || "";
+    }
     const squadNodes = [...article.querySelectorAll(".member-squad")];
     (row.squads || []).forEach((squad, index) => {
       const node = squadNodes[index];
       if (!node) return;
-      const top = node.querySelectorAll(".member-squad-top span");
-      if (top[0]) top[0].textContent = squad.label || `Squad ${squad.number || ""}`;
-      if (top[1]) top[1].textContent = `Power ${squad.power || "—"}`;
-      const heroLetters = [...node.querySelectorAll(".hero-letter")];
-      heroLetters.forEach((letterNode, heroIndex) => {
-        const hero = (squad.heroes || [])[heroIndex];
-        letterNode.textContent = String((hero && hero.initial) || "?").slice(0, 1);
+      const number = node.querySelector(".member-squad-num");
+      if (number) number.textContent = squad.number || "";
+      const label = node.querySelector(".member-squad-top strong");
+      if (label) label.textContent = squad.label || `Squad ${squad.number || ""}`;
+      const power = node.querySelector(".member-squad-power b");
+      if (power) power.textContent = squad.power || "—";
+      const heroes = Array.isArray(squad.heroes) ? squad.heroes : [];
+      [...node.querySelectorAll(".member-squad-heroes li")].forEach((heroNode, heroIndex) => {
+        const hero = heroes[heroIndex] || {};
+        const letter = heroNode.querySelector(".hero-letter");
+        if (letter) letter.textContent = String(hero.initial || "?").slice(0, 1);
+        const level = heroNode.querySelector(".member-hero-level");
+        if (level) level.textContent = hero.level || "—";
+        const name = heroNode.querySelector(".member-hero-name");
+        if (name) name.textContent = hero.name || "Hero";
+        const stars = heroNode.querySelector(".member-hero-stars");
+        if (stars) stars.textContent = hero.stars ? `★${hero.stars}` : "";
       });
-      const heroLabels = [...node.querySelectorAll(".member-squad-heroes li span:last-child")];
-      (squad.heroes || []).forEach((hero, heroIndex) => {
-        if (heroLabels[heroIndex]) {
-          heroLabels[heroIndex].textContent = `${hero.name || "Hero"} · Lv ${hero.level || "—"}`;
-        }
+      const troopText = node.querySelector(".member-squad-troops b");
+      if (troopText) troopText.textContent = squad.troopText || squad.troop_text || "—";
+      const bar = node.querySelector(".member-troop-bar span");
+      if (bar) {
+        const pct = Number(squad.troopPct || squad.troop_pct || 0);
+        bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      }
+      const troops = Array.isArray(squad.troops) ? squad.troops : [];
+      [...node.querySelectorAll(".member-troop-list li")].forEach((troopNode, troopIndex) => {
+        const troop = troops[troopIndex] || {};
+        const tier = troopNode.querySelector("span");
+        const count = troopNode.querySelector("b");
+        if (tier) tier.textContent = troop.tier ? `T${troop.tier}` : "";
+        if (count) count.textContent = troop.count || "";
       });
+      const seen = node.querySelector(".member-squad-seen");
+      if (seen) seen.textContent = `Last seen ${squad.seen || "date unknown"}`;
     });
     list.append(article);
   });
