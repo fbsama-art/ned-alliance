@@ -117,6 +117,10 @@ pub struct Roster {
     pub live: bool,
     pub leader: String,
     pub power: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub card_power: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub missing_power: Vec<String>,
     pub members: String,
     pub note: String,
     pub rows: Vec<MemberView>,
@@ -408,7 +412,7 @@ pub fn roster() -> Roster {
         state
             .snapshot
             .as_ref()
-            .map(|saved| saved.roster.clone())
+            .map(|saved| apply_displayed_power(saved.roster.clone()))
             .unwrap_or_else(fallback_roster)
     })
 }
@@ -478,6 +482,8 @@ fn fallback_roster() -> Roster {
         live: false,
         leader: "IKS-HdeN".to_string(),
         power: "3,911,802,018".to_string(),
+        card_power: String::new(),
+        missing_power: Vec::new(),
         members: "93 / 100".to_string(),
         note: "Power and members are the figures recorded on 24 December 2026. They are not a live reading.".to_string(),
         rows: Vec::new(),
@@ -511,7 +517,7 @@ fn load_roster(previous: Option<&Roster>) -> Result<(Roster, Vec<FaceView>), Str
             .lv
             .map(|value| value.to_string())
             .unwrap_or_else(|| "—".to_string());
-        let power_value = member.power.unwrap_or(0);
+        let power_value = member.power;
         let mut kills = member.kills;
         let mut squads = Vec::new();
         let mut top_hero_view = empty_top_hero();
@@ -586,7 +592,9 @@ fn load_roster(previous: Option<&Roster>) -> Result<(Roster, Vec<FaceView>), Str
             name,
             rank,
             sanctuary,
-            power: format_number(power_value),
+            power: power_value
+                .map(format_number)
+                .unwrap_or_else(|| "—".to_string()),
             kills: kills
                 .map(format_number)
                 .unwrap_or_else(|| "—".to_string()),
@@ -610,7 +618,10 @@ fn load_roster(previous: Option<&Roster>) -> Result<(Roster, Vec<FaceView>), Str
     let leader = alliance
         .leader_name
         .unwrap_or_else(|| "IKS-HdeN".to_string());
-    let power = format_number(alliance.power.unwrap_or(0));
+    let card_power = alliance
+        .power
+        .map(format_number)
+        .unwrap_or_default();
     let members = format!(
         "{} / {}",
         alliance.member_count.unwrap_or(rows.len() as u64),
@@ -624,16 +635,63 @@ fn load_roster(previous: Option<&Roster>) -> Result<(Roster, Vec<FaceView>), Str
     };
 
     Ok((
-        Roster {
+        apply_displayed_power(Roster {
             live: true,
             leader,
-            power,
+            power: card_power.clone(),
+            card_power,
+            missing_power: Vec::new(),
             members,
             note,
             rows,
-        },
+        }),
         faces,
     ))
+}
+
+fn member_power_value(value: &str) -> Option<u64> {
+    let text = value.trim();
+    if text.is_empty() || text == "—" || text == "-" {
+        return None;
+    }
+    let digits: String = text.chars().filter(|ch| ch.is_ascii_digit()).collect();
+    if digits.is_empty() {
+        return None;
+    }
+    digits.parse().ok()
+}
+
+fn apply_displayed_power(mut roster: Roster) -> Roster {
+    if roster.rows.is_empty() {
+        return roster;
+    }
+    let mut total = 0_u64;
+    let mut missing = Vec::new();
+    for row in &roster.rows {
+        match member_power_value(&row.power) {
+            Some(value) => total = total.saturating_add(value),
+            None => missing.push(row.name.clone()),
+        }
+    }
+    if roster.card_power.is_empty() {
+        roster.card_power = roster.power.clone();
+    }
+    roster.power = format_number(total);
+    if !missing.is_empty() {
+        let extra = format!(
+            "Missing power for {} was left out of the alliance total.",
+            missing.join(", ")
+        );
+        if !roster.note.contains("was left out of the alliance total") {
+            if roster.note.is_empty() {
+                roster.note = extra;
+            } else {
+                roster.note = format!("{} {extra}", roster.note);
+            }
+        }
+    }
+    roster.missing_power = missing;
+    roster
 }
 
 fn squad_view(squad: SquadResponse) -> SquadView {
@@ -1282,6 +1340,11 @@ mod roster_cache_tests {
     #[derive(Clone)]
     enum MockMode {
         Roster { name: &'static str, power: u64 },
+        Members {
+            leader: &'static str,
+            card_power: u64,
+            members: Vec<(&'static str, Option<u64>)>,
+        },
         QuotaExceeded,
     }
 
@@ -1332,7 +1395,35 @@ mod roster_cache_tests {
                             "{{\"leader_name\":\"{name}\",\"power\":{power},\"member_count\":1,\"capacity\":100,\"updated_at\":1798072350,\"members\":[{{\"uid\":11,\"name\":\"{name}\",\"rank_label\":\"R5\",\"lv\":27,\"power\":{power},\"kills\":9,\"avatar_url\":\"https://lastasylumtracker.com/static/a.png\",\"frame_url\":\"https://lastasylumtracker.com/static/f.png\"}}]}}"
                         ),
                     ),
-                    MockMode::Roster { power, .. } => (
+                    MockMode::Members {
+                        leader,
+                        card_power,
+                        members,
+                    } if path.starts_with("/v1/alliances/") => {
+                        let rows = members
+                            .iter()
+                            .enumerate()
+                            .map(|(index, (name, power))| {
+                                let power_json = match power {
+                                    Some(value) => value.to_string(),
+                                    None => "null".to_string(),
+                                };
+                                format!(
+                                    "{{\"uid\":{},\"name\":\"{name}\",\"rank_label\":\"R4\",\"lv\":27,\"power\":{power_json},\"kills\":9,\"avatar_url\":\"https://lastasylumtracker.com/static/a.png\",\"frame_url\":\"https://lastasylumtracker.com/static/f.png\"}}",
+                                    index + 1
+                                )
+                            })
+                            .collect::<Vec<_>>()
+                            .join(",");
+                        (
+                            "200 OK",
+                            format!(
+                                "{{\"leader_name\":\"{leader}\",\"power\":{card_power},\"member_count\":{},\"capacity\":100,\"updated_at\":1798072350,\"members\":[{rows}]}}",
+                                members.len()
+                            ),
+                        )
+                    }
+                    MockMode::Roster { power, .. } | MockMode::Members { card_power: power, .. } => (
                         "200 OK",
                         format!(
                             "{{\"kills\":9,\"squads\":[{{\"squad\":1,\"power\":{power},\"soldiers\":10,\"soldier_load\":20,\"heroes\":[{{\"id\":10007,\"name\":\"Hero\",\"lv\":40,\"star\":5,\"q\":5}}]}}]}}"
@@ -1466,6 +1557,51 @@ mod roster_cache_tests {
         assert!(kept.live);
         assert_eq!(kept.rows[0].name, "Alpha");
         assert_eq!(mock.keys_seen.lock().unwrap().len(), values.len());
+
+        clear_test_state(&dir);
+    }
+
+    #[test]
+    fn alliance_power_is_the_sum_of_member_powers_and_follows_a_roster_change() {
+        let _serial = SERIAL.lock().unwrap_or_else(|err| err.into_inner());
+        let mock = spawn_mock();
+        let dir = use_test_state("member-power-sum", &mock, &[("LAP_API_KEY", "test-key")]);
+        *mock.mode.lock().unwrap() = MockMode::Members {
+            leader: "Alpha",
+            card_power: 9999,
+            members: vec![("Alpha", Some(1000)), ("Bravo", Some(2500))],
+        };
+
+        let first = roster();
+        assert_eq!(first.power, "3,500");
+        assert_eq!(first.card_power, "9,999");
+        assert_eq!(alliance_card().power, "3,500");
+        assert!(first.missing_power.is_empty());
+
+        *mock.mode.lock().unwrap() = MockMode::Members {
+            leader: "Charlie",
+            card_power: 50,
+            members: vec![("Alpha", Some(1000)), ("Charlie", Some(400))],
+        };
+        let updated = roster();
+        assert_eq!(updated.leader, "Charlie");
+        assert_eq!(updated.power, "1,400");
+        assert_eq!(updated.card_power, "50");
+        assert_eq!(updated.rows.len(), 2);
+
+        *mock.mode.lock().unwrap() = MockMode::Members {
+            leader: "Alpha",
+            card_power: 9999,
+            members: vec![("Alpha", Some(1000)), ("Bravo", None)],
+        };
+        let missing = roster();
+        assert_eq!(missing.power, "1,000");
+        assert_eq!(missing.missing_power, vec!["Bravo".to_string()]);
+        assert_eq!(
+            missing.rows.iter().find(|row| row.name == "Bravo").unwrap().power,
+            "—"
+        );
+        assert!(missing.note.contains("Missing power for Bravo was left out of the alliance total"));
 
         clear_test_state(&dir);
     }
