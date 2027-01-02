@@ -403,11 +403,79 @@ pub struct TodayBrief {
     pub cta: &'static str,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TaskPriority {
+    High,
+    Medium,
+    Low,
+}
+
+impl TaskPriority {
+    pub fn rank(self) -> u8 {
+        match self {
+            TaskPriority::High => 0,
+            TaskPriority::Medium => 1,
+            TaskPriority::Low => 2,
+        }
+    }
+}
+
 pub struct TaskRow {
     pub task: &'static str,
     pub points: &'static str,
 }
 
+/// One display row for Day 1 grain, wood, and herbs (same points and gather screenshot).
+pub const HARVEST_RESOURCES_COMBINED: &str = "Harvest 100 Grain, 100 Wood, or 60 Herbs";
+
+const COMBINED_HARVEST_ROW: TaskRow = TaskRow {
+    task: HARVEST_RESOURCES_COMBINED,
+    points: "10.25",
+};
+
+/// One display row for Day 1 Raven Essence and Raven Fruit.
+pub const RAVEN_ESSENCE_FRUIT_COMBINED: &str = "Consume 1 Raven Essence and 1 Raven Fruit";
+
+const COMBINED_RAVEN_ROW: TaskRow = TaskRow {
+    task: RAVEN_ESSENCE_FRUIT_COMBINED,
+    points: "5,125 · 6.15",
+};
+
+fn collapse_day1_display_tasks(day: u8, rows: Vec<&'static TaskRow>) -> Vec<&'static TaskRow> {
+    if day != 1 {
+        return rows;
+    }
+    let mut out = Vec::with_capacity(rows.len());
+    let mut harvest_merged = false;
+    let mut raven_merged = false;
+    for row in rows {
+        if row.is_harvest_resource() {
+            if !harvest_merged {
+                out.push(&COMBINED_HARVEST_ROW);
+                harvest_merged = true;
+            }
+            continue;
+        }
+        if row.is_raven_essence_or_fruit() {
+            if !raven_merged {
+                out.push(&COMBINED_RAVEN_ROW);
+                raven_merged = true;
+            }
+            continue;
+        }
+        out.push(row);
+    }
+    if let Some(index) = out
+        .iter()
+        .position(|row| row.task == RAVEN_ESSENCE_FRUIT_COMBINED)
+    {
+        let raven = out.remove(index);
+        out.insert(0, raven);
+    }
+    out
+}
+
+#[derive(Clone, Copy)]
 pub struct TaskShot {
     pub src: &'static str,
     pub alt: &'static str,
@@ -416,62 +484,158 @@ pub struct TaskShot {
 }
 
 impl TaskRow {
+    /// Guide priorities from the Alliance Duel wiki (HIGH / MED / LOW).
+    pub fn priority(&self, day: u8) -> TaskPriority {
+        if self.task == "Buy a pack containing diamonds (per diamond)" {
+            return TaskPriority::Low;
+        }
+        match (day, self.task) {
+            (1, "Complete the Falcon Quest once" | "Consume 1 Raven Essence" | "Consume 1 Stamina" | RAVEN_ESSENCE_FRUIT_COMBINED) => {
+                TaskPriority::High
+            }
+            (1, "Consume 1 Raven Fruit"
+            | "Harvest 100 Grain"
+            | "Harvest 100 Wood"
+            | "Harvest 60 Herbs"
+            | "Harvest 100 Grain, 100 Wood, or 60 Herbs"
+            | "Open 1 Epigraph Chest (1 UR Epigraph Fragment received)") => TaskPriority::Medium,
+            (1, "Use 660 Antitoxin") => TaskPriority::Low,
+            (2, "Deploy a UR Caravan" | "Run 1 UR Covert Operation" | "Use 1 min of construction speedup") => {
+                TaskPriority::High
+            }
+            (2, "Increase building power by 1" | "Recruit a survivor once") => TaskPriority::Medium,
+            (3, "Open 1 Raven Gear Chest Lv. 3"
+            | "Open 1 Raven Gear Chest Lv. 2"
+            | "Open 1 Raven Gear Chest Lv. 1"
+            | "Complete the Falcon Quest once"
+            | "Use 1 min of research speedup") => TaskPriority::High,
+            (3, "Use 1 Study Scroll" | "Increase tech power by 1") => TaskPriority::Medium,
+            (3, "Open 1 Raven Gear Chest Lv. 4" | "Open 1 Raven Gear Chest Lv. 5 and above") => {
+                TaskPriority::Low
+            }
+            (4, "Use 1 UR Hero Fragment"
+            | "Use 1 SSR Hero Fragment"
+            | "Consume 1 SR Hero Fragment"
+            | "Use 660 Antitoxin"
+            | "Recruit heroes once"
+            | "Use 1 Skill Badge") => TaskPriority::High,
+            (5, "Complete the Falcon Quest once"
+            | "Use 1 min of training speedup"
+            | "Use 1 min of construction speedup"
+            | "Use 1 min of research speedup") => TaskPriority::High,
+            (5, "Increase building power by 1" | "Increase tech power by 1") => TaskPriority::Medium,
+            (6, "Deploy a UR Caravan"
+            | "Run 1 UR Covert Operation"
+            | "Use 1 min of construction speedup"
+            | "Use 1 min of research speedup"
+            | "Use 1 min of training speedup") => TaskPriority::High,
+            (6, "Use 1 min of healing speedup") => TaskPriority::Medium,
+            _ => TaskPriority::Medium,
+        }
+    }
+
+    pub fn priority_slug(&self, day: &u8) -> &'static str {
+        match self.priority(*day) {
+            TaskPriority::High => "high",
+            TaskPriority::Medium => "medium",
+            TaskPriority::Low => "low",
+        }
+    }
+
+    pub fn priority_label(&self, day: &u8) -> &'static str {
+        match self.priority(*day) {
+            TaskPriority::High => "High priority",
+            TaskPriority::Medium => "Medium priority",
+            TaskPriority::Low => "Low priority",
+        }
+    }
+
     pub fn is_raven_chest(&self) -> bool {
         self.task.starts_with("Open 1 Raven Gear Chest")
     }
 
-    pub fn beginner_shot(&self) -> Option<TaskShot> {
+    pub fn is_harvest_resource(&self) -> bool {
+        matches!(
+            self.task,
+            "Harvest 100 Grain" | "Harvest 100 Wood" | "Harvest 60 Herbs"
+        )
+    }
+
+    pub fn is_raven_essence_or_fruit(&self) -> bool {
+        matches!(self.task, "Consume 1 Raven Essence" | "Consume 1 Raven Fruit")
+    }
+
+
+    pub fn beginner_shots(&self) -> Vec<TaskShot> {
         match self.task {
-            "Complete the Falcon Quest once" => Some(TaskShot {
+            "Complete the Falcon Quest once" => vec![TaskShot {
                 src: "/static/duel/falcon-tower.jpg?v=mark1",
                 alt: "Falcon Tower quest board with a magenta mark around Claim All and the caption Press Claim All.",
                 width: 540,
                 height: 1200,
-            }),
-            "Harvest 100 Grain" | "Harvest 100 Wood" | "Harvest 60 Herbs" => Some(TaskShot {
+            }],
+            "Consume 1 Raven Essence" | RAVEN_ESSENCE_FRUIT_COMBINED => vec![
+                TaskShot {
+                    src: "/static/duel/oaths-eye-building.jpg?v=raven1",
+                    alt: "Base view with a red arrow pointing at the Oath's Eye building and the caption Raven Building (Oath's Eye) - Tap here to open the Raven.",
+                    width: 540,
+                    height: 960,
+                },
+                TaskShot {
+                    src: "/static/duel/oaths-eye-upgrade.jpg?v=raven1",
+                    alt: "Oath's Eye screen with a red rectangle around the Upgrade button and the caption Upgrade button - improve the Raven.",
+                    width: 540,
+                    height: 960,
+                },
+            ],
+            "Harvest 100 Grain" | "Harvest 100 Wood" | "Harvest 60 Herbs"
+            | HARVEST_RESOURCES_COMBINED => vec![TaskShot {
                 src: "/static/duel/gather.jpg?v=mark1",
                 alt: "World map Gather panel with a magenta mark around Search and the caption Press Search. Choose the matching resource.",
                 width: 540,
                 height: 1200,
-            }),
-            "Deploy a UR Caravan" => Some(TaskShot {
+            }],
+            "Deploy a UR Caravan" => vec![TaskShot {
                 src: "/static/duel/ur-caravan.jpg?v=mark1",
                 alt: "UR trade caravan screen with a magenta mark around Depart and the caption Press Depart.",
                 width: 540,
                 height: 1200,
-            }),
-            "Recruit a survivor once" => Some(TaskShot {
+            }],
+            "Recruit a survivor once" => vec![TaskShot {
                 src: "/static/duel/survivor-recruit.jpg?v=mark1",
                 alt: "Tavern Survivor Recruitment screen with a magenta mark around Recruit and the caption Press Recruit.",
                 width: 540,
                 height: 1200,
-            }),
-            "Recruit heroes once" => Some(TaskShot {
+            }],
+            "Recruit heroes once" => vec![TaskShot {
                 src: "/static/duel/hero-recruit.jpg?v=mark1",
                 alt: "Tavern Hero Recruitment screen with a magenta mark around Recruit and the caption Press Recruit.",
                 width: 460,
                 height: 1024,
-            }),
-            "Use 1 min of training speedup" => Some(TaskShot {
+            }],
+            "Use 1 min of training speedup" => vec![TaskShot {
                 src: "/static/duel/training-grounds.jpg?v=mark1",
                 alt: "Training Grounds screen with a magenta mark around Speedup and the caption Press Speedup.",
                 width: 540,
                 height: 1200,
-            }),
-            _ => None,
+            }],
+            _ => Vec::new(),
         }
     }
 
     pub fn beginner_explain(&self, day: &u8) -> &'static str {
         match (self.task, *day) {
             ("Complete the Falcon Quest once", 1) => {
-                "Do the Falcon Quest first today. The screenshot shows the Falcon Tower board, with quest pins and Claim All."
+                "Do the Falcon Quest today. The screenshot shows the Falcon Tower board, with quest pins and Claim All."
             }
             ("Complete the Falcon Quest once", _) => {
                 "Do the Falcon Quest on this day. The screenshot shows the Falcon Tower board, with quest pins and Claim All."
             }
             ("Consume 1 Raven Essence", _) => {
-                "Use the Raven Essence you saved during the week. Use it on Day 1."
+                "Open the Oath's Eye building, then use the marked Upgrade button. Use the Raven Essence you saved during the week. Use it on Day 1."
+            }
+            (RAVEN_ESSENCE_FRUIT_COMBINED, _) => {
+                "Open the Oath's Eye building, then use the marked Upgrade button. Use the Raven Essence and Raven Fruit you saved during the week. Use them on Day 1."
             }
             ("Open 1 Epigraph Chest (1 UR Epigraph Fragment received)", _) => {
                 "Open one Epigraph Chest. This task gives 1 UR Epigraph Fragment."
@@ -490,6 +654,9 @@ impl TaskRow {
             }
             ("Harvest 60 Herbs", _) => {
                 "Send a squad to gather when it has nothing else to do, until you have harvested 60 Herbs. The screenshot shows the Gather panel, including Herb Garden."
+            }
+            (HARVEST_RESOURCES_COMBINED, _) => {
+                "Send squads to gather when they have nothing else to do. You can work toward 100 Grain, 100 Wood, or 60 Herbs—each pays 10.25 points. The screenshot shows the Gather panel; choose the matching resource."
             }
             ("Consume 1 Raven Fruit", _) => {
                 "Use the Raven Fruit you saved during the week. Use it on Day 1."
@@ -635,10 +802,34 @@ impl DuelDay {
             ],
             _ => &[],
         };
-        order
+        let mut rows: Vec<&TaskRow> = order
             .iter()
             .filter_map(|name| self.tasks.iter().find(|row| row.task == *name))
-            .collect()
+            .collect();
+        rows.sort_by(|a, b| {
+            let by_priority = a
+                .priority(self.number)
+                .rank()
+                .cmp(&b.priority(self.number).rank());
+            by_priority.then_with(|| {
+                let ia = order.iter().position(|name| *name == a.task);
+                let ib = order.iter().position(|name| *name == b.task);
+                ia.cmp(&ib)
+            })
+        });
+        collapse_day1_display_tasks(self.number, rows)
+    }
+
+    pub fn tasks_by_priority(&self) -> Vec<&'static TaskRow> {
+        let mut indexed: Vec<(usize, &TaskRow)> = self.tasks.iter().enumerate().collect();
+        indexed.sort_by(|(ia, a), (ib, b)| {
+            a.priority(self.number)
+                .rank()
+                .cmp(&b.priority(self.number).rank())
+                .then_with(|| ia.cmp(ib))
+        });
+        let rows: Vec<&'static TaskRow> = indexed.into_iter().map(|(_, row)| row).collect();
+        collapse_day1_display_tasks(self.number, rows)
     }
 
     pub fn beginner_lead_tasks(&self) -> Vec<&'static TaskRow> {
@@ -694,6 +885,21 @@ pub struct DuelDayView {
     pub is_today: bool,
     pub is_training: bool,
     pub is_combat: bool,
+}
+
+impl DuelDayView {
+    pub fn tasks_by_priority(&self) -> Vec<&'static TaskRow> {
+        let mut indexed: Vec<(usize, &TaskRow)> = self.tasks.iter().enumerate().collect();
+        let day = self.number;
+        indexed.sort_by(|(ia, a), (ib, b)| {
+            a.priority(day)
+                .rank()
+                .cmp(&b.priority(day).rank())
+                .then_with(|| ia.cmp(ib))
+        });
+        let rows: Vec<&'static TaskRow> = indexed.into_iter().map(|(_, row)| row).collect();
+        collapse_day1_display_tasks(self.number, rows)
+    }
 }
 
 fn duel_day_views() -> Vec<DuelDayView> {
@@ -1547,6 +1753,7 @@ fn copy_dir(from: &Path, to: &Path) -> Result<(), Box<dyn std::error::Error>> {
 
 #[cfg(test)]
 mod members_page_tests {
+    use super::{HARVEST_RESOURCES_COMBINED, RAVEN_ESSENCE_FRUIT_COMBINED};
     use askama::Template;
 
     fn sample_roster() -> crate::tracker::Roster {
@@ -1715,23 +1922,73 @@ mod members_page_tests {
         assert!(beginner.contains("/static/duel/survivor-recruit.jpg"));
         assert!(beginner.contains("/static/duel/hero-recruit.jpg"));
         assert!(beginner.contains("/static/duel/training-grounds.jpg"));
-        assert!(beginner.contains("/static/duel/oaths-eye.jpg"));
+        assert!(beginner.contains("/static/duel/oaths-eye-building.jpg?v=raven1"));
+        assert!(beginner.contains("/static/duel/oaths-eye-upgrade.jpg?v=raven1"));
+        assert!(!beginner.contains("/static/duel/oaths-eye.jpg"));
+        assert!(!beginner.contains("duel-raven-figure"));
         assert!(beginner.contains("Complete the Falcon Quest once"));
         assert!(beginner.contains("The screenshot shows the Falcon Tower board"));
-        let falcon_card = beginner
-            .split("Complete the Falcon Quest once")
-            .next()
-            .expect("falcon card prefix");
-        let falcon_shot = falcon_card.rfind("/static/duel/falcon-tower.jpg").expect("falcon screenshot");
-        let falcon_copy = falcon_card.rfind("duel-explain-copy").expect("falcon copy");
-        assert!(falcon_shot < falcon_copy);
-        assert!(beginner.contains("Harvest 100 Grain"));
-        assert!(beginner.contains("The screenshot shows the Gather panel"));
+        let falcon_name = beginner
+            .find("Complete the Falcon Quest once")
+            .expect("falcon task name");
+        let falcon_copy = beginner[..falcon_name]
+            .rfind("duel-explain-copy")
+            .expect("falcon copy");
+        let falcon_shot = beginner[falcon_name..]
+            .find("/static/duel/falcon-tower.jpg")
+            .expect("falcon screenshot");
+        assert!(falcon_copy < falcon_name);
+        assert!(falcon_shot > 0);
+        assert!(beginner.contains(RAVEN_ESSENCE_FRUIT_COMBINED));
+        let day1_order = beginner
+            .split("data-home-day=\"1\"")
+            .nth(1)
+            .and_then(|rest| rest.split("data-home-day=\"2\"").next())
+            .expect("beginner day 1 order");
+        let raven_first = day1_order.find(RAVEN_ESSENCE_FRUIT_COMBINED).expect("raven first");
+        let falcon_after = day1_order.find("Complete the Falcon Quest once").expect("falcon after raven");
+        assert!(raven_first < falcon_after);
+        assert!(!beginner.contains(">Consume 1 Raven Essence</h3>"));
+        assert!(!beginner.contains(">Consume 1 Raven Fruit</h3>"));
+        let raven_name = beginner
+            .find(RAVEN_ESSENCE_FRUIT_COMBINED)
+            .expect("raven essence and fruit task name");
+        let raven_copy = beginner[..raven_name]
+            .rfind("duel-explain-copy")
+            .expect("raven copy");
+        let raven_after = &beginner[raven_name..];
+        let building_shot = raven_after
+            .find("/static/duel/oaths-eye-building.jpg")
+            .expect("oath's eye building screenshot");
+        let upgrade_shot = raven_after
+            .find("/static/duel/oaths-eye-upgrade.jpg")
+            .expect("oath's eye upgrade screenshot");
+        assert!(raven_copy < raven_name);
+        assert!(building_shot < upgrade_shot);
+        assert!(beginner.contains("has-shot has-multi-shot"));
+        assert!(beginner.contains("Open the Oath&#39;s Eye building, then use the marked Upgrade button."));
+        assert!(beginner.contains("Use the Raven Essence and Raven Fruit you saved during the week. Use them on Day 1."));
+        assert!(beginner.contains(">5,125 · 6.15<"));
+        assert!(beginner.contains("Consume 1 Stamina"));
+        assert!(!advanced.contains(">Consume 1 Raven Essence</span>"));
+        assert!(!advanced.contains(">Consume 1 Raven Fruit</span>"));
+        assert!(advanced.contains(RAVEN_ESSENCE_FRUIT_COMBINED));
+        let day1 = beginner
+            .split("data-home-day=\"1\"")
+            .nth(1)
+            .and_then(|rest| rest.split("data-home-day=\"2\"").next())
+            .expect("beginner day 1");
+        assert!(day1.contains(HARVEST_RESOURCES_COMBINED));
+        assert!(!day1.contains(">Harvest 100 Grain</h3>"));
+        assert!(!day1.contains(">Harvest 100 Wood</h3>"));
+        assert!(!day1.contains(">Harvest 60 Herbs</h3>"));
+        assert_eq!(day1.matches("/static/duel/gather.jpg").count(), 1);
+        assert!(day1.contains("choose the matching resource"));
         assert!(beginner.contains("Deploy a UR Caravan"));
         assert!(beginner.contains("Recruit a survivor once"));
         assert!(beginner.contains("Recruit heroes once"));
         assert!(beginner.contains("Use 1 min of training speedup"));
-        assert!(beginner.contains("Oath's Eye raven screen"));
+        assert!(!beginner.contains("Oath's Eye raven screen"));
         assert!(beginner.contains("Open 1 Raven Gear Chest Lv. 5 and above"));
         assert!(beginner.contains("184,500+"));
         assert!(!beginner.contains("Open 1 Raven Gear Chest Lv. 7"));
@@ -1760,6 +2017,28 @@ mod members_page_tests {
         let chest3 = day3.find("Open 1 Raven Gear Chest Lv. 3").expect("lv3");
         let chest5 = day3.find("Open 1 Raven Gear Chest Lv. 5 and above").expect("lv5+");
         assert!(chest3 < chest5);
+        assert!(beginner.contains("duel-priority-tick is-high"));
+        assert!(beginner.contains("duel-priority-tick is-medium"));
+        assert!(beginner.contains("duel-priority-tick is-low"));
+        assert!(beginner.contains("duel-priority-tick is-high\">High priority</span>"));
+        assert!(beginner.contains("duel-priority-tick is-medium\">Medium priority</span>"));
+        assert!(beginner.contains("duel-priority-tick is-low\">Low priority</span>"));
+        let stamina = day1.find("Consume 1 Stamina").expect("stamina");
+        let antitoxin = day1.find("Use 660 Antitoxin").expect("antitoxin");
+        assert!(stamina < antitoxin);
+        let adv_day3 = advanced
+            .split("data-home-day=\"3\"")
+            .nth(1)
+            .and_then(|rest| rest.split("data-home-day=\"4\"").next())
+            .expect("advanced day 3");
+        let adv_falcon = adv_day3
+            .find("Complete the Falcon Quest once")
+            .expect("adv falcon");
+        let adv_diamond = adv_day3
+            .find("Buy a pack containing diamonds")
+            .expect("adv diamond pack");
+        assert!(adv_falcon < adv_diamond);
+        assert!(advanced.contains("duel-priority-tick is-high"));
         assert!(!beginner.contains("joker-stats"));
         assert!(!beginner.contains("annie-stats"));
         assert!(!beginner.contains("Consume 1 Raven Essence. The screenshot"));
@@ -1783,8 +2062,10 @@ mod members_page_tests {
         assert!(beginner.contains("day-switch-track"));
         assert!(advanced.contains("day-switch-track"));
         assert!(beginner.contains("day-switch-kicker"));
-        assert!(advanced.contains(">Day 1<"));
+        assert!(advanced.contains(">Monday<"));
         assert!(advanced.contains(">Sunday<"));
+        assert!(!advanced.contains(">Day 1</span>"));
+        assert!(!beginner.contains(">Day 1</span>"));
         assert!(!beginner.contains("home-day-pills"));
         assert!(!advanced.contains("home-day-pills"));
         assert!(beginner.contains("Keep for the next day"));
@@ -1798,8 +2079,32 @@ mod members_page_tests {
 
 #[cfg(test)]
 mod duel_day_tests {
-    use super::duel_number_at;
+    use super::{duel_number_at, TaskPriority, RAVEN_ESSENCE_FRUIT_COMBINED, DUEL_DAYS};
     use chrono::{TimeZone, Utc};
+
+    #[test]
+    fn duel_tasks_sort_high_before_low_by_day() {
+        let day1 = DUEL_DAYS.first().expect("day 1");
+        let sorted = day1.tasks_by_priority();
+        assert_eq!(sorted.first().map(|row| row.task), Some(RAVEN_ESSENCE_FRUIT_COMBINED));
+        let stamina = sorted
+            .iter()
+            .position(|row| row.task == "Consume 1 Stamina")
+            .expect("stamina");
+        let antitoxin = sorted
+            .iter()
+            .position(|row| row.task == "Use 660 Antitoxin")
+            .expect("antitoxin");
+        assert!(stamina < antitoxin);
+        assert_eq!(
+            day1.tasks
+                .iter()
+                .find(|row| row.task == "Use 660 Antitoxin")
+                .expect("antitoxin row")
+                .priority(1),
+            TaskPriority::Low
+        );
+    }
 
     #[test]
     fn duel_day_changes_at_server_midnight() {
