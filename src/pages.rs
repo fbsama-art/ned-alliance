@@ -465,91 +465,107 @@ impl TaskRow {
     pub fn beginner_explain(&self, day: &u8) -> &'static str {
         match (self.task, *day) {
             ("Complete the Falcon Quest once", 1) => {
-                "Do the Falcon Quest first on this day. The screenshot shows the Falcon Tower quest board, with quest pins and a Claim All button."
+                "Do the Falcon Quest first today. The screenshot shows the Falcon Tower board, with quest pins and Claim All."
             }
             ("Complete the Falcon Quest once", _) => {
-                "Do the Falcon Quest on this day. The screenshot shows the Falcon Tower quest board, with quest pins and a Claim All button."
+                "Do the Falcon Quest on this day. The screenshot shows the Falcon Tower board, with quest pins and Claim All."
             }
             ("Consume 1 Raven Essence", _) => {
-                "Use the Raven Essence you saved this week. Day 1 is the day for it."
+                "Use the Raven Essence you saved during the week. Use it on Day 1."
             }
             ("Open 1 Epigraph Chest (1 UR Epigraph Fragment received)", _) => {
-                "Open 1 Epigraph Chest and receive 1 UR Epigraph Fragment."
+                "Open one Epigraph Chest. This task gives 1 UR Epigraph Fragment."
             }
-            ("Consume 1 Stamina", _) => "Spend stamina on this day. Use what you have.",
+            ("Consume 1 Stamina", _) => {
+                "Spend stamina on Day 1. Use as much as you have."
+            }
             ("Buy a pack containing diamonds (per diamond)", _) => {
                 "A diamond pack gives 30 points per diamond. It is not worth focusing on."
             }
             ("Harvest 100 Grain", _) => {
-                "Harvest 100 Grain when your squads are free. The screenshot shows the world map Gather panel, including Farm."
+                "Send a squad to gather when it has nothing else to do, until you have harvested 100 Grain. The screenshot shows the Gather panel with Farm selected."
             }
             ("Harvest 100 Wood", _) => {
-                "Harvest 100 Wood when your squads are free. The screenshot shows the world map Gather panel, including Lumberyard."
+                "Send a squad to gather when it has nothing else to do, until you have harvested 100 Wood. The screenshot shows the Gather panel, including Lumberyard."
             }
             ("Harvest 60 Herbs", _) => {
-                "Harvest 60 Herbs when your squads are free. The screenshot shows the world map Gather panel, including Herb Garden."
+                "Send a squad to gather when it has nothing else to do, until you have harvested 60 Herbs. The screenshot shows the Gather panel, including Herb Garden."
             }
             ("Consume 1 Raven Fruit", _) => {
-                "Use the Raven Fruit you saved this week. Day 1 is the day for it."
+                "Use the Raven Fruit you saved during the week. Use it on Day 1."
             }
             ("Use 660 Antitoxin", 1) => {
-                "Use 660 Antitoxin if you need it today. Save the rest for Day 4."
+                "Use 660 Antitoxin only if you need it for today’s Raven chests. Keep the rest for Day 4."
             }
             ("Use 660 Antitoxin", _) => {
-                "Use the Antitoxin you saved this week. Day 4 is the day for it."
+                "Use the Antitoxin you saved during the week. Use it on Day 4."
             }
             ("Deploy a UR Caravan", 6) => {
-                "Send a UR Caravan first today. The screenshot shows the UR trade caravan screen, with the Depart button and escort lineup."
+                "Send a UR Caravan first today, and send as many as you can. The screenshot shows the UR caravan screen with Depart and the escort lineup."
             }
             ("Deploy a UR Caravan", _) => {
-                "Send a UR Caravan today. The screenshot shows the UR trade caravan screen, with the Depart button and escort lineup."
+                "Send a UR Caravan on this day, and send as many as you can. The screenshot shows the UR caravan screen with Depart and the escort lineup."
             }
-            ("Run 1 UR Covert Operation", _) => "Run 1 UR Covert Operation today.",
+            ("Run 1 UR Covert Operation", _) => {
+                "Run UR Covert Operations on this day, after the UR Caravan. Run as many as you can."
+            }
             ("Recruit a survivor once", _) => {
-                "Recruit a survivor with what you have. The screenshot shows the Tavern Survivor Recruitment screen, with Recruit and Recruit 10x."
+                "Recruit survivors with what you have. The screenshot shows Survivor Recruitment, with Recruit and Recruit 10x."
             }
             ("Use 1 min of construction speedup", _) => {
-                "Use construction speedups today if they fit your current build."
+                "Use construction speedups on this day, and only if the speedup fits the building you are working on."
             }
-            ("Increase building power by 1", _) => "Raise building power by 1.",
+            ("Increase building power by 1", _) => {
+                "Upgrade a building so building power goes up. Each extra point of building power counts for this task."
+            }
             ("Open 1 Raven Gear Chest Lv. 5 and above", _) => {
-                "Open a saved Raven Gear Chest at level 5 or above if you have one. Save these chests for Day 3."
+                "Open a Raven Gear Chest at level 5 or above if you saved one for today. These chests are rare."
             }
             ("Open 1 Raven Gear Chest Lv. 4", _) => {
-                "Open a saved Raven Gear Chest at level 4 if you have one. Save these chests for Day 3."
+                "Open a level 4 Raven Gear Chest if you saved one for today. These are rarer than levels 1 to 3."
             }
             ("Open 1 Raven Gear Chest Lv. 3", _) => {
-                "Open a saved level 3 Raven Gear Chest. These chests are a realistic Day 3 target."
+                "Open the level 3 Raven Gear Chests you saved for today. Levels 1 to 3 are the realistic chests to open."
             }
             ("Open 1 Raven Gear Chest Lv. 2", _) => {
-                "Open a saved level 2 Raven Gear Chest. Save these chests for Day 3."
+                "Open the level 2 Raven Gear Chests you saved for today."
             }
             ("Open 1 Raven Gear Chest Lv. 1", _) => {
-                "Open a saved level 1 Raven Gear Chest. Save these chests for Day 3."
+                "Open the level 1 Raven Gear Chests you saved for today."
             }
-            ("Use 1 Study Scroll", _) => "Use the Study Scrolls you have.",
-            ("Use 1 min of research speedup", _) => "Use research speedups today.",
-            ("Increase tech power by 1", _) => "Raise tech power by 1.",
+            ("Use 1 Study Scroll", _) => {
+                "Use the Study Scrolls you have on Day 3."
+            }
+            ("Use 1 min of research speedup", _) => {
+                "Use the research speedups you have on this day."
+            }
+            ("Increase tech power by 1", _) => {
+                "Finish research so tech power goes up. Each extra point of tech power counts for this task."
+            }
             ("Use 1 UR Hero Fragment", _) => {
-                "Use a UR Hero Fragment today. Save hero fragments for Day 4."
+                "Use the UR Hero Fragments you saved during the week. Use them on Day 4."
             }
             ("Use 1 SSR Hero Fragment", _) => {
-                "Use an SSR Hero Fragment today. Save hero fragments for Day 4."
+                "Use the SSR Hero Fragments you saved during the week. Use them on Day 4."
             }
             ("Recruit heroes once", _) => {
-                "Recruit heroes with what you have. The screenshot shows the Tavern Hero Recruitment screen, with Recruit and Recruit 10x."
+                "Recruit heroes as many times as your resources allow. The screenshot shows Hero Recruitment, with Recruit and Recruit 10x."
             }
             ("Consume 1 SR Hero Fragment", _) => {
-                "Use an SR Hero Fragment today. Save hero fragments for Day 4."
+                "Use the SR Hero Fragments you saved during the week. Use them on Day 4."
             }
-            ("Use 1 Skill Badge", _) => "Use a Skill Badge today.",
+            ("Use 1 Skill Badge", _) => {
+                "Use the Skill Badges you have. Use them on Day 4."
+            }
             ("Use 1 min of training speedup", 5) => {
-                "Use the training speedups you saved. The screenshot shows the Training Grounds screen, with training in progress and a Speedup button."
+                "Use the training speedups you saved for today. The screenshot shows Training Grounds, with training in progress and Speedup."
             }
             ("Use 1 min of training speedup", _) => {
-                "Use 1 minute of training speedup. The screenshot shows the Training Grounds screen, with training in progress and a Speedup button."
+                "Use remaining training speedups on this day. The screenshot shows Training Grounds, with training in progress and Speedup."
             }
-            ("Use 1 min of healing speedup", _) => "Use healing speedups after combat.",
+            ("Use 1 min of healing speedup", _) => {
+                "Use healing speedups after combat."
+            }
             _ => self.task,
         }
     }
@@ -1701,9 +1717,9 @@ mod members_page_tests {
         assert!(beginner.contains("/static/duel/training-grounds.jpg"));
         assert!(beginner.contains("/static/duel/oaths-eye.jpg"));
         assert!(beginner.contains("Complete the Falcon Quest once"));
-        assert!(beginner.contains("The screenshot shows the Falcon Tower quest board"));
+        assert!(beginner.contains("The screenshot shows the Falcon Tower board"));
         assert!(beginner.contains("Harvest 100 Grain"));
-        assert!(beginner.contains("The screenshot shows the world map Gather panel"));
+        assert!(beginner.contains("The screenshot shows the Gather panel"));
         assert!(beginner.contains("Deploy a UR Caravan"));
         assert!(beginner.contains("Recruit a survivor once"));
         assert!(beginner.contains("Recruit heroes once"));
@@ -1713,7 +1729,11 @@ mod members_page_tests {
         assert!(beginner.contains("184,500+"));
         assert!(!beginner.contains("Open 1 Raven Gear Chest Lv. 7"));
         assert!(!beginner.contains("1,620,000"));
-        assert!(beginner.contains("Train 1 soldier at level 10."));
+        assert!(beginner.contains("Train one soldier at level 10."));
+        assert!(beginner.contains("Use the UR Hero Fragments you saved during the week. Use them on Day 4."));
+        assert!(!beginner.contains("Save hero fragments for Day 4"));
+        assert!(!beginner.contains("Run 1 UR Covert Operation today."));
+        assert!(!beginner.contains("Use a UR Hero Fragment today."));
         assert!(beginner.contains(">264<"));
         assert!(beginner.contains(">48<"));
         assert!(beginner.contains(">69<"));
