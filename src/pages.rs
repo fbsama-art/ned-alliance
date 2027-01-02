@@ -408,9 +408,58 @@ pub struct TaskRow {
     pub points: &'static str,
 }
 
+pub struct TaskShot {
+    pub src: &'static str,
+    pub alt: &'static str,
+    pub width: u16,
+    pub height: u16,
+}
+
 impl TaskRow {
     pub fn is_raven_chest(&self) -> bool {
         self.task.starts_with("Open 1 Raven Gear Chest")
+    }
+
+    pub fn beginner_shot(&self) -> Option<TaskShot> {
+        match self.task {
+            "Complete the Falcon Quest once" => Some(TaskShot {
+                src: "/static/duel/falcon-tower.jpg",
+                alt: "Falcon Tower quest board with quest pins on the map and a Claim All button.",
+                width: 540,
+                height: 1200,
+            }),
+            "Harvest 100 Grain" | "Harvest 100 Wood" | "Harvest 60 Herbs" => Some(TaskShot {
+                src: "/static/duel/gather.jpg",
+                alt: "World map Gather panel showing Farm, Lumberyard, and Herb Garden.",
+                width: 540,
+                height: 1200,
+            }),
+            "Deploy a UR Caravan" => Some(TaskShot {
+                src: "/static/duel/ur-caravan.jpg",
+                alt: "UR trade caravan screen with a horse-drawn wagon, Depart button, and escort lineup.",
+                width: 540,
+                height: 1200,
+            }),
+            "Recruit a survivor once" => Some(TaskShot {
+                src: "/static/duel/survivor-recruit.jpg",
+                alt: "Tavern Survivor Recruitment screen with Recruit and Recruit 10x buttons.",
+                width: 540,
+                height: 1200,
+            }),
+            "Recruit heroes once" => Some(TaskShot {
+                src: "/static/duel/hero-recruit.jpg",
+                alt: "Tavern Hero Recruitment screen with Recruit and Recruit 10x buttons.",
+                width: 460,
+                height: 1024,
+            }),
+            "Use 1 min of training speedup" => Some(TaskShot {
+                src: "/static/duel/training-grounds.jpg",
+                alt: "Training Grounds screen with troop training in progress and a Speedup button.",
+                width: 540,
+                height: 1200,
+            }),
+            _ => None,
+        }
     }
 }
 
@@ -1433,6 +1482,42 @@ mod members_page_tests {
         assert!(html.contains(">Members<"));
         assert!(html.contains(">FAQ<"));
         assert!(html.contains("ned-site-mode"));
+    }
+
+    #[test]
+    fn beginner_duel_tables_show_task_screenshots_and_advanced_tables_do_not() {
+        let html = super::home_template().render().expect("home template");
+        let beginner = html
+            .split("beginner-home")
+            .nth(1)
+            .and_then(|rest| rest.split("advanced-home").next())
+            .expect("beginner landing");
+        let advanced = html
+            .split("advanced-home")
+            .nth(1)
+            .expect("advanced landing");
+
+        assert!(beginner.contains("/static/duel/falcon-tower.jpg"));
+        assert!(beginner.contains("/static/duel/gather.jpg"));
+        assert!(beginner.contains("/static/duel/ur-caravan.jpg"));
+        assert!(beginner.contains("/static/duel/survivor-recruit.jpg"));
+        assert!(beginner.contains("/static/duel/hero-recruit.jpg"));
+        assert!(beginner.contains("/static/duel/training-grounds.jpg"));
+        assert!(beginner.contains("/static/duel/oaths-eye.jpg"));
+        assert!(beginner.contains("Complete the Falcon Quest once"));
+        assert!(beginner.contains("Harvest 100 Grain"));
+        assert!(beginner.contains("Deploy a UR Caravan"));
+        assert!(beginner.contains("Recruit a survivor once"));
+        assert!(beginner.contains("Recruit heroes once"));
+        assert!(beginner.contains("Use 1 min of training speedup"));
+        assert!(beginner.contains("Oath's Eye raven screen"));
+        assert!(!beginner.contains("joker-stats"));
+        assert!(!beginner.contains("annie-stats"));
+
+        assert!(!advanced.contains("/static/duel/"));
+        assert!(!advanced.contains("duel-task-shot"));
+        assert!(advanced.contains("Complete the Falcon Quest once"));
+        assert!(advanced.contains("25,000"));
     }
 }
 

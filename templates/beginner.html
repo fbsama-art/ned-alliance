@@ -59,6 +59,12 @@
         </div>
         <p class="duel-meta" data-home-day-label>{{ day.weekday }} · today</p>
         <p class="duel-theme">{{ day.theme }}</p>
+      {% if day.number == 1 %}
+      <figure class="duel-raven-figure">
+        <img class="duel-raven-shot" src="/static/duel/oaths-eye.jpg" alt="Oath's Eye raven screen showing raven attributes, level, and an Upgrade button." width="540" height="1200" decoding="async">
+        <figcaption>Oath's Eye raven screen</figcaption>
+      </figure>
+      {% endif %}
       {% if day.number == 3 %}
       <h3 class="duel-subhead">Open 1 Raven Gear Chest</h3>
       <ul class="duel-level-grid duel-chest-grid">
@@ -82,7 +88,12 @@
             {% for row in day.tasks %}
             {% if !row.is_raven_chest() %}
             <tr>
-              <td>{{ row.task }}</td>
+              <td class="duel-task-cell">
+                <span class="duel-task-name">{{ row.task }}</span>
+                {% if let Some(shot) = row.beginner_shot() %}
+                <img class="duel-task-shot" src="{{ shot.src }}" alt="{{ shot.alt }}" width="{{ shot.width }}" height="{{ shot.height }}" decoding="async">
+                {% endif %}
+              </td>
               <td class="num duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></td>
             </tr>
             {% endif %}
