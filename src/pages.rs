@@ -491,9 +491,9 @@ impl TaskRow {
 
     pub fn priority_label(&self, day: &u8) -> &'static str {
         match self.priority(*day) {
-            TaskPriority::High => "High",
-            TaskPriority::Medium => "Medium",
-            TaskPriority::Low => "Low",
+            TaskPriority::High => "High priority",
+            TaskPriority::Medium => "Medium priority",
+            TaskPriority::Low => "Low priority",
         }
     }
 
@@ -1921,9 +1921,9 @@ mod members_page_tests {
         assert!(beginner.contains("duel-priority-tick is-high"));
         assert!(beginner.contains("duel-priority-tick is-medium"));
         assert!(beginner.contains("duel-priority-tick is-low"));
-        assert!(beginner.contains("duel-priority-tick is-high\">High</span>"));
-        assert!(beginner.contains("duel-priority-tick is-medium\">Medium</span>"));
-        assert!(beginner.contains("duel-priority-tick is-low\">Low</span>"));
+        assert!(beginner.contains("duel-priority-tick is-high\">High priority</span>"));
+        assert!(beginner.contains("duel-priority-tick is-medium\">Medium priority</span>"));
+        assert!(beginner.contains("duel-priority-tick is-low\">Low priority</span>"));
         let day1 = beginner
             .split("data-home-day=\"1\"")
             .nth(1)
