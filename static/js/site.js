@@ -530,6 +530,18 @@ function visibleHomeDuel() {
   return document.querySelector(`${modeRoot} [data-home-duel]`);
 }
 
+function revealHomeDayOption(button) {
+  const scroller = button.closest(".day-switch-scroller");
+  if (!scroller) return;
+  const buttonRect = button.getBoundingClientRect();
+  const scrollerRect = scroller.getBoundingClientRect();
+  if (buttonRect.left < scrollerRect.left) {
+    scroller.scrollLeft -= scrollerRect.left - buttonRect.left;
+  } else if (buttonRect.right > scrollerRect.right) {
+    scroller.scrollLeft += buttonRect.right - scrollerRect.right;
+  }
+}
+
 function showHomeDuelDay(day = selectedHomeDay ?? todayHomeDay()) {
   selectedHomeDay = day;
   const today = utcDuelDay();
@@ -555,20 +567,13 @@ function showHomeDuelDay(day = selectedHomeDay ?? todayHomeDay()) {
       const on = number === day;
       const isToday = (number === 0 && today === null) || number === today;
       button.setAttribute("aria-pressed", on ? "true" : "false");
+      button.setAttribute("aria-selected", on ? "true" : "false");
       button.classList.toggle("is-today", isToday);
-      const weekday = button.querySelector("span");
-      const weekdayText = weekday ? weekday.textContent : "";
-      button.replaceChildren();
-      if (number === 0) {
-        button.append(document.createTextNode(isToday ? "Sunday · today" : "Sunday"));
-      } else {
-        button.append(document.createTextNode(isToday ? `Day ${number} · today` : `Day ${number}`));
-      }
-      if (weekdayText) {
-        const span = document.createElement("span");
-        span.textContent = weekdayText;
-        button.append(span);
-      }
+      if (isToday) button.setAttribute("aria-current", "date");
+      else button.removeAttribute("aria-current");
+      const todayMark = button.querySelector(".day-switch-today");
+      if (todayMark) todayMark.hidden = !isToday;
+      if (on) revealHomeDayOption(button);
     });
     homeDuel.querySelectorAll(".table-wrap").forEach((wrap) => {
       if (typeof wrap._updateScrollHint === "function") wrap._updateScrollHint();
@@ -588,13 +593,6 @@ function selectHomeDay(day, updateHash) {
     ? homeDuel.querySelector("[data-home-rest]")
     : homeDuel.querySelector(`[data-home-day="${day}"]`));
   if (panel) panel.scrollIntoView({ block: "start" });
-}
-
-function stepHomeDay(delta) {
-  const current = selectedHomeDay ?? todayHomeDay();
-  const index = HOME_DAY_ORDER.indexOf(current);
-  const next = HOME_DAY_ORDER[(index + delta + HOME_DAY_ORDER.length) % HOME_DAY_ORDER.length];
-  selectHomeDay(next, true);
 }
 
 function applyHomeDayFromLocation(scroll) {
@@ -617,11 +615,23 @@ document.querySelectorAll("[data-home-day-nav]").forEach((nav) => {
       selectHomeDay(Number(button.getAttribute("data-home-day-pick")), true);
     });
   });
-  nav.querySelectorAll("[data-home-day-step]").forEach((button) => {
-    button.addEventListener("click", () => {
-      stepHomeDay(Number(button.getAttribute("data-home-day-step")));
+  const track = nav.querySelector(".day-switch-track");
+  if (track) {
+    track.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
+      event.preventDefault();
+      const current = selectedHomeDay ?? todayHomeDay();
+      const index = HOME_DAY_ORDER.indexOf(current);
+      let next = current;
+      if (event.key === "ArrowRight") next = HOME_DAY_ORDER[(index + 1) % HOME_DAY_ORDER.length];
+      if (event.key === "ArrowLeft") next = HOME_DAY_ORDER[(index - 1 + HOME_DAY_ORDER.length) % HOME_DAY_ORDER.length];
+      if (event.key === "Home") next = HOME_DAY_ORDER[0];
+      if (event.key === "End") next = HOME_DAY_ORDER[HOME_DAY_ORDER.length - 1];
+      selectHomeDay(next, true);
+      const selected = nav.querySelector(`[data-home-day-pick="${next}"]`);
+      if (selected) selected.focus();
     });
-  });
+  }
 });
 
 applyHomeDayFromLocation(true);

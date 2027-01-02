@@ -1,12 +1,18 @@
-<nav class="home-day-nav" data-home-day-nav aria-label="Alliance Duel days">
-  <div class="home-day-steps">
-    <button type="button" class="home-day-step" data-home-day-step="-1">Previous</button>
-    <button type="button" class="home-day-step" data-home-day-step="1">Next</button>
-  </div>
-  <div class="home-day-pills" role="tablist" aria-label="Duel day">
-    {% for day in days %}
-    <button type="button" role="tab" data-home-day-pick="{{ day.number }}" aria-pressed="{% if today_number == day.number %}true{% else %}false{% endif %}">Day {{ day.number }}{% if today_number == day.number %} · today{% endif %}<span>{{ day.weekday }}</span></button>
-    {% endfor %}
-    <button type="button" role="tab" data-home-day-pick="0" aria-pressed="{% if today_number == 0 %}true{% else %}false{% endif %}">Sunday{% if today_number == 0 %} · today{% endif %}<span>Rest</span></button>
+<nav class="home-day-nav day-switch" data-home-day-nav aria-label="Alliance Duel days">
+  <span class="day-switch-kicker">Day</span>
+  <div class="day-switch-scroller">
+    <div class="day-switch-track" role="tablist" aria-label="Duel day">
+      <span class="day-switch-thumb" aria-hidden="true"></span>
+      {% for day in days %}
+      <button type="button" role="tab" class="day-switch-option{% if today_number == day.number %} is-today{% endif %}" data-home-day-pick="{{ day.number }}" aria-pressed="{% if today_number == day.number %}true{% else %}false{% endif %}" aria-selected="{% if today_number == day.number %}true{% else %}false{% endif %}"{% if today_number == day.number %} aria-current="date"{% endif %}>
+        <span class="day-switch-name">Day {{ day.number }}</span>
+        <span class="day-switch-today"{% if today_number != day.number %} hidden{% endif %}>today</span>
+      </button>
+      {% endfor %}
+      <button type="button" role="tab" class="day-switch-option{% if today_number == 0 %} is-today{% endif %}" data-home-day-pick="0" aria-pressed="{% if today_number == 0 %}true{% else %}false{% endif %}" aria-selected="{% if today_number == 0 %}true{% else %}false{% endif %}"{% if today_number == 0 %} aria-current="date"{% endif %}>
+        <span class="day-switch-name">Sunday</span>
+        <span class="day-switch-today"{% if today_number != 0 %} hidden{% endif %}>today</span>
+      </button>
+    </div>
   </div>
 </nav>

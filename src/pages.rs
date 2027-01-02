@@ -1773,6 +1773,13 @@ mod members_page_tests {
         assert!(!advanced.contains("25,000"));
         assert!(beginner.contains("data-home-day-nav"));
         assert!(advanced.contains("data-home-day-nav"));
+        assert!(beginner.contains("day-switch-track"));
+        assert!(advanced.contains("day-switch-track"));
+        assert!(beginner.contains("day-switch-kicker"));
+        assert!(advanced.contains(">Day 1<"));
+        assert!(advanced.contains(">Sunday<"));
+        assert!(!beginner.contains("home-day-pills"));
+        assert!(!advanced.contains("home-day-pills"));
         assert!(beginner.contains("Keep for the next day"));
         assert!(advanced.contains("Keep for the next day"));
         assert!(beginner.contains("The next duel theme is Day 1 of the following week, after Sunday rest."));
