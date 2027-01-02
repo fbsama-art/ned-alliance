@@ -1092,8 +1092,7 @@ h3 {
   display: block;
 }
 
-.duel-task-shot,
-.duel-raven-shot {
+.duel-task-shot {
   display: block;
   width: min(100%, 280px);
   height: auto;
@@ -1103,14 +1102,10 @@ h3 {
   background: #0b0e16;
 }
 
-.duel-raven-figure {
-  margin: 12px 0 8px;
-}
-
-.duel-raven-figure figcaption {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 0.86rem;
+.duel-task-shots {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .beginner-home .duel-explain-list {
@@ -1141,8 +1136,13 @@ h3 {
   min-width: 0;
 }
 
-.beginner-home .duel-explain-item.has-shot .duel-task-shot {
+.beginner-home .duel-explain-item.has-shot .duel-task-shots {
   width: 320px;
+  max-width: 100%;
+}
+
+.beginner-home .duel-explain-item.has-shot .duel-task-shot {
+  width: 100%;
   max-width: 100%;
   margin-top: 0;
 }
@@ -1197,8 +1197,7 @@ h3 {
   font-weight: 800;
 }
 
-.beginner-home .duel-task-shot,
-.beginner-home .duel-raven-shot {
+.beginner-home .duel-task-shot {
   width: min(100%, 320px);
   max-width: min(100%, 320px);
   height: auto;
@@ -1207,10 +1206,8 @@ h3 {
   object-fit: contain;
 }
 
-.beginner-home .duel-raven-figure {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+.beginner-home .duel-task-shots {
+  width: min(100%, 320px);
 }
 
 .duel-task-table td.duel-score {
@@ -1718,8 +1715,7 @@ code {
   .duel-task-table td { padding: 9px 10px; }
   .duel-panel .duel-body { padding: 8px; }
   .duel-panel .duel-task-table td { padding: 6px 8px; }
-  .duel-task-shot,
-  .duel-raven-shot {
+  .duel-task-shot {
     width: 100%;
     max-width: 360px;
   }
@@ -1729,9 +1725,12 @@ code {
     max-width: 100%;
     gap: 14px;
   }
+  .beginner-home .duel-explain-item.has-shot .duel-task-shots,
+  .beginner-home .duel-task-shots {
+    width: min(100%, 300px);
+  }
   .beginner-home .duel-explain-item.has-shot .duel-task-shot,
-  .beginner-home .duel-task-shot,
-  .beginner-home .duel-raven-shot {
+  .beginner-home .duel-task-shot {
     width: min(100%, 300px);
     max-width: min(100%, 300px);
     height: auto;

@@ -60,18 +60,10 @@
         </div>
         <p class="duel-meta" data-home-day-label data-home-weekday="{{ day.weekday }}">{% if today_number == day.number %}{{ day.weekday }} · today{% else %}{{ day.weekday }}{% endif %}</p>
         <p class="duel-theme">{{ day.theme }}</p>
-      {% if day.number == 1 %}
-      <figure class="duel-raven-figure">
-        <img class="duel-raven-shot" src="/static/duel/oaths-eye.jpg" alt="Oath's Eye raven screen showing raven attributes, level, and an Upgrade button." width="540" height="1200" decoding="async">
-        <figcaption>Oath's Eye raven screen</figcaption>
-      </figure>
-      {% endif %}
         <ol class="duel-explain-list">
             {% for row in day.beginner_lead_tasks() %}
-            <li class="duel-explain-item{% if row.beginner_shot().is_some() %} has-shot{% endif %}">
-              {% if let Some(shot) = row.beginner_shot() %}
-              <img class="duel-task-shot" src="{{ shot.src }}" alt="{{ shot.alt }}" width="{{ shot.width }}" height="{{ shot.height }}" decoding="async">
-              {% endif %}
+            <li class="duel-explain-item{% if !row.beginner_shots().is_empty() %} has-shot{% endif %}">
+              {% include "duel_task_shots.html" %}
               <div class="duel-explain-copy">
                 <div class="duel-explain-head">
                   <h3 class="duel-task-name">{{ row.task }}</h3>
@@ -101,10 +93,8 @@
       </ol>
       <ol class="duel-explain-list">
             {% for row in day.beginner_follow_tasks() %}
-            <li class="duel-explain-item{% if row.beginner_shot().is_some() %} has-shot{% endif %}">
-              {% if let Some(shot) = row.beginner_shot() %}
-              <img class="duel-task-shot" src="{{ shot.src }}" alt="{{ shot.alt }}" width="{{ shot.width }}" height="{{ shot.height }}" decoding="async">
-              {% endif %}
+            <li class="duel-explain-item{% if !row.beginner_shots().is_empty() %} has-shot{% endif %}">
+              {% include "duel_task_shots.html" %}
               <div class="duel-explain-copy">
                 <div class="duel-explain-head">
                   <h3 class="duel-task-name">{{ row.task }}</h3>
@@ -139,10 +129,8 @@
       </ol>
       <ol class="duel-explain-list">
             {% for row in day.beginner_follow_tasks() %}
-            <li class="duel-explain-item{% if row.beginner_shot().is_some() %} has-shot{% endif %}">
-              {% if let Some(shot) = row.beginner_shot() %}
-              <img class="duel-task-shot" src="{{ shot.src }}" alt="{{ shot.alt }}" width="{{ shot.width }}" height="{{ shot.height }}" decoding="async">
-              {% endif %}
+            <li class="duel-explain-item{% if !row.beginner_shots().is_empty() %} has-shot{% endif %}">
+              {% include "duel_task_shots.html" %}
               <div class="duel-explain-copy">
                 <div class="duel-explain-head">
                   <h3 class="duel-task-name">{{ row.task }}</h3>

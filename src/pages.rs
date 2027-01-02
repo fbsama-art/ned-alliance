@@ -408,6 +408,7 @@ pub struct TaskRow {
     pub points: &'static str,
 }
 
+#[derive(Clone, Copy)]
 pub struct TaskShot {
     pub src: &'static str,
     pub alt: &'static str,
@@ -420,45 +421,59 @@ impl TaskRow {
         self.task.starts_with("Open 1 Raven Gear Chest")
     }
 
-    pub fn beginner_shot(&self) -> Option<TaskShot> {
+    pub fn beginner_shots(&self) -> Vec<TaskShot> {
         match self.task {
-            "Complete the Falcon Quest once" => Some(TaskShot {
+            "Complete the Falcon Quest once" => vec![TaskShot {
                 src: "/static/duel/falcon-tower.jpg?v=mark1",
                 alt: "Falcon Tower quest board with a magenta mark around Claim All and the caption Press Claim All.",
                 width: 540,
                 height: 1200,
-            }),
-            "Harvest 100 Grain" | "Harvest 100 Wood" | "Harvest 60 Herbs" => Some(TaskShot {
+            }],
+            "Consume 1 Raven Essence" => vec![
+                TaskShot {
+                    src: "/static/duel/oaths-eye-building.jpg?v=raven1",
+                    alt: "Base view with a red arrow pointing at the Oath's Eye building and the caption Raven Building (Oath's Eye) - Tap here to open the Raven.",
+                    width: 540,
+                    height: 960,
+                },
+                TaskShot {
+                    src: "/static/duel/oaths-eye-upgrade.jpg?v=raven1",
+                    alt: "Oath's Eye screen with a red rectangle around the Upgrade button and the caption Upgrade button - improve the Raven.",
+                    width: 540,
+                    height: 960,
+                },
+            ],
+            "Harvest 100 Grain" | "Harvest 100 Wood" | "Harvest 60 Herbs" => vec![TaskShot {
                 src: "/static/duel/gather.jpg?v=mark1",
                 alt: "World map Gather panel with a magenta mark around Search and the caption Press Search. Choose the matching resource.",
                 width: 540,
                 height: 1200,
-            }),
-            "Deploy a UR Caravan" => Some(TaskShot {
+            }],
+            "Deploy a UR Caravan" => vec![TaskShot {
                 src: "/static/duel/ur-caravan.jpg?v=mark1",
                 alt: "UR trade caravan screen with a magenta mark around Depart and the caption Press Depart.",
                 width: 540,
                 height: 1200,
-            }),
-            "Recruit a survivor once" => Some(TaskShot {
+            }],
+            "Recruit a survivor once" => vec![TaskShot {
                 src: "/static/duel/survivor-recruit.jpg?v=mark1",
                 alt: "Tavern Survivor Recruitment screen with a magenta mark around Recruit and the caption Press Recruit.",
                 width: 540,
                 height: 1200,
-            }),
-            "Recruit heroes once" => Some(TaskShot {
+            }],
+            "Recruit heroes once" => vec![TaskShot {
                 src: "/static/duel/hero-recruit.jpg?v=mark1",
                 alt: "Tavern Hero Recruitment screen with a magenta mark around Recruit and the caption Press Recruit.",
                 width: 460,
                 height: 1024,
-            }),
-            "Use 1 min of training speedup" => Some(TaskShot {
+            }],
+            "Use 1 min of training speedup" => vec![TaskShot {
                 src: "/static/duel/training-grounds.jpg?v=mark1",
                 alt: "Training Grounds screen with a magenta mark around Speedup and the caption Press Speedup.",
                 width: 540,
                 height: 1200,
-            }),
-            _ => None,
+            }],
+            _ => Vec::new(),
         }
     }
 
@@ -471,7 +486,7 @@ impl TaskRow {
                 "Do the Falcon Quest on this day. The screenshot shows the Falcon Tower board, with quest pins and Claim All."
             }
             ("Consume 1 Raven Essence", _) => {
-                "Use the Raven Essence you saved during the week. Use it on Day 1."
+                "Open the Oath's Eye building, then use the marked Upgrade button. Use the Raven Essence you saved during the week. Use it on Day 1."
             }
             ("Open 1 Epigraph Chest (1 UR Epigraph Fragment received)", _) => {
                 "Open one Epigraph Chest. This task gives 1 UR Epigraph Fragment."
@@ -1715,7 +1730,10 @@ mod members_page_tests {
         assert!(beginner.contains("/static/duel/survivor-recruit.jpg"));
         assert!(beginner.contains("/static/duel/hero-recruit.jpg"));
         assert!(beginner.contains("/static/duel/training-grounds.jpg"));
-        assert!(beginner.contains("/static/duel/oaths-eye.jpg"));
+        assert!(beginner.contains("/static/duel/oaths-eye-building.jpg?v=raven1"));
+        assert!(beginner.contains("/static/duel/oaths-eye-upgrade.jpg?v=raven1"));
+        assert!(!beginner.contains("/static/duel/oaths-eye.jpg"));
+        assert!(!beginner.contains("duel-raven-figure"));
         assert!(beginner.contains("Complete the Falcon Quest once"));
         assert!(beginner.contains("The screenshot shows the Falcon Tower board"));
         let falcon_card = beginner
@@ -1725,13 +1743,29 @@ mod members_page_tests {
         let falcon_shot = falcon_card.rfind("/static/duel/falcon-tower.jpg").expect("falcon screenshot");
         let falcon_copy = falcon_card.rfind("duel-explain-copy").expect("falcon copy");
         assert!(falcon_shot < falcon_copy);
+        let raven_card = beginner
+            .split("Consume 1 Raven Essence")
+            .next()
+            .expect("raven essence card prefix");
+        let building_shot = raven_card
+            .rfind("/static/duel/oaths-eye-building.jpg")
+            .expect("oath's eye building screenshot");
+        let upgrade_shot = raven_card
+            .rfind("/static/duel/oaths-eye-upgrade.jpg")
+            .expect("oath's eye upgrade screenshot");
+        let raven_copy = raven_card.rfind("duel-explain-copy").expect("raven copy");
+        assert!(building_shot < upgrade_shot);
+        assert!(upgrade_shot < raven_copy);
+        assert!(beginner.contains("Open the Oath&#39;s Eye building, then use the marked Upgrade button."));
+        assert!(beginner.contains("Use the Raven Essence you saved during the week. Use it on Day 1."));
+        assert!(beginner.contains(">5,125<"));
         assert!(beginner.contains("Harvest 100 Grain"));
         assert!(beginner.contains("The screenshot shows the Gather panel"));
         assert!(beginner.contains("Deploy a UR Caravan"));
         assert!(beginner.contains("Recruit a survivor once"));
         assert!(beginner.contains("Recruit heroes once"));
         assert!(beginner.contains("Use 1 min of training speedup"));
-        assert!(beginner.contains("Oath's Eye raven screen"));
+        assert!(!beginner.contains("Oath's Eye raven screen"));
         assert!(beginner.contains("Open 1 Raven Gear Chest Lv. 5 and above"));
         assert!(beginner.contains("184,500+"));
         assert!(!beginner.contains("Open 1 Raven Gear Chest Lv. 7"));
