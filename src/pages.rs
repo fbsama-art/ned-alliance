@@ -428,17 +428,9 @@ pub struct TaskRow {
 /// One display row for Day 1 grain, wood, and herbs (same points and gather screenshot).
 pub const HARVEST_RESOURCES_COMBINED: &str = "Harvest 100 Grain, 100 Wood, or 60 Herbs";
 
-/// One display row for Day 1 Raven Essence and stamina (both high-priority Day 1 actions).
-pub const RAVEN_ESSENCE_STAMINA_COMBINED: &str = "Consume 1 Raven Essence and 1 Stamina";
-
 const COMBINED_HARVEST_ROW: TaskRow = TaskRow {
     task: HARVEST_RESOURCES_COMBINED,
     points: "10.25",
-};
-
-const COMBINED_RAVEN_STAMINA_ROW: TaskRow = TaskRow {
-    task: RAVEN_ESSENCE_STAMINA_COMBINED,
-    points: "5,125 · 307.5",
 };
 
 fn collapse_day1_display_tasks(day: u8, rows: Vec<&'static TaskRow>) -> Vec<&'static TaskRow> {
@@ -447,19 +439,11 @@ fn collapse_day1_display_tasks(day: u8, rows: Vec<&'static TaskRow>) -> Vec<&'st
     }
     let mut out = Vec::with_capacity(rows.len());
     let mut harvest_merged = false;
-    let mut raven_stamina_merged = false;
     for row in rows {
         if row.is_harvest_resource() {
             if !harvest_merged {
                 out.push(&COMBINED_HARVEST_ROW);
                 harvest_merged = true;
-            }
-            continue;
-        }
-        if row.is_raven_essence_or_stamina() {
-            if !raven_stamina_merged {
-                out.push(&COMBINED_RAVEN_STAMINA_ROW);
-                raven_stamina_merged = true;
             }
             continue;
         }
@@ -483,7 +467,7 @@ impl TaskRow {
             return TaskPriority::Low;
         }
         match (day, self.task) {
-            (1, "Complete the Falcon Quest once" | "Consume 1 Raven Essence" | "Consume 1 Stamina" | RAVEN_ESSENCE_STAMINA_COMBINED) => {
+            (1, "Complete the Falcon Quest once" | "Consume 1 Raven Essence" | "Consume 1 Stamina") => {
                 TaskPriority::High
             }
             (1, "Consume 1 Raven Fruit"
@@ -554,9 +538,6 @@ impl TaskRow {
         )
     }
 
-    pub fn is_raven_essence_or_stamina(&self) -> bool {
-        matches!(self.task, "Consume 1 Raven Essence" | "Consume 1 Stamina")
-    }
 
     pub fn beginner_shots(&self) -> Vec<TaskShot> {
         match self.task {
@@ -566,7 +547,7 @@ impl TaskRow {
                 width: 540,
                 height: 1200,
             }],
-            "Consume 1 Raven Essence" | RAVEN_ESSENCE_STAMINA_COMBINED => vec![
+            "Consume 1 Raven Essence" => vec![
                 TaskShot {
                     src: "/static/duel/oaths-eye-building.jpg?v=raven1",
                     alt: "Base view with a red arrow pointing at the Oath's Eye building and the caption Raven Building (Oath's Eye) - Tap here to open the Raven.",
@@ -625,9 +606,6 @@ impl TaskRow {
             }
             ("Consume 1 Raven Essence", _) => {
                 "Open the Oath's Eye building, then use the marked Upgrade button. Use the Raven Essence you saved during the week. Use it on Day 1."
-            }
-            (RAVEN_ESSENCE_STAMINA_COMBINED, _) => {
-                "On Day 1, use Raven Essence at Oath's Eye (open the building, then Upgrade) and spend stamina when you have it. Use the Raven Essence you saved during the week. Use as much stamina as you can. The screenshots show Oath's Eye: tap the building, then Upgrade."
             }
             ("Open 1 Epigraph Chest (1 UR Epigraph Fragment received)", _) => {
                 "Open one Epigraph Chest. This task gives 1 UR Epigraph Fragment."
@@ -1745,7 +1723,7 @@ fn copy_dir(from: &Path, to: &Path) -> Result<(), Box<dyn std::error::Error>> {
 
 #[cfg(test)]
 mod members_page_tests {
-    use super::{HARVEST_RESOURCES_COMBINED, RAVEN_ESSENCE_STAMINA_COMBINED};
+    use super::HARVEST_RESOURCES_COMBINED;
     use askama::Template;
 
     fn sample_roster() -> crate::tracker::Roster {
@@ -1931,21 +1909,13 @@ mod members_page_tests {
             .expect("falcon screenshot");
         assert!(falcon_copy < falcon_name);
         assert!(falcon_shot > 0);
-        assert!(beginner.contains(RAVEN_ESSENCE_STAMINA_COMBINED));
-        assert!(!beginner.contains(">Consume 1 Raven Essence</h3>"));
-        assert!(!beginner.contains(">Consume 1 Stamina</h3>"));
-        let day1 = beginner
-            .split("data-home-day=\"1\"")
-            .nth(1)
-            .and_then(|rest| rest.split("data-home-day=\"2\"").next())
-            .expect("beginner day 1");
-        let raven_name = day1
-            .find(RAVEN_ESSENCE_STAMINA_COMBINED)
-            .expect("combined raven/stamina task");
-        let raven_copy = day1[..raven_name]
+        let raven_name = beginner
+            .find("Consume 1 Raven Essence")
+            .expect("raven essence task name");
+        let raven_copy = beginner[..raven_name]
             .rfind("duel-explain-copy")
             .expect("raven copy");
-        let raven_after = &day1[raven_name..];
+        let raven_after = &beginner[raven_name..];
         let building_shot = raven_after
             .find("/static/duel/oaths-eye-building.jpg")
             .expect("oath's eye building screenshot");
@@ -1955,9 +1925,15 @@ mod members_page_tests {
         assert!(raven_copy < raven_name);
         assert!(building_shot < upgrade_shot);
         assert!(beginner.contains("has-shot has-multi-shot"));
-        assert!(day1.contains("Use the Raven Essence you saved during the week"));
-        assert!(day1.contains("Use as much stamina as you can"));
-        assert!(day1.contains(">5,125 · 307.5<"));
+        assert!(beginner.contains("Open the Oath&#39;s Eye building, then use the marked Upgrade button."));
+        assert!(beginner.contains("Use the Raven Essence you saved during the week. Use it on Day 1."));
+        assert!(beginner.contains(">5,125<"));
+        assert!(beginner.contains("Consume 1 Stamina"));
+        let day1 = beginner
+            .split("data-home-day=\"1\"")
+            .nth(1)
+            .and_then(|rest| rest.split("data-home-day=\"2\"").next())
+            .expect("beginner day 1");
         assert!(day1.contains(HARVEST_RESOURCES_COMBINED));
         assert!(!day1.contains(">Harvest 100 Grain</h3>"));
         assert!(!day1.contains(">Harvest 100 Wood</h3>"));
@@ -2003,12 +1979,9 @@ mod members_page_tests {
         assert!(beginner.contains("duel-priority-tick is-high\">High priority</span>"));
         assert!(beginner.contains("duel-priority-tick is-medium\">Medium priority</span>"));
         assert!(beginner.contains("duel-priority-tick is-low\">Low priority</span>"));
-        let raven_stamina = day1.find(RAVEN_ESSENCE_STAMINA_COMBINED).expect("raven stamina");
+        let stamina = day1.find("Consume 1 Stamina").expect("stamina");
         let antitoxin = day1.find("Use 660 Antitoxin").expect("antitoxin");
-        assert!(raven_stamina < antitoxin);
-        assert!(advanced.contains(RAVEN_ESSENCE_STAMINA_COMBINED));
-        assert!(!advanced.contains(">Consume 1 Raven Essence</span>"));
-        assert!(!advanced.contains(">Consume 1 Stamina</span>"));
+        assert!(stamina < antitoxin);
         let adv_day3 = advanced
             .split("data-home-day=\"3\"")
             .nth(1)
@@ -2060,22 +2033,22 @@ mod members_page_tests {
 
 #[cfg(test)]
 mod duel_day_tests {
-    use super::{duel_number_at, TaskPriority, RAVEN_ESSENCE_STAMINA_COMBINED, DUEL_DAYS};
+    use super::{duel_number_at, TaskPriority, DUEL_DAYS};
     use chrono::{TimeZone, Utc};
 
     #[test]
     fn duel_tasks_sort_high_before_low_by_day() {
         let day1 = DUEL_DAYS.first().expect("day 1");
         let sorted = day1.tasks_by_priority();
-        let raven_stamina = sorted
+        let stamina = sorted
             .iter()
-            .position(|row| row.task == RAVEN_ESSENCE_STAMINA_COMBINED)
-            .expect("combined raven/stamina");
+            .position(|row| row.task == "Consume 1 Stamina")
+            .expect("stamina");
         let antitoxin = sorted
             .iter()
             .position(|row| row.task == "Use 660 Antitoxin")
             .expect("antitoxin");
-        assert!(raven_stamina < antitoxin);
+        assert!(stamina < antitoxin);
         assert_eq!(
             day1.tasks
                 .iter()
