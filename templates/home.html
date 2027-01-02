@@ -57,9 +57,9 @@
     </header>
     <div class="duel-body">
       <div class="duel-dayline">
-        <h3 class="duel-day">Day {{ day.number }}</h3>
+        <h3 class="duel-day">{{ day.weekday }}</h3>
       </div>
-      <p class="duel-meta" data-home-day-label data-home-weekday="{{ day.weekday }}">{% if today_number == day.number %}{{ day.weekday }} · today{% else %}{{ day.weekday }}{% endif %}</p>
+      <p class="duel-meta" data-home-day-label data-home-weekday="{{ day.weekday }}">{% if today_number == day.number %}today{% endif %}</p>
       <p class="duel-theme">{{ day.theme }}</p>
     {% if day.number == 3 %}
     <h3 class="duel-subhead">Open 1 Raven Gear Chest</h3>
@@ -73,7 +73,7 @@
     </ul>
     {% endif %}
       <table class="duel-task-table">
-        <caption>Tasks and points for Day {{ day.number }}</caption>
+        <caption>Tasks and points for {{ day.weekday }}</caption>
         <thead>
           <tr>
             <th scope="col">Task</th>
@@ -81,10 +81,15 @@
           </tr>
         </thead>
         <tbody>
-          {% for row in day.tasks %}
+          {% for row in day.tasks_by_priority() %}
           {% if !row.is_raven_chest() %}
           <tr>
-            <td>{{ row.task }}</td>
+            <td class="duel-task-cell">
+              <span class="duel-task-label">
+                {% include "duel_priority_tick.html" %}
+                <span>{{ row.task }}</span>
+              </span>
+            </td>
             <td class="num duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></td>
           </tr>
           {% endif %}
@@ -171,12 +176,12 @@
       <p class="rank-note" data-rank-rest {% if today_number != 0 %}hidden{% endif %}>Sunday is a rest day. The daily top 20 returns on Monday. You can still open each duel day of this week.</p>
       <div class="rank-days" role="tablist" aria-label="Duel day">
         {% for day in ranks.days %}
-        <button type="button" role="tab" data-rank-day="{{ day.number }}" aria-pressed="{% if ranks.shown_day == day.number %}true{% else %}false{% endif %}">{% if today_number == day.number %}Day {{ day.number }} · today{% else %}Day {{ day.number }}{% endif %}</button>
+        <button type="button" role="tab" data-rank-day="{{ day.number }}" aria-pressed="{% if ranks.shown_day == day.number %}true{% else %}false{% endif %}">{% if today_number == day.number %}{{ day.weekday }} · today{% else %}{{ day.weekday }}{% endif %}</button>
         {% endfor %}
       </div>
       {% for day in ranks.days %}
       <div data-rank-list="{{ day.number }}" {% if ranks.shown_day != day.number %}hidden{% endif %}>
-        <p class="rank-note">{{ day.weekday }} · Day {{ day.number }}</p>
+        <p class="rank-note">{{ day.weekday }}</p>
         {% if day.rows.is_empty() %}
         <p class="rank-empty">No ranking entered for this day yet.</p>
         {% else %}

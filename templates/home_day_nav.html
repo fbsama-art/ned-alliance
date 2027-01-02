@@ -5,7 +5,7 @@
       <span class="day-switch-thumb" aria-hidden="true"></span>
       {% for day in days %}
       <button type="button" role="tab" class="day-switch-option{% if today_number == day.number %} is-today{% endif %}" data-home-day-pick="{{ day.number }}" aria-pressed="{% if today_number == day.number %}true{% else %}false{% endif %}" aria-selected="{% if today_number == day.number %}true{% else %}false{% endif %}"{% if today_number == day.number %} aria-current="date"{% endif %}>
-        <span class="day-switch-name">Day {{ day.number }}</span>
+        <span class="day-switch-name">{{ day.weekday }}</span>
         <span class="day-switch-today"{% if today_number != day.number %} hidden{% endif %}>today</span>
       </button>
       {% endfor %}

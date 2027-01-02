@@ -1706,10 +1706,10 @@ html:not([data-site-mode="advanced"]) .mode-toggle-name:nth-child(2) {
 .day-switch-track {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(7, minmax(3.15rem, 1fr));
+  grid-template-columns: repeat(7, minmax(4.6rem, 1fr));
   align-items: stretch;
   width: 100%;
-  min-width: 22.05rem;
+  min-width: 32.2rem;
   min-height: 44px;
   padding: 3px;
   border: 1px solid var(--hairline);
