@@ -48,10 +48,15 @@
           </tr>
         </thead>
         <tbody>
-          {% for row in day.tasks %}
+          {% for row in day.tasks_by_priority() %}
           {% if !row.is_raven_chest() %}
           <tr>
-            <td>{{ row.task }}</td>
+            <td class="duel-task-cell">
+              <span class="duel-task-label">
+                {% include "duel_priority_tick.html" %}
+                <span>{{ row.task }}</span>
+              </span>
+            </td>
             <td class="num duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></td>
           </tr>
           {% endif %}

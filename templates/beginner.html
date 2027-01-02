@@ -65,7 +65,10 @@
             <li class="duel-explain-item{% if !row.beginner_shots().is_empty() %} has-shot{% endif %}{% if row.beginner_shots().len() > 1 %} has-multi-shot{% endif %}">
               <div class="duel-explain-copy">
                 <div class="duel-explain-head">
-                  <h3 class="duel-task-name">{{ row.task }}</h3>
+                  <div class="duel-explain-title">
+                    {% include "duel_priority_tick.html" %}
+                    <h3 class="duel-task-name">{{ row.task }}</h3>
+                  </div>
                   <p class="duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></p>
                 </div>
                 <p class="duel-explain-text">{{ row.beginner_explain(day.number) }}</p>
@@ -96,7 +99,10 @@
             <li class="duel-explain-item{% if !row.beginner_shots().is_empty() %} has-shot{% endif %}{% if row.beginner_shots().len() > 1 %} has-multi-shot{% endif %}">
               <div class="duel-explain-copy">
                 <div class="duel-explain-head">
-                  <h3 class="duel-task-name">{{ row.task }}</h3>
+                  <div class="duel-explain-title">
+                    {% include "duel_priority_tick.html" %}
+                    <h3 class="duel-task-name">{{ row.task }}</h3>
+                  </div>
                   <p class="duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></p>
                 </div>
                 <p class="duel-explain-text">{{ row.beginner_explain(day.number) }}</p>
@@ -132,7 +138,10 @@
             <li class="duel-explain-item{% if !row.beginner_shots().is_empty() %} has-shot{% endif %}{% if row.beginner_shots().len() > 1 %} has-multi-shot{% endif %}">
               <div class="duel-explain-copy">
                 <div class="duel-explain-head">
-                  <h3 class="duel-task-name">{{ row.task }}</h3>
+                  <div class="duel-explain-title">
+                    {% include "duel_priority_tick.html" %}
+                    <h3 class="duel-task-name">{{ row.task }}</h3>
+                  </div>
                   <p class="duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></p>
                 </div>
                 <p class="duel-explain-text">{{ row.beginner_explain(day.number) }}</p>

@@ -1088,6 +1088,50 @@ h3 {
   align-items: flex-start;
 }
 
+.duel-task-label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.duel-explain-title {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.duel-priority-tick {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.duel-priority-tick.is-high {
+  color: #ff4d4f;
+}
+
+.duel-priority-tick.is-medium {
+  color: #ff9f43;
+}
+
+.duel-priority-tick.is-low {
+  color: #3ddc84;
+}
+
+.duel-priority-tick-mark {
+  transform: translateY(0.02em);
+}
+
 .duel-task-name {
   display: block;
 }

@@ -403,6 +403,23 @@ pub struct TodayBrief {
     pub cta: &'static str,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TaskPriority {
+    High,
+    Medium,
+    Low,
+}
+
+impl TaskPriority {
+    pub fn rank(self) -> u8 {
+        match self {
+            TaskPriority::High => 0,
+            TaskPriority::Medium => 1,
+            TaskPriority::Low => 2,
+        }
+    }
+}
+
 pub struct TaskRow {
     pub task: &'static str,
     pub points: &'static str,
@@ -417,6 +434,69 @@ pub struct TaskShot {
 }
 
 impl TaskRow {
+    /// Guide priorities from the Alliance Duel wiki (HIGH / MED / LOW).
+    pub fn priority(&self, day: u8) -> TaskPriority {
+        if self.task == "Buy a pack containing diamonds (per diamond)" {
+            return TaskPriority::Low;
+        }
+        match (day, self.task) {
+            (1, "Complete the Falcon Quest once" | "Consume 1 Raven Essence" | "Consume 1 Stamina") => {
+                TaskPriority::High
+            }
+            (1, "Consume 1 Raven Fruit" | "Harvest 100 Grain" | "Harvest 100 Wood" | "Harvest 60 Herbs" | "Open 1 Epigraph Chest (1 UR Epigraph Fragment received)") => {
+                TaskPriority::Medium
+            }
+            (1, "Use 660 Antitoxin") => TaskPriority::Low,
+            (2, "Deploy a UR Caravan" | "Run 1 UR Covert Operation" | "Use 1 min of construction speedup") => {
+                TaskPriority::High
+            }
+            (2, "Increase building power by 1" | "Recruit a survivor once") => TaskPriority::Medium,
+            (3, "Open 1 Raven Gear Chest Lv. 3"
+            | "Open 1 Raven Gear Chest Lv. 2"
+            | "Open 1 Raven Gear Chest Lv. 1"
+            | "Complete the Falcon Quest once"
+            | "Use 1 min of research speedup") => TaskPriority::High,
+            (3, "Use 1 Study Scroll" | "Increase tech power by 1") => TaskPriority::Medium,
+            (3, "Open 1 Raven Gear Chest Lv. 4" | "Open 1 Raven Gear Chest Lv. 5 and above") => {
+                TaskPriority::Low
+            }
+            (4, "Use 1 UR Hero Fragment"
+            | "Use 1 SSR Hero Fragment"
+            | "Consume 1 SR Hero Fragment"
+            | "Use 660 Antitoxin"
+            | "Recruit heroes once"
+            | "Use 1 Skill Badge") => TaskPriority::High,
+            (5, "Complete the Falcon Quest once"
+            | "Use 1 min of training speedup"
+            | "Use 1 min of construction speedup"
+            | "Use 1 min of research speedup") => TaskPriority::High,
+            (5, "Increase building power by 1" | "Increase tech power by 1") => TaskPriority::Medium,
+            (6, "Deploy a UR Caravan"
+            | "Run 1 UR Covert Operation"
+            | "Use 1 min of construction speedup"
+            | "Use 1 min of research speedup"
+            | "Use 1 min of training speedup") => TaskPriority::High,
+            (6, "Use 1 min of healing speedup") => TaskPriority::Medium,
+            _ => TaskPriority::Medium,
+        }
+    }
+
+    pub fn priority_slug(&self, day: &u8) -> &'static str {
+        match self.priority(*day) {
+            TaskPriority::High => "high",
+            TaskPriority::Medium => "medium",
+            TaskPriority::Low => "low",
+        }
+    }
+
+    pub fn priority_label(&self, day: &u8) -> &'static str {
+        match self.priority(*day) {
+            TaskPriority::High => "High",
+            TaskPriority::Medium => "Medium",
+            TaskPriority::Low => "Low",
+        }
+    }
+
     pub fn is_raven_chest(&self) -> bool {
         self.task.starts_with("Open 1 Raven Gear Chest")
     }
@@ -650,10 +730,33 @@ impl DuelDay {
             ],
             _ => &[],
         };
-        order
+        let mut rows: Vec<&TaskRow> = order
             .iter()
             .filter_map(|name| self.tasks.iter().find(|row| row.task == *name))
-            .collect()
+            .collect();
+        rows.sort_by(|a, b| {
+            let by_priority = a
+                .priority(self.number)
+                .rank()
+                .cmp(&b.priority(self.number).rank());
+            by_priority.then_with(|| {
+                let ia = order.iter().position(|name| *name == a.task);
+                let ib = order.iter().position(|name| *name == b.task);
+                ia.cmp(&ib)
+            })
+        });
+        rows
+    }
+
+    pub fn tasks_by_priority(&self) -> Vec<&'static TaskRow> {
+        let mut indexed: Vec<(usize, &TaskRow)> = self.tasks.iter().enumerate().collect();
+        indexed.sort_by(|(ia, a), (ib, b)| {
+            a.priority(self.number)
+                .rank()
+                .cmp(&b.priority(self.number).rank())
+                .then_with(|| ia.cmp(ib))
+        });
+        indexed.into_iter().map(|(_, row)| row).collect()
     }
 
     pub fn beginner_lead_tasks(&self) -> Vec<&'static TaskRow> {
@@ -709,6 +812,20 @@ pub struct DuelDayView {
     pub is_today: bool,
     pub is_training: bool,
     pub is_combat: bool,
+}
+
+impl DuelDayView {
+    pub fn tasks_by_priority(&self) -> Vec<&'static TaskRow> {
+        let mut indexed: Vec<(usize, &TaskRow)> = self.tasks.iter().enumerate().collect();
+        let day = self.number;
+        indexed.sort_by(|(ia, a), (ib, b)| {
+            a.priority(day)
+                .rank()
+                .cmp(&b.priority(day).rank())
+                .then_with(|| ia.cmp(ib))
+        });
+        indexed.into_iter().map(|(_, row)| row).collect()
+    }
 }
 
 fn duel_day_views() -> Vec<DuelDayView> {
@@ -1801,6 +1918,33 @@ mod members_page_tests {
         let chest3 = day3.find("Open 1 Raven Gear Chest Lv. 3").expect("lv3");
         let chest5 = day3.find("Open 1 Raven Gear Chest Lv. 5 and above").expect("lv5+");
         assert!(chest3 < chest5);
+        assert!(beginner.contains("duel-priority-tick is-high"));
+        assert!(beginner.contains("duel-priority-tick is-medium"));
+        assert!(beginner.contains("duel-priority-tick is-low"));
+        assert!(beginner.contains("aria-label=\"High priority\""));
+        assert!(beginner.contains("aria-label=\"Medium priority\""));
+        assert!(beginner.contains("aria-label=\"Low priority\""));
+        let day1 = beginner
+            .split("data-home-day=\"1\"")
+            .nth(1)
+            .and_then(|rest| rest.split("data-home-day=\"2\"").next())
+            .expect("beginner day 1");
+        let stamina = day1.find("Consume 1 Stamina").expect("stamina");
+        let antitoxin = day1.find("Use 660 Antitoxin").expect("antitoxin");
+        assert!(stamina < antitoxin);
+        let adv_day3 = advanced
+            .split("data-home-day=\"3\"")
+            .nth(1)
+            .and_then(|rest| rest.split("data-home-day=\"4\"").next())
+            .expect("advanced day 3");
+        let adv_falcon = adv_day3
+            .find("Complete the Falcon Quest once")
+            .expect("adv falcon");
+        let adv_diamond = adv_day3
+            .find("Buy a pack containing diamonds")
+            .expect("adv diamond pack");
+        assert!(adv_falcon < adv_diamond);
+        assert!(advanced.contains("duel-priority-tick is-high"));
         assert!(!beginner.contains("joker-stats"));
         assert!(!beginner.contains("annie-stats"));
         assert!(!beginner.contains("Consume 1 Raven Essence. The screenshot"));
@@ -1839,8 +1983,31 @@ mod members_page_tests {
 
 #[cfg(test)]
 mod duel_day_tests {
-    use super::duel_number_at;
+    use super::{duel_number_at, TaskPriority, DUEL_DAYS};
     use chrono::{TimeZone, Utc};
+
+    #[test]
+    fn duel_tasks_sort_high_before_low_by_day() {
+        let day1 = DUEL_DAYS.first().expect("day 1");
+        let sorted = day1.tasks_by_priority();
+        let stamina = sorted
+            .iter()
+            .position(|row| row.task == "Consume 1 Stamina")
+            .expect("stamina");
+        let antitoxin = sorted
+            .iter()
+            .position(|row| row.task == "Use 660 Antitoxin")
+            .expect("antitoxin");
+        assert!(stamina < antitoxin);
+        assert_eq!(
+            day1.tasks
+                .iter()
+                .find(|row| row.task == "Use 660 Antitoxin")
+                .expect("antitoxin row")
+                .priority(1),
+            TaskPriority::Low
+        );
+    }
 
     #[test]
     fn duel_day_changes_at_server_midnight() {
