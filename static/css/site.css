@@ -1085,6 +1085,93 @@ h3 {
   font-size: 0.86rem;
 }
 
+.beginner-home .duel-explain-list {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beginner-home .duel-explain-item {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  background: #1b2233;
+  border-radius: 12px;
+}
+
+.beginner-home .duel-explain-item.has-shot {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.beginner-home .duel-explain-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.beginner-home .home-duel .day-block h3.duel-task-name,
+.beginner-home .duel-explain-item h3.duel-task-name {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.beginner-home .duel-explain-head .duel-score {
+  margin: 0;
+  flex: 0 0 auto;
+  color: var(--mint);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.beginner-home .duel-explain-text,
+.beginner-home .duel-explain-lead {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.beginner-home .duel-explain-lead { margin: 4px 2px 0; }
+
+.beginner-home .duel-explain-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.beginner-home .duel-explain-figures .duel-score {
+  margin-left: 4px;
+  color: var(--mint);
+  font-weight: 800;
+}
+
+.beginner-home .duel-task-shot,
+.beginner-home .duel-raven-shot {
+  width: 168px;
+  max-width: min(100%, 168px);
+  max-height: 300px;
+  height: auto;
+  margin-top: 0;
+  object-fit: contain;
+}
+
+.beginner-home .duel-raven-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .duel-task-table td.duel-score {
   color: #7ed321;
   font-weight: 800;
@@ -1594,6 +1681,15 @@ code {
   .duel-raven-shot {
     width: 100%;
     max-width: 360px;
+  }
+  .beginner-home .duel-explain-item.has-shot {
+    grid-template-columns: 1fr;
+  }
+  .beginner-home .duel-task-shot,
+  .beginner-home .duel-raven-shot {
+    width: 156px;
+    max-width: min(100%, 156px);
+    max-height: 280px;
   }
   .duel-level-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
   .duel-level-grid li { padding: 5px 4px; }
