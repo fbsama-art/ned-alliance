@@ -553,8 +553,7 @@ function showHomeDuelDay(day = selectedHomeDay ?? todayHomeDay()) {
       block.classList.toggle("is-today", isToday);
       const label = block.querySelector("[data-home-day-label]");
       if (label) {
-        const weekday = label.getAttribute("data-home-weekday") || label.textContent.replace(" · today", "");
-        label.textContent = isToday ? `${weekday} · today` : weekday;
+        label.textContent = isToday ? "today" : "";
       }
     });
     const rest = homeDuel.querySelector("[data-home-rest]");
@@ -703,7 +702,7 @@ async function loadLiveRankings() {
       const slot = board.querySelector(`[data-rank-list="${day.number}"]`);
       if (!slot) return;
       const note = slot.querySelector(".rank-note");
-      const noteText = note ? note.textContent : `${day.weekday} · Day ${day.number}`;
+      const noteText = note ? note.textContent : `${day.weekday}`;
       slot.replaceChildren();
       const heading = document.createElement("p");
       heading.className = "rank-note";
@@ -1236,8 +1235,7 @@ document.querySelectorAll("[data-day]").forEach((node) => {
   node.classList.toggle("is-today", isToday);
   const label = node.querySelector("[data-day-label]");
   if (label) {
-    const base = label.textContent.replace(" · today", "");
-    label.textContent = isToday ? `${base} · today` : base;
+    label.textContent = isToday ? "today" : "";
   }
 });
 

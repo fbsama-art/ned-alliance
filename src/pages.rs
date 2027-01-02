@@ -2047,8 +2047,10 @@ mod members_page_tests {
         assert!(beginner.contains("day-switch-track"));
         assert!(advanced.contains("day-switch-track"));
         assert!(beginner.contains("day-switch-kicker"));
-        assert!(advanced.contains(">Day 1<"));
+        assert!(advanced.contains(">Monday<"));
         assert!(advanced.contains(">Sunday<"));
+        assert!(!advanced.contains(">Day 1</span>"));
+        assert!(!beginner.contains(">Day 1</span>"));
         assert!(!beginner.contains("home-day-pills"));
         assert!(!advanced.contains("home-day-pills"));
         assert!(beginner.contains("Keep for the next day"));

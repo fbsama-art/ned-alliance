@@ -56,9 +56,9 @@
       </header>
       <div class="duel-body">
         <div class="duel-dayline">
-          <h3 class="duel-day">Day {{ day.number }}</h3>
+          <h3 class="duel-day">{{ day.weekday }}</h3>
         </div>
-        <p class="duel-meta" data-home-day-label data-home-weekday="{{ day.weekday }}">{% if today_number == day.number %}{{ day.weekday }} · today{% else %}{{ day.weekday }}{% endif %}</p>
+        <p class="duel-meta" data-home-day-label data-home-weekday="{{ day.weekday }}">{% if today_number == day.number %}today{% endif %}</p>
         <p class="duel-theme">{{ day.theme }}</p>
         <ol class="duel-explain-list">
             {% for row in day.beginner_lead_tasks() %}

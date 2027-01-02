@@ -10,8 +10,7 @@
   <nav class="day-jump" aria-label="Duel days">
     {% for day in days %}
       <a href="#{{ day.id }}" data-day="{{ day.number }}" class="{% if day.is_today %}is-today{% endif %}">
-        <span>Day {{ day.number }}</span>
-        {{ day.weekday }}
+        <span>{{ day.weekday }}</span>
       </a>
     {% endfor %}
     <a href="#sunday"><span>Rest</span> Sunday</a>
@@ -24,9 +23,9 @@
     </header>
     <div class="duel-body">
       <div class="duel-dayline">
-        <h2 class="duel-day">Day {{ day.number }}</h2>
+        <h2 class="duel-day">{{ day.weekday }}</h2>
       </div>
-      <p class="duel-meta" data-day-label>{{ day.weekday }}{% if day.is_today %} · today{% endif %}</p>
+      <p class="duel-meta" data-day-label>{% if day.is_today %}today{% endif %}</p>
       <p class="duel-theme">{{ day.theme }}</p>
     {% if day.number == 3 %}
     <h3 class="duel-subhead">Open 1 Raven Gear Chest</h3>
@@ -40,7 +39,7 @@
     </ul>
     {% endif %}
       <table class="duel-task-table">
-        <caption>Tasks and points for Day {{ day.number }}</caption>
+        <caption>Tasks and points for {{ day.weekday }}</caption>
         <thead>
           <tr>
             <th scope="col">Task</th>
