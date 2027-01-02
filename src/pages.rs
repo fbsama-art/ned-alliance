@@ -1771,6 +1771,14 @@ mod members_page_tests {
         assert!(advanced.contains("guide’s base values"));
         assert!(!advanced.contains("1,620,000"));
         assert!(!advanced.contains("25,000"));
+        assert!(beginner.contains("data-home-day-nav"));
+        assert!(advanced.contains("data-home-day-nav"));
+        assert!(beginner.contains("Keep for the next day"));
+        assert!(advanced.contains("Keep for the next day"));
+        assert!(beginner.contains("The next duel theme is Day 1 of the following week, after Sunday rest."));
+        assert!(beginner.contains("Sunday is rest. Keep these ready for Day 1."));
+        assert!(beginner.contains("weekday mapping is still marked to confirm"));
+        assert!(!beginner.contains("duel-task-table"));
     }
 }
 

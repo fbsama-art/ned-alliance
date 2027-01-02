@@ -433,6 +433,10 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   };
   window.addEventListener("hashchange", watchVisible);
   window.addEventListener("load", watchVisible);
+  window.addEventListener("ned-duel-day-change", () => {
+    watchVisible();
+    requestAnimationFrame(watchVisible);
+  });
   window.addEventListener("ned-mode-change", () => {
     watchVisible();
     requestAnimationFrame(watchVisible);
@@ -501,22 +505,130 @@ document.querySelectorAll("[data-today-card]").forEach((todayCard) => {
   }
 });
 
-function showHomeDuelDay() {
-  const current = utcDuelDay();
+const HOME_DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
+let selectedHomeDay = null;
+
+function todayHomeDay() {
+  const today = utcDuelDay();
+  return today === null ? 0 : today;
+}
+
+function parseHomeDayHash(hash = location.hash) {
+  const id = String(hash || "").replace(/^#/, "");
+  const match = /^day-([1-6])$/.exec(id);
+  if (match) return Number(match[1]);
+  if (id === "sunday" || id === "day-rest") return 0;
+  return null;
+}
+
+function homeDayHash(day) {
+  return day === 0 ? "#sunday" : `#day-${day}`;
+}
+
+function visibleHomeDuel() {
+  const modeRoot = currentMode() === "advanced" ? ".advanced-home" : ".beginner-home";
+  return document.querySelector(`${modeRoot} [data-home-duel]`);
+}
+
+function showHomeDuelDay(day = selectedHomeDay ?? todayHomeDay()) {
+  selectedHomeDay = day;
+  const today = utcDuelDay();
   document.querySelectorAll("[data-home-duel]").forEach((homeDuel) => {
     homeDuel.querySelectorAll("[data-home-day]").forEach((block) => {
-      const isToday = current !== null && block.getAttribute("data-home-day") === String(current);
-      block.hidden = !isToday;
+      const number = Number(block.getAttribute("data-home-day"));
+      const isToday = today !== null && number === today;
+      block.hidden = number !== day;
       block.classList.toggle("is-today", isToday);
+      const label = block.querySelector("[data-home-day-label]");
+      if (label) {
+        const weekday = label.getAttribute("data-home-weekday") || label.textContent.replace(" · today", "");
+        label.textContent = isToday ? `${weekday} · today` : weekday;
+      }
     });
     const rest = homeDuel.querySelector("[data-home-rest]");
-    if (rest) rest.hidden = current !== null;
+    if (rest) {
+      rest.hidden = day !== 0;
+      rest.classList.toggle("is-today", today === null);
+    }
+    homeDuel.querySelectorAll("[data-home-day-pick]").forEach((button) => {
+      const number = Number(button.getAttribute("data-home-day-pick"));
+      const on = number === day;
+      const isToday = (number === 0 && today === null) || number === today;
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+      button.classList.toggle("is-today", isToday);
+      const weekday = button.querySelector("span");
+      const weekdayText = weekday ? weekday.textContent : "";
+      button.replaceChildren();
+      if (number === 0) {
+        button.append(document.createTextNode(isToday ? "Sunday · today" : "Sunday"));
+      } else {
+        button.append(document.createTextNode(isToday ? `Day ${number} · today` : `Day ${number}`));
+      }
+      if (weekdayText) {
+        const span = document.createElement("span");
+        span.textContent = weekdayText;
+        button.append(span);
+      }
+    });
     homeDuel.querySelectorAll(".table-wrap").forEach((wrap) => {
       if (typeof wrap._updateScrollHint === "function") wrap._updateScrollHint();
     });
   });
+  window.dispatchEvent(new Event("ned-duel-day-change"));
 }
-showHomeDuelDay();
+
+function selectHomeDay(day, updateHash) {
+  showHomeDuelDay(day);
+  if (updateHash) {
+    const nextHash = homeDayHash(day);
+    if (location.hash !== nextHash) history.replaceState(null, "", `${location.pathname}${location.search}${nextHash}`);
+  }
+  const homeDuel = visibleHomeDuel();
+  const panel = homeDuel && (day === 0
+    ? homeDuel.querySelector("[data-home-rest]")
+    : homeDuel.querySelector(`[data-home-day="${day}"]`));
+  if (panel) panel.scrollIntoView({ block: "start" });
+}
+
+function stepHomeDay(delta) {
+  const current = selectedHomeDay ?? todayHomeDay();
+  const index = HOME_DAY_ORDER.indexOf(current);
+  const next = HOME_DAY_ORDER[(index + delta + HOME_DAY_ORDER.length) % HOME_DAY_ORDER.length];
+  selectHomeDay(next, true);
+}
+
+function applyHomeDayFromLocation(scroll) {
+  const hash = location.hash;
+  if (hash === "#beginner-duel" || hash === "#today-duel") {
+    showHomeDuelDay(todayHomeDay());
+    return;
+  }
+  const fromHash = parseHomeDayHash(hash);
+  showHomeDuelDay(fromHash === null ? todayHomeDay() : fromHash);
+  if (scroll && fromHash !== null) {
+    const target = visibleHomeDuel();
+    if (target) target.scrollIntoView({ block: "start" });
+  }
+}
+
+document.querySelectorAll("[data-home-day-nav]").forEach((nav) => {
+  nav.querySelectorAll("[data-home-day-pick]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectHomeDay(Number(button.getAttribute("data-home-day-pick")), true);
+    });
+  });
+  nav.querySelectorAll("[data-home-day-step]").forEach((button) => {
+    button.addEventListener("click", () => {
+      stepHomeDay(Number(button.getAttribute("data-home-day-step")));
+    });
+  });
+});
+
+applyHomeDayFromLocation(true);
+window.addEventListener("hashchange", () => applyHomeDayFromLocation(true));
+window.addEventListener("ned-mode-change", () => {
+  showHomeDuelDay(selectedHomeDay ?? todayHomeDay());
+});
 
 function rankPlaceMarkup(place) {
   if (place === "1" || place === "2" || place === "3") {
