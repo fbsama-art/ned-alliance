@@ -49,6 +49,7 @@
       <strong data-countdown-label>--:--:--</strong>
     </div>
   </section>
+  {% include "home_day_nav.html" %}
   {% for day in days %}
   <article class="day-block duel-panel {% if today_number == day.number %}is-today{% endif %}" data-home-day="{{ day.number }}" {% if today_number != day.number %}hidden{% endif %}>
     <header class="duel-bar">
@@ -58,7 +59,7 @@
       <div class="duel-dayline">
         <h3 class="duel-day">Day {{ day.number }}</h3>
       </div>
-      <p class="duel-meta" data-home-day-label>{{ day.weekday }} · today</p>
+      <p class="duel-meta" data-home-day-label data-home-weekday="{{ day.weekday }}">{% if today_number == day.number %}{{ day.weekday }} · today{% else %}{{ day.weekday }}{% endif %}</p>
       <p class="duel-theme">{{ day.theme }}</p>
     {% if day.number == 3 %}
     <h3 class="duel-subhead">Open 1 Raven Gear Chest</h3>
@@ -130,6 +131,8 @@
     </div>
     <p class="duel-combat-hint">Match: defeated soldier from the specific match. Other: any other defeated soldier.</p>
     {% endif %}
+    {% set keep_scope = "advanced" %}
+    {% include "duel_keep.html" %}
     </div>
   </article>
   {% endfor %}
@@ -145,6 +148,8 @@
       <p class="duel-meta">Sunday · UTC</p>
       <p class="duel-theme">Rest day</p>
       <p>The uploaded duel notes treat Sunday as rest: prepare for next week. There is no duel task table for Sunday. Confirm the in-game timer, because the weekday mapping still needs checking.</p>
+      {% set keep_scope = "advanced" %}
+      {% include "duel_keep_rest.html" %}
     </div>
   </article>
 

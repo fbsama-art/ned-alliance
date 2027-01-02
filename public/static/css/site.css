@@ -413,6 +413,94 @@ h3 {
 .home-duel .section-head { margin-bottom: 10px; }
 .home-duel .section-head p { margin-top: 4px; }
 
+.home-day-nav {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.home-day-steps {
+  display: flex;
+  gap: 8px;
+}
+
+.home-day-step,
+.home-day-pills button {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.home-day-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-day-pills button {
+  flex: 1 1 92px;
+  min-width: 92px;
+  min-height: 44px;
+  text-align: left;
+}
+
+.home-day-pills button span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-day-pills button[aria-pressed="true"] {
+  background: #f6f6f4;
+  color: #1a120c;
+  border-color: #f6f6f4;
+}
+
+.home-day-pills button[aria-pressed="true"] span {
+  color: #3d342c;
+}
+
+.home-day-pills button.is-today:not([aria-pressed="true"]) {
+  border-color: var(--gold);
+}
+
+.home-day-step {
+  min-height: 44px;
+}
+
+.duel-keep {
+  margin-top: 16px;
+  padding: 14px 14px 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.duel-keep h3 {
+  margin: 0 0 8px;
+}
+
+.duel-keep p,
+.duel-keep li {
+  color: var(--muted);
+}
+
+.duel-keep ul {
+  margin: 8px 0 10px;
+  padding-left: 1.2rem;
+}
+
+.duel-keep li + li { margin-top: 8px; }
+
 .duel-panel .combat-table tbody tr:nth-child(even) {
   background: #e4ebf1;
 }
@@ -1578,6 +1666,11 @@ code {
 }
 
 @media (max-width: 760px) {
+  .home-day-pills button {
+    flex: 1 1 calc(33.333% - 8px);
+    min-width: calc(33.333% - 8px);
+  }
+
   .sanctuary-toolbar {
     align-items: stretch;
     flex-direction: column;
