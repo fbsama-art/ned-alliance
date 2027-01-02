@@ -1718,6 +1718,13 @@ mod members_page_tests {
         assert!(beginner.contains("/static/duel/oaths-eye.jpg"));
         assert!(beginner.contains("Complete the Falcon Quest once"));
         assert!(beginner.contains("The screenshot shows the Falcon Tower board"));
+        let falcon_card = beginner
+            .split("Complete the Falcon Quest once")
+            .next()
+            .expect("falcon card prefix");
+        let falcon_shot = falcon_card.rfind("/static/duel/falcon-tower.jpg").expect("falcon screenshot");
+        let falcon_copy = falcon_card.rfind("duel-explain-copy").expect("falcon copy");
+        assert!(falcon_shot < falcon_copy);
         assert!(beginner.contains("Harvest 100 Grain"));
         assert!(beginner.contains("The screenshot shows the Gather panel"));
         assert!(beginner.contains("Deploy a UR Caravan"));
