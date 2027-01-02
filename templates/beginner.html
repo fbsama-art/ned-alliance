@@ -117,21 +117,24 @@
       <h3 class="duel-subhead">Points per soldier</h3>
       <p class="duel-combat-hint">Match: defeated soldier from the specific match. Other: any other defeated soldier. Check which match counts before you fight.</p>
       <ol class="duel-explain-list">
-        {% for row in combat.iter().rev() %}
         <li class="duel-explain-item">
           <div class="duel-explain-copy">
             <div class="duel-explain-head">
-              <h3 class="duel-task-name">Level {{ row.level }} soldier</h3>
+              <h3 class="duel-task-name">Level 10 to Level 1 soldier</h3>
             </div>
-            <p class="duel-explain-text">For a level {{ row.level }} soldier, Match gives {{ row.matched }} points, Other gives {{ row.other }}, and Lost gives {{ row.lost }}.</p>
-            <p class="duel-explain-figures">
-              <span>Match <strong class="duel-score"><span>{{ row.matched }}</span></strong></span>
-              <span>Other <strong class="duel-score"><span>{{ row.other }}</span></strong></span>
-              <span>Lost <strong class="duel-score"><span>{{ row.lost }}</span></strong></span>
-            </p>
+            <p class="duel-explain-text">Points depend on the soldier level. Match gives the most points, then Other, then Lost. A level 10 soldier gives 132 Match points.</p>
+            <ol class="duel-soldier-compact">
+              {% for row in combat.iter().rev() %}
+              <li>
+                <span class="duel-soldier-level">Level {{ row.level }}</span>
+                <span>Match <strong class="duel-score"><span>{{ row.matched }}</span></strong></span>
+                <span>Other <strong class="duel-score"><span>{{ row.other }}</span></strong></span>
+                <span>Lost <strong class="duel-score"><span>{{ row.lost }}</span></strong></span>
+              </li>
+              {% endfor %}
+            </ol>
           </div>
         </li>
-        {% endfor %}
       </ol>
       <ol class="duel-explain-list">
             {% for row in day.beginner_follow_tasks() %}

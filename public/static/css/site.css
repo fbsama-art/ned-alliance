@@ -1264,6 +1264,36 @@ h3 {
   font-weight: 700;
 }
 
+.beginner-home .duel-soldier-compact {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beginner-home .duel-soldier-compact li {
+  display: grid;
+  grid-template-columns: 4.6rem repeat(3, minmax(0, 1fr));
+  gap: 6px 10px;
+  align-items: baseline;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.beginner-home .duel-soldier-level {
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+.beginner-home .duel-soldier-compact .duel-score {
+  margin-left: 4px;
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 700;
+}
+
 .beginner-home .duel-task-shot {
   width: min(100%, 320px);
   max-width: min(100%, 320px);
@@ -1827,7 +1857,9 @@ code {
   .beginner-home .home-duel .day-block h3.duel-task-name,
   .beginner-home .duel-explain-item h3.duel-task-name,
   .beginner-home .duel-explain-head .duel-score,
-  .beginner-home .duel-explain-figures .duel-score {
+  .beginner-home .duel-explain-figures .duel-score,
+  .beginner-home .duel-soldier-compact .duel-score,
+  .beginner-home .duel-soldier-level {
     font-size: 0.92rem;
   }
   .combat-table th,
@@ -1835,6 +1867,11 @@ code {
 }
 
 @media (max-width: 560px) {
+  .beginner-home .duel-soldier-compact li {
+    grid-template-columns: 4.2rem repeat(3, minmax(0, 1fr));
+    gap: 4px 6px;
+    font-size: 0.8rem;
+  }
   .beginner-home .duel-explain-item.has-shot {
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
