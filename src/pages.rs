@@ -465,6 +465,13 @@ fn collapse_day1_display_tasks(day: u8, rows: Vec<&'static TaskRow>) -> Vec<&'st
         }
         out.push(row);
     }
+    if let Some(index) = out
+        .iter()
+        .position(|row| row.task == RAVEN_ESSENCE_FRUIT_COMBINED)
+    {
+        let raven = out.remove(index);
+        out.insert(0, raven);
+    }
     out
 }
 
@@ -619,7 +626,7 @@ impl TaskRow {
     pub fn beginner_explain(&self, day: &u8) -> &'static str {
         match (self.task, *day) {
             ("Complete the Falcon Quest once", 1) => {
-                "Do the Falcon Quest first today. The screenshot shows the Falcon Tower board, with quest pins and Claim All."
+                "Do the Falcon Quest today. The screenshot shows the Falcon Tower board, with quest pins and Claim All."
             }
             ("Complete the Falcon Quest once", _) => {
                 "Do the Falcon Quest on this day. The screenshot shows the Falcon Tower board, with quest pins and Claim All."
@@ -1933,6 +1940,14 @@ mod members_page_tests {
         assert!(falcon_copy < falcon_name);
         assert!(falcon_shot > 0);
         assert!(beginner.contains(RAVEN_ESSENCE_FRUIT_COMBINED));
+        let day1_order = beginner
+            .split("data-home-day=\"1\"")
+            .nth(1)
+            .and_then(|rest| rest.split("data-home-day=\"2\"").next())
+            .expect("beginner day 1 order");
+        let raven_first = day1_order.find(RAVEN_ESSENCE_FRUIT_COMBINED).expect("raven first");
+        let falcon_after = day1_order.find("Complete the Falcon Quest once").expect("falcon after raven");
+        assert!(raven_first < falcon_after);
         assert!(!beginner.contains(">Consume 1 Raven Essence</h3>"));
         assert!(!beginner.contains(">Consume 1 Raven Fruit</h3>"));
         let raven_name = beginner
@@ -2064,13 +2079,14 @@ mod members_page_tests {
 
 #[cfg(test)]
 mod duel_day_tests {
-    use super::{duel_number_at, TaskPriority, DUEL_DAYS};
+    use super::{duel_number_at, TaskPriority, RAVEN_ESSENCE_FRUIT_COMBINED, DUEL_DAYS};
     use chrono::{TimeZone, Utc};
 
     #[test]
     fn duel_tasks_sort_high_before_low_by_day() {
         let day1 = DUEL_DAYS.first().expect("day 1");
         let sorted = day1.tasks_by_priority();
+        assert_eq!(sorted.first().map(|row| row.task), Some(RAVEN_ESSENCE_FRUIT_COMBINED));
         let stamina = sorted
             .iter()
             .position(|row| row.task == "Consume 1 Stamina")
