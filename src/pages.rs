@@ -433,17 +433,33 @@ const COMBINED_HARVEST_ROW: TaskRow = TaskRow {
     points: "10.25",
 };
 
+/// One display row for Day 1 Raven Essence and Raven Fruit.
+pub const RAVEN_ESSENCE_FRUIT_COMBINED: &str = "Consume 1 Raven Essence and 1 Raven Fruit";
+
+const COMBINED_RAVEN_ROW: TaskRow = TaskRow {
+    task: RAVEN_ESSENCE_FRUIT_COMBINED,
+    points: "5,125 · 6.15",
+};
+
 fn collapse_day1_display_tasks(day: u8, rows: Vec<&'static TaskRow>) -> Vec<&'static TaskRow> {
     if day != 1 {
         return rows;
     }
     let mut out = Vec::with_capacity(rows.len());
     let mut harvest_merged = false;
+    let mut raven_merged = false;
     for row in rows {
         if row.is_harvest_resource() {
             if !harvest_merged {
                 out.push(&COMBINED_HARVEST_ROW);
                 harvest_merged = true;
+            }
+            continue;
+        }
+        if row.is_raven_essence_or_fruit() {
+            if !raven_merged {
+                out.push(&COMBINED_RAVEN_ROW);
+                raven_merged = true;
             }
             continue;
         }
@@ -467,7 +483,7 @@ impl TaskRow {
             return TaskPriority::Low;
         }
         match (day, self.task) {
-            (1, "Complete the Falcon Quest once" | "Consume 1 Raven Essence" | "Consume 1 Stamina") => {
+            (1, "Complete the Falcon Quest once" | "Consume 1 Raven Essence" | "Consume 1 Stamina" | RAVEN_ESSENCE_FRUIT_COMBINED) => {
                 TaskPriority::High
             }
             (1, "Consume 1 Raven Fruit"
@@ -538,6 +554,10 @@ impl TaskRow {
         )
     }
 
+    pub fn is_raven_essence_or_fruit(&self) -> bool {
+        matches!(self.task, "Consume 1 Raven Essence" | "Consume 1 Raven Fruit")
+    }
+
 
     pub fn beginner_shots(&self) -> Vec<TaskShot> {
         match self.task {
@@ -547,7 +567,7 @@ impl TaskRow {
                 width: 540,
                 height: 1200,
             }],
-            "Consume 1 Raven Essence" => vec![
+            "Consume 1 Raven Essence" | RAVEN_ESSENCE_FRUIT_COMBINED => vec![
                 TaskShot {
                     src: "/static/duel/oaths-eye-building.jpg?v=raven1",
                     alt: "Base view with a red arrow pointing at the Oath's Eye building and the caption Raven Building (Oath's Eye) - Tap here to open the Raven.",
@@ -606,6 +626,9 @@ impl TaskRow {
             }
             ("Consume 1 Raven Essence", _) => {
                 "Open the Oath's Eye building, then use the marked Upgrade button. Use the Raven Essence you saved during the week. Use it on Day 1."
+            }
+            (RAVEN_ESSENCE_FRUIT_COMBINED, _) => {
+                "Open the Oath's Eye building, then use the marked Upgrade button. Use the Raven Essence and Raven Fruit you saved during the week. Use them on Day 1."
             }
             ("Open 1 Epigraph Chest (1 UR Epigraph Fragment received)", _) => {
                 "Open one Epigraph Chest. This task gives 1 UR Epigraph Fragment."
@@ -1723,7 +1746,7 @@ fn copy_dir(from: &Path, to: &Path) -> Result<(), Box<dyn std::error::Error>> {
 
 #[cfg(test)]
 mod members_page_tests {
-    use super::HARVEST_RESOURCES_COMBINED;
+    use super::{HARVEST_RESOURCES_COMBINED, RAVEN_ESSENCE_FRUIT_COMBINED};
     use askama::Template;
 
     fn sample_roster() -> crate::tracker::Roster {
@@ -1909,9 +1932,12 @@ mod members_page_tests {
             .expect("falcon screenshot");
         assert!(falcon_copy < falcon_name);
         assert!(falcon_shot > 0);
+        assert!(beginner.contains(RAVEN_ESSENCE_FRUIT_COMBINED));
+        assert!(!beginner.contains(">Consume 1 Raven Essence</h3>"));
+        assert!(!beginner.contains(">Consume 1 Raven Fruit</h3>"));
         let raven_name = beginner
-            .find("Consume 1 Raven Essence")
-            .expect("raven essence task name");
+            .find(RAVEN_ESSENCE_FRUIT_COMBINED)
+            .expect("raven essence and fruit task name");
         let raven_copy = beginner[..raven_name]
             .rfind("duel-explain-copy")
             .expect("raven copy");
@@ -1926,9 +1952,12 @@ mod members_page_tests {
         assert!(building_shot < upgrade_shot);
         assert!(beginner.contains("has-shot has-multi-shot"));
         assert!(beginner.contains("Open the Oath&#39;s Eye building, then use the marked Upgrade button."));
-        assert!(beginner.contains("Use the Raven Essence you saved during the week. Use it on Day 1."));
-        assert!(beginner.contains(">5,125<"));
+        assert!(beginner.contains("Use the Raven Essence and Raven Fruit you saved during the week. Use them on Day 1."));
+        assert!(beginner.contains(">5,125 · 6.15<"));
         assert!(beginner.contains("Consume 1 Stamina"));
+        assert!(!advanced.contains(">Consume 1 Raven Essence</span>"));
+        assert!(!advanced.contains(">Consume 1 Raven Fruit</span>"));
+        assert!(advanced.contains(RAVEN_ESSENCE_FRUIT_COMBINED));
         let day1 = beginner
             .split("data-home-day=\"1\"")
             .nth(1)
