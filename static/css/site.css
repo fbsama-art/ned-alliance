@@ -1384,6 +1384,12 @@ h3 {
   margin: 10px 2px 6px;
 }
 
+.duel-panel h3.duel-subhead-priority {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .table-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
