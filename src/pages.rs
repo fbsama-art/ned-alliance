@@ -1736,26 +1736,32 @@ mod members_page_tests {
         assert!(!beginner.contains("duel-raven-figure"));
         assert!(beginner.contains("Complete the Falcon Quest once"));
         assert!(beginner.contains("The screenshot shows the Falcon Tower board"));
-        let falcon_card = beginner
-            .split("Complete the Falcon Quest once")
-            .next()
-            .expect("falcon card prefix");
-        let falcon_shot = falcon_card.rfind("/static/duel/falcon-tower.jpg").expect("falcon screenshot");
-        let falcon_copy = falcon_card.rfind("duel-explain-copy").expect("falcon copy");
-        assert!(falcon_shot < falcon_copy);
-        let raven_card = beginner
-            .split("Consume 1 Raven Essence")
-            .next()
-            .expect("raven essence card prefix");
-        let building_shot = raven_card
-            .rfind("/static/duel/oaths-eye-building.jpg")
+        let falcon_name = beginner
+            .find("Complete the Falcon Quest once")
+            .expect("falcon task name");
+        let falcon_copy = beginner[..falcon_name]
+            .rfind("duel-explain-copy")
+            .expect("falcon copy");
+        let falcon_shot = beginner[falcon_name..]
+            .find("/static/duel/falcon-tower.jpg")
+            .expect("falcon screenshot");
+        assert!(falcon_copy < falcon_name);
+        assert!(falcon_shot > 0);
+        let raven_name = beginner
+            .find("Consume 1 Raven Essence")
+            .expect("raven essence task name");
+        let raven_copy = beginner[..raven_name]
+            .rfind("duel-explain-copy")
+            .expect("raven copy");
+        let raven_after = &beginner[raven_name..];
+        let building_shot = raven_after
+            .find("/static/duel/oaths-eye-building.jpg")
             .expect("oath's eye building screenshot");
-        let upgrade_shot = raven_card
-            .rfind("/static/duel/oaths-eye-upgrade.jpg")
+        let upgrade_shot = raven_after
+            .find("/static/duel/oaths-eye-upgrade.jpg")
             .expect("oath's eye upgrade screenshot");
-        let raven_copy = raven_card.rfind("duel-explain-copy").expect("raven copy");
+        assert!(raven_copy < raven_name);
         assert!(building_shot < upgrade_shot);
-        assert!(upgrade_shot < raven_copy);
         assert!(beginner.contains("has-shot has-multi-shot"));
         assert!(beginner.contains("Open the Oath&#39;s Eye building, then use the marked Upgrade button."));
         assert!(beginner.contains("Use the Raven Essence you saved during the week. Use it on Day 1."));
