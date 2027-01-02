@@ -1921,9 +1921,9 @@ mod members_page_tests {
         assert!(beginner.contains("duel-priority-tick is-high"));
         assert!(beginner.contains("duel-priority-tick is-medium"));
         assert!(beginner.contains("duel-priority-tick is-low"));
-        assert!(beginner.contains("aria-label=\"High priority\""));
-        assert!(beginner.contains("aria-label=\"Medium priority\""));
-        assert!(beginner.contains("aria-label=\"Low priority\""));
+        assert!(beginner.contains("duel-priority-tick is-high\">High</span>"));
+        assert!(beginner.contains("duel-priority-tick is-medium\">Medium</span>"));
+        assert!(beginner.contains("duel-priority-tick is-low\">Low</span>"));
         let day1 = beginner
             .split("data-home-day=\"1\"")
             .nth(1)
