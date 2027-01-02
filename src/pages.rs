@@ -2002,6 +2002,8 @@ mod members_page_tests {
         assert!(beginner.contains(">48<"));
         assert!(beginner.contains(">69<"));
         assert!(beginner.contains("duel-soldier-table"));
+        assert!(beginner.contains("duel-subhead-priority\"><span class=\"duel-priority-tick is-high\">High priority</span> Points per soldier"));
+        assert!(advanced.contains("duel-subhead-priority\"><span class=\"duel-priority-tick is-high\">High priority</span> Points per soldier"));
         assert!(!beginner.contains(">Level 10 soldier</h3>"));
         assert!(!beginner.contains(">Level 1 soldier</h3>"));
         assert!(beginner.contains(">132<"));
