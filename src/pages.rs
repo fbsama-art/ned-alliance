@@ -1748,6 +1748,7 @@ mod members_page_tests {
         assert!(advanced.contains("210,000"));
         assert!(advanced.contains("184,500+"));
         assert!(advanced.contains("Lv 5+"));
+        assert!(advanced.contains("guide’s base values"));
         assert!(!advanced.contains("1,620,000"));
         assert!(!advanced.contains("25,000"));
     }
