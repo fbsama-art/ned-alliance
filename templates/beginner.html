@@ -62,7 +62,7 @@
         <p class="duel-theme">{{ day.theme }}</p>
         <ol class="duel-explain-list">
             {% for row in day.beginner_lead_tasks() %}
-            <li class="duel-explain-item{% if !row.beginner_shots().is_empty() %} has-shot{% endif %}">
+            <li class="duel-explain-item{% if !row.beginner_shots().is_empty() %} has-shot{% endif %}{% if row.beginner_shots().len() > 1 %} has-multi-shot{% endif %}">
               {% include "duel_task_shots.html" %}
               <div class="duel-explain-copy">
                 <div class="duel-explain-head">
@@ -93,7 +93,7 @@
       </ol>
       <ol class="duel-explain-list">
             {% for row in day.beginner_follow_tasks() %}
-            <li class="duel-explain-item{% if !row.beginner_shots().is_empty() %} has-shot{% endif %}">
+            <li class="duel-explain-item{% if !row.beginner_shots().is_empty() %} has-shot{% endif %}{% if row.beginner_shots().len() > 1 %} has-multi-shot{% endif %}">
               {% include "duel_task_shots.html" %}
               <div class="duel-explain-copy">
                 <div class="duel-explain-head">
@@ -129,7 +129,7 @@
       </ol>
       <ol class="duel-explain-list">
             {% for row in day.beginner_follow_tasks() %}
-            <li class="duel-explain-item{% if !row.beginner_shots().is_empty() %} has-shot{% endif %}">
+            <li class="duel-explain-item{% if !row.beginner_shots().is_empty() %} has-shot{% endif %}{% if row.beginner_shots().len() > 1 %} has-multi-shot{% endif %}">
               {% include "duel_task_shots.html" %}
               <div class="duel-explain-copy">
                 <div class="duel-explain-head">

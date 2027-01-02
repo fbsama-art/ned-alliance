@@ -1756,6 +1756,7 @@ mod members_page_tests {
         let raven_copy = raven_card.rfind("duel-explain-copy").expect("raven copy");
         assert!(building_shot < upgrade_shot);
         assert!(upgrade_shot < raven_copy);
+        assert!(beginner.contains("has-shot has-multi-shot"));
         assert!(beginner.contains("Open the Oath&#39;s Eye building, then use the marked Upgrade button."));
         assert!(beginner.contains("Use the Raven Essence you saved during the week. Use it on Day 1."));
         assert!(beginner.contains(">5,125<"));

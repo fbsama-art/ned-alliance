@@ -1147,6 +1147,23 @@ h3 {
   margin-top: 0;
 }
 
+.beginner-home .duel-explain-item.has-multi-shot {
+  grid-template-columns: minmax(0, 650px) minmax(16rem, 28rem);
+}
+
+.beginner-home .duel-explain-item.has-multi-shot .duel-task-shots {
+  width: min(100%, 650px);
+  max-width: 100%;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.beginner-home .duel-explain-item.has-multi-shot .duel-task-shot {
+  width: calc((100% - 10px) / 2);
+  max-width: none;
+  flex: 1 1 0;
+}
+
 .beginner-home .duel-explain-head {
   display: flex;
   align-items: flex-start;
@@ -1208,6 +1225,10 @@ h3 {
 
 .beginner-home .duel-task-shots {
   width: min(100%, 320px);
+}
+
+.beginner-home .duel-explain-item.has-multi-shot .duel-task-shots {
+  width: min(100%, 650px);
 }
 
 .duel-task-table td.duel-score {
@@ -1729,12 +1750,23 @@ code {
   .beginner-home .duel-task-shots {
     width: min(100%, 300px);
   }
+  .beginner-home .duel-explain-item.has-multi-shot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .beginner-home .duel-explain-item.has-multi-shot .duel-task-shots,
+  .beginner-home .duel-explain-item.has-shot.has-multi-shot .duel-task-shots {
+    width: min(100%, 650px);
+  }
   .beginner-home .duel-explain-item.has-shot .duel-task-shot,
   .beginner-home .duel-task-shot {
     width: min(100%, 300px);
     max-width: min(100%, 300px);
     height: auto;
     max-height: none;
+  }
+  .beginner-home .duel-explain-item.has-multi-shot .duel-task-shot {
+    width: calc((100% - 10px) / 2);
+    max-width: none;
   }
   .duel-level-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
   .duel-level-grid li { padding: 5px 4px; }
@@ -1752,6 +1784,13 @@ code {
     width: fit-content;
     max-width: 100%;
     gap: 10px;
+  }
+  .beginner-home .duel-explain-item.has-multi-shot {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+  .beginner-home .duel-explain-item.has-multi-shot .duel-task-shots {
+    width: 100%;
   }
 }
 
