@@ -65,80 +65,93 @@
         <figcaption>Oath's Eye raven screen</figcaption>
       </figure>
       {% endif %}
-      {% if day.number == 3 %}
-      <h3 class="duel-subhead">Open 1 Raven Gear Chest</h3>
-      <ul class="duel-level-grid duel-chest-grid">
-        {% for row in chests %}
-        <li>
-          <span>Lv {{ row.level }}</span>
-          <strong>{{ row.points }}</strong>
-        </li>
-        {% endfor %}
-      </ul>
-      {% endif %}
-        <table class="duel-task-table">
-          <caption>Tasks and points for Day {{ day.number }}</caption>
-          <thead>
-            <tr>
-              <th scope="col">Task</th>
-              <th scope="col" class="num">Points</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for row in day.tasks %}
-            {% if !row.is_raven_chest() %}
-            <tr>
-              <td class="duel-task-cell">
-                <span class="duel-task-name">{{ row.task }}</span>
-                {% if let Some(shot) = row.beginner_shot() %}
-                <img class="duel-task-shot" src="{{ shot.src }}" alt="{{ shot.alt }}" width="{{ shot.width }}" height="{{ shot.height }}" decoding="async">
-                {% endif %}
-              </td>
-              <td class="num duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></td>
-            </tr>
-            {% endif %}
+        <ol class="duel-explain-list">
+            {% for row in day.beginner_lead_tasks() %}
+            <li class="duel-explain-item{% if row.beginner_shot().is_some() %} has-shot{% endif %}">
+              <div class="duel-explain-copy">
+                <div class="duel-explain-head">
+                  <h3 class="duel-task-name">{{ row.task }}</h3>
+                  <p class="duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></p>
+                </div>
+                <p class="duel-explain-text">{{ row.beginner_explain(day.number) }}</p>
+              </div>
+              {% if let Some(shot) = row.beginner_shot() %}
+              <img class="duel-task-shot" src="{{ shot.src }}" alt="{{ shot.alt }}" width="{{ shot.width }}" height="{{ shot.height }}" decoding="async">
+              {% endif %}
+            </li>
             {% endfor %}
-          </tbody>
-        </table>
+        </ol>
 
       {% if day.number == 5 %}
       <h3 class="duel-subhead">Train 1 soldier</h3>
-      <ul class="duel-level-grid">
-        {% for row in train %}
-        <li>
-          <span>Lv {{ row.level }}</span>
-          <strong>{{ row.points }}</strong>
+      <p class="duel-explain-lead">Train 1 soldier. Train the highest level you can. Points depend on the soldier level.</p>
+      <ol class="duel-explain-list">
+        {% for row in train.iter().rev() %}
+        <li class="duel-explain-item">
+          <div class="duel-explain-copy">
+            <div class="duel-explain-head">
+              <h3 class="duel-task-name">Train 1 soldier · Lv {{ row.level }}</h3>
+              <p class="duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></p>
+            </div>
+            <p class="duel-explain-text">Train one soldier at level {{ row.level }}. Train the highest level you can.</p>
+          </div>
         </li>
         {% endfor %}
-      </ul>
+      </ol>
+      <ol class="duel-explain-list">
+            {% for row in day.beginner_follow_tasks() %}
+            <li class="duel-explain-item{% if row.beginner_shot().is_some() %} has-shot{% endif %}">
+              <div class="duel-explain-copy">
+                <div class="duel-explain-head">
+                  <h3 class="duel-task-name">{{ row.task }}</h3>
+                  <p class="duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></p>
+                </div>
+                <p class="duel-explain-text">{{ row.beginner_explain(day.number) }}</p>
+              </div>
+              {% if let Some(shot) = row.beginner_shot() %}
+              <img class="duel-task-shot" src="{{ shot.src }}" alt="{{ shot.alt }}" width="{{ shot.width }}" height="{{ shot.height }}" decoding="async">
+              {% endif %}
+            </li>
+            {% endfor %}
+      </ol>
       {% endif %}
 
       {% if day.number == 6 %}
       <h3 class="duel-subhead">Points per soldier</h3>
-      <div class="table-wrap">
-        <table class="combat-table duel-combat-compact">
-          <caption>Combat points by soldier level</caption>
-          <thead>
-            <tr>
-              <th scope="col">Lv</th>
-              <th scope="col" class="num">Match</th>
-              <th scope="col" class="num">Other</th>
-              <th scope="col" class="num">Lost</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for row in combat %}
-            <tr>
-              <td>{{ row.level }}</td>
-              <td class="num">{{ row.matched }}</td>
-              <td class="num">{{ row.other }}</td>
-              <td class="num">{{ row.lost }}</td>
-            </tr>
+      <p class="duel-combat-hint">Match: defeated soldier from the specific match. Other: any other defeated soldier. Check which match counts before you fight.</p>
+      <ol class="duel-explain-list">
+        {% for row in combat.iter().rev() %}
+        <li class="duel-explain-item">
+          <div class="duel-explain-copy">
+            <div class="duel-explain-head">
+              <h3 class="duel-task-name">Level {{ row.level }} soldier</h3>
+            </div>
+            <p class="duel-explain-text">For a level {{ row.level }} soldier, Match gives {{ row.matched }} points, Other gives {{ row.other }}, and Lost gives {{ row.lost }}.</p>
+            <p class="duel-explain-figures">
+              <span>Match <strong class="duel-score"><span>{{ row.matched }}</span></strong></span>
+              <span>Other <strong class="duel-score"><span>{{ row.other }}</span></strong></span>
+              <span>Lost <strong class="duel-score"><span>{{ row.lost }}</span></strong></span>
+            </p>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+      <ol class="duel-explain-list">
+            {% for row in day.beginner_follow_tasks() %}
+            <li class="duel-explain-item{% if row.beginner_shot().is_some() %} has-shot{% endif %}">
+              <div class="duel-explain-copy">
+                <div class="duel-explain-head">
+                  <h3 class="duel-task-name">{{ row.task }}</h3>
+                  <p class="duel-score"><span>{{ row.points }}</span><span class="duel-coin" aria-hidden="true"></span></p>
+                </div>
+                <p class="duel-explain-text">{{ row.beginner_explain(day.number) }}</p>
+              </div>
+              {% if let Some(shot) = row.beginner_shot() %}
+              <img class="duel-task-shot" src="{{ shot.src }}" alt="{{ shot.alt }}" width="{{ shot.width }}" height="{{ shot.height }}" decoding="async">
+              {% endif %}
+            </li>
             {% endfor %}
-          </tbody>
-        </table>
-      </div>
-      <p class="duel-combat-hint">Match: defeated soldier from the specific match. Other: any other defeated soldier.</p>
+      </ol>
       {% endif %}
       </div>
     </article>
@@ -157,7 +170,7 @@
         <p>The uploaded duel notes treat Sunday as rest: prepare for next week. There is no duel task table for Sunday. Confirm the in-game timer, because the weekday mapping still needs checking.</p>
       </div>
     </article>
-    <p class="caveat">The AvA notes say points can vary with each player’s research, so treat the figures as a guide and confirm in game.</p>
+    <p class="caveat">These figures are the guide’s base values. Actual points can be higher with Alliance Duel research.</p>
   </section>
 
   <section class="beginner-era" id="beginner-era" aria-labelledby="beginner-era-heading">

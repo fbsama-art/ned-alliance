@@ -326,7 +326,7 @@ struct HomeTemplate {
     days: &'static [DuelDay],
     train: &'static [TrainRow],
     combat: &'static [CombatRow],
-    chests: &'static [TrainRow],
+    chests: &'static [ChestRow],
     sanctuary: Vec<SanctuaryChoice>,
     ranks: crate::rankings::RankBoard,
     gifts: crate::tracker::GiftList,
@@ -340,7 +340,7 @@ struct AvaTemplate {
     days: Vec<DuelDayView>,
     train: &'static [TrainRow],
     combat: &'static [CombatRow],
-    chests: &'static [TrainRow],
+    chests: &'static [ChestRow],
 }
 
 #[derive(Template)]
@@ -423,43 +423,255 @@ impl TaskRow {
     pub fn beginner_shot(&self) -> Option<TaskShot> {
         match self.task {
             "Complete the Falcon Quest once" => Some(TaskShot {
-                src: "/static/duel/falcon-tower.jpg",
-                alt: "Falcon Tower quest board with quest pins on the map and a Claim All button.",
+                src: "/static/duel/falcon-tower.jpg?v=mark1",
+                alt: "Falcon Tower quest board with a magenta mark around Claim All and the caption Press Claim All.",
                 width: 540,
                 height: 1200,
             }),
             "Harvest 100 Grain" | "Harvest 100 Wood" | "Harvest 60 Herbs" => Some(TaskShot {
-                src: "/static/duel/gather.jpg",
-                alt: "World map Gather panel showing Farm, Lumberyard, and Herb Garden.",
+                src: "/static/duel/gather.jpg?v=mark1",
+                alt: "World map Gather panel with a magenta mark around Search and the caption Press Search. Choose the matching resource.",
                 width: 540,
                 height: 1200,
             }),
             "Deploy a UR Caravan" => Some(TaskShot {
-                src: "/static/duel/ur-caravan.jpg",
-                alt: "UR trade caravan screen with a horse-drawn wagon, Depart button, and escort lineup.",
+                src: "/static/duel/ur-caravan.jpg?v=mark1",
+                alt: "UR trade caravan screen with a magenta mark around Depart and the caption Press Depart.",
                 width: 540,
                 height: 1200,
             }),
             "Recruit a survivor once" => Some(TaskShot {
-                src: "/static/duel/survivor-recruit.jpg",
-                alt: "Tavern Survivor Recruitment screen with Recruit and Recruit 10x buttons.",
+                src: "/static/duel/survivor-recruit.jpg?v=mark1",
+                alt: "Tavern Survivor Recruitment screen with a magenta mark around Recruit and the caption Press Recruit.",
                 width: 540,
                 height: 1200,
             }),
             "Recruit heroes once" => Some(TaskShot {
-                src: "/static/duel/hero-recruit.jpg",
-                alt: "Tavern Hero Recruitment screen with Recruit and Recruit 10x buttons.",
+                src: "/static/duel/hero-recruit.jpg?v=mark1",
+                alt: "Tavern Hero Recruitment screen with a magenta mark around Recruit and the caption Press Recruit.",
                 width: 460,
                 height: 1024,
             }),
             "Use 1 min of training speedup" => Some(TaskShot {
-                src: "/static/duel/training-grounds.jpg",
-                alt: "Training Grounds screen with troop training in progress and a Speedup button.",
+                src: "/static/duel/training-grounds.jpg?v=mark1",
+                alt: "Training Grounds screen with a magenta mark around Speedup and the caption Press Speedup.",
                 width: 540,
                 height: 1200,
             }),
             _ => None,
         }
+    }
+
+    pub fn beginner_explain(&self, day: &u8) -> &'static str {
+        match (self.task, *day) {
+            ("Complete the Falcon Quest once", 1) => {
+                "Do the Falcon Quest first today. The screenshot shows the Falcon Tower board, with quest pins and Claim All."
+            }
+            ("Complete the Falcon Quest once", _) => {
+                "Do the Falcon Quest on this day. The screenshot shows the Falcon Tower board, with quest pins and Claim All."
+            }
+            ("Consume 1 Raven Essence", _) => {
+                "Use the Raven Essence you saved during the week. Use it on Day 1."
+            }
+            ("Open 1 Epigraph Chest (1 UR Epigraph Fragment received)", _) => {
+                "Open one Epigraph Chest. This task gives 1 UR Epigraph Fragment."
+            }
+            ("Consume 1 Stamina", _) => {
+                "Spend stamina on Day 1. Use as much as you have."
+            }
+            ("Buy a pack containing diamonds (per diamond)", _) => {
+                "A diamond pack gives 30 points per diamond. It is not worth focusing on."
+            }
+            ("Harvest 100 Grain", _) => {
+                "Send a squad to gather when it has nothing else to do, until you have harvested 100 Grain. The screenshot shows the Gather panel with Farm selected."
+            }
+            ("Harvest 100 Wood", _) => {
+                "Send a squad to gather when it has nothing else to do, until you have harvested 100 Wood. The screenshot shows the Gather panel, including Lumberyard."
+            }
+            ("Harvest 60 Herbs", _) => {
+                "Send a squad to gather when it has nothing else to do, until you have harvested 60 Herbs. The screenshot shows the Gather panel, including Herb Garden."
+            }
+            ("Consume 1 Raven Fruit", _) => {
+                "Use the Raven Fruit you saved during the week. Use it on Day 1."
+            }
+            ("Use 660 Antitoxin", 1) => {
+                "Use 660 Antitoxin only if you need it for today’s Raven chests. Keep the rest for Day 4."
+            }
+            ("Use 660 Antitoxin", _) => {
+                "Use the Antitoxin you saved during the week. Use it on Day 4."
+            }
+            ("Deploy a UR Caravan", 6) => {
+                "Send a UR Caravan first today, and send as many as you can. The screenshot shows the UR caravan screen with Depart and the escort lineup."
+            }
+            ("Deploy a UR Caravan", _) => {
+                "Send a UR Caravan on this day, and send as many as you can. The screenshot shows the UR caravan screen with Depart and the escort lineup."
+            }
+            ("Run 1 UR Covert Operation", _) => {
+                "Run UR Covert Operations on this day, after the UR Caravan. Run as many as you can."
+            }
+            ("Recruit a survivor once", _) => {
+                "Recruit survivors with what you have. The screenshot shows Survivor Recruitment, with Recruit and Recruit 10x."
+            }
+            ("Use 1 min of construction speedup", _) => {
+                "Use construction speedups on this day, and only if the speedup fits the building you are working on."
+            }
+            ("Increase building power by 1", _) => {
+                "Upgrade a building so building power goes up. Each extra point of building power counts for this task."
+            }
+            ("Open 1 Raven Gear Chest Lv. 5 and above", _) => {
+                "Open a Raven Gear Chest at level 5 or above if you saved one for today. These chests are rare."
+            }
+            ("Open 1 Raven Gear Chest Lv. 4", _) => {
+                "Open a level 4 Raven Gear Chest if you saved one for today. These are rarer than levels 1 to 3."
+            }
+            ("Open 1 Raven Gear Chest Lv. 3", _) => {
+                "Open the level 3 Raven Gear Chests you saved for today. Levels 1 to 3 are the realistic chests to open."
+            }
+            ("Open 1 Raven Gear Chest Lv. 2", _) => {
+                "Open the level 2 Raven Gear Chests you saved for today."
+            }
+            ("Open 1 Raven Gear Chest Lv. 1", _) => {
+                "Open the level 1 Raven Gear Chests you saved for today."
+            }
+            ("Use 1 Study Scroll", _) => {
+                "Use the Study Scrolls you have on Day 3."
+            }
+            ("Use 1 min of research speedup", _) => {
+                "Use the research speedups you have on this day."
+            }
+            ("Increase tech power by 1", _) => {
+                "Finish research so tech power goes up. Each extra point of tech power counts for this task."
+            }
+            ("Use 1 UR Hero Fragment", _) => {
+                "Use the UR Hero Fragments you saved during the week. Use them on Day 4."
+            }
+            ("Use 1 SSR Hero Fragment", _) => {
+                "Use the SSR Hero Fragments you saved during the week. Use them on Day 4."
+            }
+            ("Recruit heroes once", _) => {
+                "Recruit heroes as many times as your resources allow. The screenshot shows Hero Recruitment, with Recruit and Recruit 10x."
+            }
+            ("Consume 1 SR Hero Fragment", _) => {
+                "Use the SR Hero Fragments you saved during the week. Use them on Day 4."
+            }
+            ("Use 1 Skill Badge", _) => {
+                "Use the Skill Badges you have. Use them on Day 4."
+            }
+            ("Use 1 min of training speedup", 5) => {
+                "Use the training speedups you saved for today. The screenshot shows Training Grounds, with training in progress and Speedup."
+            }
+            ("Use 1 min of training speedup", _) => {
+                "Use remaining training speedups on this day. The screenshot shows Training Grounds, with training in progress and Speedup."
+            }
+            ("Use 1 min of healing speedup", _) => {
+                "Use healing speedups after combat."
+            }
+            _ => self.task,
+        }
+    }
+}
+
+impl DuelDay {
+    pub fn beginner_tasks(&self) -> Vec<&'static TaskRow> {
+        let order: &[&str] = match self.number {
+            1 => &[
+                "Complete the Falcon Quest once",
+                "Consume 1 Raven Essence",
+                "Consume 1 Stamina",
+                "Open 1 Epigraph Chest (1 UR Epigraph Fragment received)",
+                "Consume 1 Raven Fruit",
+                "Harvest 100 Grain",
+                "Harvest 100 Wood",
+                "Harvest 60 Herbs",
+                "Use 660 Antitoxin",
+                "Buy a pack containing diamonds (per diamond)",
+            ],
+            2 => &[
+                "Deploy a UR Caravan",
+                "Run 1 UR Covert Operation",
+                "Use 1 min of construction speedup",
+                "Increase building power by 1",
+                "Recruit a survivor once",
+                "Buy a pack containing diamonds (per diamond)",
+            ],
+            3 => &[
+                "Open 1 Raven Gear Chest Lv. 3",
+                "Open 1 Raven Gear Chest Lv. 2",
+                "Open 1 Raven Gear Chest Lv. 1",
+                "Complete the Falcon Quest once",
+                "Use 1 min of research speedup",
+                "Use 1 Study Scroll",
+                "Increase tech power by 1",
+                "Open 1 Raven Gear Chest Lv. 4",
+                "Open 1 Raven Gear Chest Lv. 5 and above",
+                "Buy a pack containing diamonds (per diamond)",
+            ],
+            4 => &[
+                "Use 1 UR Hero Fragment",
+                "Use 1 SSR Hero Fragment",
+                "Consume 1 SR Hero Fragment",
+                "Use 660 Antitoxin",
+                "Recruit heroes once",
+                "Use 1 Skill Badge",
+                "Buy a pack containing diamonds (per diamond)",
+            ],
+            5 => &[
+                "Complete the Falcon Quest once",
+                "Use 1 min of training speedup",
+                "Use 1 min of construction speedup",
+                "Use 1 min of research speedup",
+                "Increase building power by 1",
+                "Increase tech power by 1",
+                "Buy a pack containing diamonds (per diamond)",
+            ],
+            6 => &[
+                "Deploy a UR Caravan",
+                "Run 1 UR Covert Operation",
+                "Use 1 min of construction speedup",
+                "Use 1 min of research speedup",
+                "Use 1 min of training speedup",
+                "Use 1 min of healing speedup",
+                "Buy a pack containing diamonds (per diamond)",
+            ],
+            _ => &[],
+        };
+        order
+            .iter()
+            .filter_map(|name| self.tasks.iter().find(|row| row.task == *name))
+            .collect()
+    }
+
+    pub fn beginner_lead_tasks(&self) -> Vec<&'static TaskRow> {
+        self.beginner_tasks()
+            .into_iter()
+            .filter(|row| match self.number {
+                5 => {
+                    row.task == "Complete the Falcon Quest once"
+                        || row.task == "Use 1 min of training speedup"
+                }
+                6 => {
+                    row.task == "Deploy a UR Caravan" || row.task == "Run 1 UR Covert Operation"
+                }
+                _ => true,
+            })
+            .collect()
+    }
+
+    pub fn beginner_follow_tasks(&self) -> Vec<&'static TaskRow> {
+        if self.number != 5 && self.number != 6 {
+            return Vec::new();
+        }
+        self.beginner_tasks()
+            .into_iter()
+            .filter(|row| match self.number {
+                5 => {
+                    row.task != "Complete the Falcon Quest once"
+                        && row.task != "Use 1 min of training speedup"
+                }
+                6 => row.task != "Deploy a UR Caravan" && row.task != "Run 1 UR Covert Operation",
+                _ => false,
+            })
+            .collect()
     }
 }
 
@@ -503,6 +715,11 @@ fn duel_day_views() -> Vec<DuelDayView> {
 
 pub struct TrainRow {
     pub level: u8,
+    pub points: &'static str,
+}
+
+pub struct ChestRow {
+    pub label: &'static str,
     pub points: &'static str,
 }
 
@@ -597,18 +814,18 @@ const DUEL_DAYS: &[DuelDay] = &[
         weekday: "Monday",
         theme: "Raven and resources",
         card_title: "Day 1 · Raven and resources",
-        today_blurb: "Main actions: Falcon Quest, Raven Essence, stamina, and gathering. Points can vary with research.",
+        today_blurb: "Main actions: Falcon Quest, Raven Essence, stamina, and gathering. These are base values; research can raise them.",
         tasks: &[
-            TaskRow { task: "Complete the Falcon Quest once", points: "25,000" },
-            TaskRow { task: "Consume 1 Raven Essence", points: "5,000" },
+            TaskRow { task: "Complete the Falcon Quest once", points: "25,500" },
+            TaskRow { task: "Consume 1 Raven Essence", points: "5,125" },
             TaskRow { task: "Open 1 Epigraph Chest (1 UR Epigraph Fragment received)", points: "2,250" },
-            TaskRow { task: "Consume 1 Stamina", points: "300" },
+            TaskRow { task: "Consume 1 Stamina", points: "307.5" },
             TaskRow { task: "Buy a pack containing diamonds (per diamond)", points: "30" },
-            TaskRow { task: "Harvest 100 Grain", points: "10" },
-            TaskRow { task: "Harvest 100 Wood", points: "10" },
-            TaskRow { task: "Harvest 60 Herbs", points: "10" },
-            TaskRow { task: "Consume 1 Raven Fruit", points: "6" },
-            TaskRow { task: "Use 660 Antitoxin", points: "2" },
+            TaskRow { task: "Harvest 100 Grain", points: "10.25" },
+            TaskRow { task: "Harvest 100 Wood", points: "10.25" },
+            TaskRow { task: "Harvest 60 Herbs", points: "10.25" },
+            TaskRow { task: "Consume 1 Raven Fruit", points: "6.15" },
+            TaskRow { task: "Use 660 Antitoxin", points: "2.05" },
         ],
     },
     DuelDay {
@@ -619,12 +836,12 @@ const DUEL_DAYS: &[DuelDay] = &[
         card_title: "Day 2 · Construction and operations",
         today_blurb: "Main actions: UR Caravans, UR Covert Operations, construction speedups, and building power.",
         tasks: &[
-            TaskRow { task: "Deploy a UR Caravan", points: "215,000" },
-            TaskRow { task: "Run 1 UR Covert Operation", points: "161,250" },
-            TaskRow { task: "Recruit a survivor once", points: "3,225" },
-            TaskRow { task: "Use 1 min of construction speedup", points: "125" },
+            TaskRow { task: "Deploy a UR Caravan", points: "210,000" },
+            TaskRow { task: "Run 1 UR Covert Operation", points: "157,500" },
+            TaskRow { task: "Recruit a survivor once", points: "3,075" },
+            TaskRow { task: "Use 1 min of construction speedup", points: "127.5" },
             TaskRow { task: "Buy a pack containing diamonds (per diamond)", points: "30" },
-            TaskRow { task: "Increase building power by 1", points: "23" },
+            TaskRow { task: "Increase building power by 1", points: "22.5" },
         ],
     },
     DuelDay {
@@ -635,18 +852,16 @@ const DUEL_DAYS: &[DuelDay] = &[
         card_title: "Day 3 · Research and equipment",
         today_blurb: "Main actions: Raven gear chests, Falcon Quest, Study Scrolls, and research speedups.",
         tasks: &[
-            TaskRow { task: "Open 1 Raven Gear Chest Lv. 7", points: "1,620,000" },
-            TaskRow { task: "Open 1 Raven Gear Chest Lv. 6", points: "540,000" },
-            TaskRow { task: "Open 1 Raven Gear Chest Lv. 5", points: "180,000" },
-            TaskRow { task: "Open 1 Raven Gear Chest Lv. 4", points: "60,000" },
-            TaskRow { task: "Complete the Falcon Quest once", points: "25,000" },
-            TaskRow { task: "Open 1 Raven Gear Chest Lv. 3", points: "20,000" },
-            TaskRow { task: "Open 1 Raven Gear Chest Lv. 2", points: "6,600" },
-            TaskRow { task: "Open 1 Raven Gear Chest Lv. 1", points: "2,200" },
-            TaskRow { task: "Use 1 Study Scroll", points: "600" },
-            TaskRow { task: "Use 1 min of research speedup", points: "125" },
+            TaskRow { task: "Open 1 Raven Gear Chest Lv. 5 and above", points: "184,500+" },
+            TaskRow { task: "Open 1 Raven Gear Chest Lv. 4", points: "61,500" },
+            TaskRow { task: "Complete the Falcon Quest once", points: "25,500" },
+            TaskRow { task: "Open 1 Raven Gear Chest Lv. 3", points: "20,500" },
+            TaskRow { task: "Open 1 Raven Gear Chest Lv. 2", points: "6,765" },
+            TaskRow { task: "Open 1 Raven Gear Chest Lv. 1", points: "2,255" },
+            TaskRow { task: "Use 1 Study Scroll", points: "615" },
+            TaskRow { task: "Use 1 min of research speedup", points: "127.5" },
             TaskRow { task: "Buy a pack containing diamonds (per diamond)", points: "30" },
-            TaskRow { task: "Increase tech power by 1", points: "23" },
+            TaskRow { task: "Increase tech power by 1", points: "22" },
         ],
     },
     DuelDay {
@@ -659,11 +874,11 @@ const DUEL_DAYS: &[DuelDay] = &[
         tasks: &[
             TaskRow { task: "Use 1 UR Hero Fragment", points: "20,000" },
             TaskRow { task: "Use 1 SSR Hero Fragment", points: "7,000" },
-            TaskRow { task: "Recruit heroes once", points: "3,675" },
+            TaskRow { task: "Recruit heroes once", points: "3,825" },
             TaskRow { task: "Consume 1 SR Hero Fragment", points: "2,000" },
             TaskRow { task: "Buy a pack containing diamonds (per diamond)", points: "30" },
             TaskRow { task: "Use 1 Skill Badge", points: "20" },
-            TaskRow { task: "Use 660 Antitoxin", points: "2" },
+            TaskRow { task: "Use 660 Antitoxin", points: "2.05" },
         ],
     },
     DuelDay {
@@ -674,13 +889,13 @@ const DUEL_DAYS: &[DuelDay] = &[
         card_title: "Day 5 · Training",
         today_blurb: "Main actions: training, plus research and construction speedups, and soldier training by level.",
         tasks: &[
-            TaskRow { task: "Complete the Falcon Quest once", points: "25,000" },
-            TaskRow { task: "Use 1 min of training speedup", points: "125" },
-            TaskRow { task: "Use 1 min of research speedup", points: "125" },
-            TaskRow { task: "Use 1 min of construction speedup", points: "125" },
+            TaskRow { task: "Complete the Falcon Quest once", points: "25,500" },
+            TaskRow { task: "Use 1 min of training speedup", points: "127.5" },
+            TaskRow { task: "Use 1 min of research speedup", points: "127.5" },
+            TaskRow { task: "Use 1 min of construction speedup", points: "127.5" },
             TaskRow { task: "Buy a pack containing diamonds (per diamond)", points: "30" },
-            TaskRow { task: "Increase building power by 1", points: "23" },
-            TaskRow { task: "Increase tech power by 1", points: "23" },
+            TaskRow { task: "Increase building power by 1", points: "22.5" },
+            TaskRow { task: "Increase tech power by 1", points: "22" },
         ],
     },
     DuelDay {
@@ -691,52 +906,44 @@ const DUEL_DAYS: &[DuelDay] = &[
         card_title: "Day 6 · Combat",
         today_blurb: "Main actions: UR Caravans, UR Covert Operations, speedups, and soldier combat points.",
         tasks: &[
-            TaskRow { task: "Deploy a UR Caravan", points: "215,000" },
-            TaskRow { task: "Run 1 UR Covert Operation", points: "161,250" },
-            TaskRow { task: "Use 1 min of construction speedup", points: "125" },
-            TaskRow { task: "Use 1 min of research speedup", points: "125" },
-            TaskRow { task: "Use 1 min of training speedup", points: "125" },
-            TaskRow { task: "Use 1 min of healing speedup", points: "125" },
+            TaskRow { task: "Deploy a UR Caravan", points: "210,000" },
+            TaskRow { task: "Run 1 UR Covert Operation", points: "157,500" },
+            TaskRow { task: "Use 1 min of construction speedup", points: "127.5" },
+            TaskRow { task: "Use 1 min of research speedup", points: "127.5" },
+            TaskRow { task: "Use 1 min of training speedup", points: "127.5" },
+            TaskRow { task: "Use 1 min of healing speedup", points: "127.5" },
             TaskRow { task: "Buy a pack containing diamonds (per diamond)", points: "30" },
         ],
     },
 ];
 
-const RAVEN_CHESTS: &[TrainRow] = &[
-    TrainRow {
-        level: 7,
-        points: "1,620,000",
+const RAVEN_CHESTS: &[ChestRow] = &[
+    ChestRow {
+        label: "5+",
+        points: "184,500+",
     },
-    TrainRow {
-        level: 6,
-        points: "540,000",
+    ChestRow {
+        label: "4",
+        points: "61,500",
     },
-    TrainRow {
-        level: 5,
-        points: "180,000",
+    ChestRow {
+        label: "3",
+        points: "20,500",
     },
-    TrainRow {
-        level: 4,
-        points: "60,000",
+    ChestRow {
+        label: "2",
+        points: "6,765",
     },
-    TrainRow {
-        level: 3,
-        points: "20,000",
-    },
-    TrainRow {
-        level: 2,
-        points: "6,600",
-    },
-    TrainRow {
-        level: 1,
-        points: "2,200",
+    ChestRow {
+        label: "1",
+        points: "2,255",
     },
 ];
 
 const TRAIN_SOLDIER: &[TrainRow] = &[
     TrainRow {
         level: 1,
-        points: "46",
+        points: "48",
     },
     TrainRow {
         level: 2,
@@ -768,11 +975,11 @@ const TRAIN_SOLDIER: &[TrainRow] = &[
     },
     TrainRow {
         level: 9,
-        points: "230",
+        points: "240",
     },
     TrainRow {
         level: 10,
-        points: "253",
+        points: "264",
     },
 ];
 
@@ -833,9 +1040,9 @@ const COMBAT_SOLDIER: &[CombatRow] = &[
     },
     CombatRow {
         level: 10,
-        matched: "126.5",
-        other: "25.3",
-        lost: "22",
+        matched: "132",
+        other: "26.4",
+        lost: "22.55",
     },
 ];
 
@@ -1126,7 +1333,7 @@ const FAQ: &[FaqGroup] = &[
             },
             FaqItem {
                 question: "Which tasks give the most points?",
-                answer: "Raven gear chest Lv. 7 (1,620,000), UR Caravan (215,000), UR Covert Operation (161,250). Falcon Quests give 25,000 on Days 1, 3 and 5. Those figures match the screenshot tables. The AvA notes say points can vary with each player’s research, so treat them as a guide and confirm in game.",
+                answer: "UR Caravan (210,000), UR Covert Operation (157,500), and a Raven gear chest at level 5 or above (184,500+). Falcon Quests give 25,500 on Days 1, 3 and 5. These are the guide’s base values. Actual points can be higher with Alliance Duel research.",
                 unfinished: false,
             },
             FaqItem {
@@ -1485,7 +1692,7 @@ mod members_page_tests {
     }
 
     #[test]
-    fn beginner_duel_tables_show_task_screenshots_and_advanced_tables_do_not() {
+    fn beginner_duel_explains_tasks_and_advanced_keeps_the_table() {
         let html = super::home_template().render().expect("home template");
         let beginner = html
             .split("beginner-home")
@@ -1497,6 +1704,11 @@ mod members_page_tests {
             .nth(1)
             .expect("advanced landing");
 
+        assert!(!beginner.contains("duel-task-table"));
+        assert!(!beginner.contains("duel-level-grid"));
+        assert!(!beginner.contains("combat-table"));
+        assert!(beginner.contains("duel-explain-list"));
+        assert!(beginner.contains("duel-explain-text"));
         assert!(beginner.contains("/static/duel/falcon-tower.jpg"));
         assert!(beginner.contains("/static/duel/gather.jpg"));
         assert!(beginner.contains("/static/duel/ur-caravan.jpg"));
@@ -1505,19 +1717,60 @@ mod members_page_tests {
         assert!(beginner.contains("/static/duel/training-grounds.jpg"));
         assert!(beginner.contains("/static/duel/oaths-eye.jpg"));
         assert!(beginner.contains("Complete the Falcon Quest once"));
+        assert!(beginner.contains("The screenshot shows the Falcon Tower board"));
         assert!(beginner.contains("Harvest 100 Grain"));
+        assert!(beginner.contains("The screenshot shows the Gather panel"));
         assert!(beginner.contains("Deploy a UR Caravan"));
         assert!(beginner.contains("Recruit a survivor once"));
         assert!(beginner.contains("Recruit heroes once"));
         assert!(beginner.contains("Use 1 min of training speedup"));
         assert!(beginner.contains("Oath's Eye raven screen"));
+        assert!(beginner.contains("Open 1 Raven Gear Chest Lv. 5 and above"));
+        assert!(beginner.contains("184,500+"));
+        assert!(!beginner.contains("Open 1 Raven Gear Chest Lv. 7"));
+        assert!(!beginner.contains("1,620,000"));
+        assert!(beginner.contains("Train one soldier at level 10."));
+        assert!(beginner.contains("Use the UR Hero Fragments you saved during the week. Use them on Day 4."));
+        assert!(!beginner.contains("Save hero fragments for Day 4"));
+        assert!(!beginner.contains("Run 1 UR Covert Operation today."));
+        assert!(!beginner.contains("Use a UR Hero Fragment today."));
+        assert!(beginner.contains(">264<"));
+        assert!(beginner.contains(">48<"));
+        assert!(beginner.contains(">69<"));
+        assert!(beginner.contains("Match gives 132 points"));
+        assert!(beginner.contains("22.55"));
+        assert!(beginner.contains("25,500"));
+        assert!(beginner.contains("210,000"));
+        assert!(beginner.contains("2,250"));
+        assert!(beginner.contains("Use 1 UR Hero Fragment"));
+        assert!(beginner.contains(">20,000<"));
+        assert!(beginner.contains("guide’s base values"));
+        let day3 = beginner
+            .split("data-home-day=\"3\"")
+            .nth(1)
+            .and_then(|rest| rest.split("data-home-day=\"4\"").next())
+            .expect("beginner day 3");
+        let chest3 = day3.find("Open 1 Raven Gear Chest Lv. 3").expect("lv3");
+        let chest5 = day3.find("Open 1 Raven Gear Chest Lv. 5 and above").expect("lv5+");
+        assert!(chest3 < chest5);
         assert!(!beginner.contains("joker-stats"));
         assert!(!beginner.contains("annie-stats"));
+        assert!(!beginner.contains("Consume 1 Raven Essence. The screenshot"));
 
+        assert!(advanced.contains("duel-task-table"));
+        assert!(advanced.contains("duel-level-grid"));
+        assert!(advanced.contains("combat-table"));
+        assert!(!advanced.contains("duel-explain-list"));
         assert!(!advanced.contains("/static/duel/"));
         assert!(!advanced.contains("duel-task-shot"));
         assert!(advanced.contains("Complete the Falcon Quest once"));
-        assert!(advanced.contains("25,000"));
+        assert!(advanced.contains("25,500"));
+        assert!(advanced.contains("210,000"));
+        assert!(advanced.contains("184,500+"));
+        assert!(advanced.contains("Lv 5+"));
+        assert!(advanced.contains("guide’s base values"));
+        assert!(!advanced.contains("1,620,000"));
+        assert!(!advanced.contains("25,000"));
     }
 }
 

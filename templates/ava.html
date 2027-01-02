@@ -4,7 +4,7 @@
   <header class="page-hero">
     <p class="eyebrow">Alliance Duel · AvA</p>
     <h1>Weekday themes and point tables</h1>
-    <p class="lede">Tasks and points recorded from alliance duel screenshots. Use them to decide what to spend today, then confirm the live values in game.</p>
+    <p class="lede">Tasks and base point values from the Alliance Duel guide. Actual points can be higher with Alliance Duel research.</p>
   </header>
 
   <nav class="day-jump" aria-label="Duel days">
@@ -33,7 +33,7 @@
     <ul class="duel-level-grid duel-chest-grid">
       {% for row in chests %}
       <li>
-        <span>Lv {{ row.level }}</span>
+        <span>Lv {{ row.label }}</span>
         <strong>{{ row.points }}</strong>
       </li>
       {% endfor %}
