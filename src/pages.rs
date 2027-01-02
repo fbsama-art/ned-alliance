@@ -2001,8 +2001,12 @@ mod members_page_tests {
         assert!(beginner.contains(">264<"));
         assert!(beginner.contains(">48<"));
         assert!(beginner.contains(">69<"));
-        assert!(beginner.contains("Match gives 132 points"));
+        assert!(beginner.contains("duel-soldier-table"));
+        assert!(!beginner.contains(">Level 10 soldier</h3>"));
+        assert!(!beginner.contains(">Level 1 soldier</h3>"));
+        assert!(beginner.contains(">132<"));
         assert!(beginner.contains("22.55"));
+        assert!(!beginner.contains("duel-soldier-compact"));
         assert!(beginner.contains("25,500"));
         assert!(beginner.contains("210,000"));
         assert!(beginner.contains("2,250"));

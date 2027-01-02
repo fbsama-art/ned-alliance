@@ -115,24 +115,53 @@
 
       {% if day.number == 6 %}
       <h3 class="duel-subhead">Points per soldier</h3>
-      <p class="duel-combat-hint">Match: defeated soldier from the specific match. Other: any other defeated soldier. Check which match counts before you fight.</p>
-      <ol class="duel-explain-list">
-        {% for row in combat.iter().rev() %}
-        <li class="duel-explain-item">
-          <div class="duel-explain-copy">
-            <div class="duel-explain-head">
-              <h3 class="duel-task-name">Level {{ row.level }} soldier</h3>
-            </div>
-            <p class="duel-explain-text">For a level {{ row.level }} soldier, Match gives {{ row.matched }} points, Other gives {{ row.other }}, and Lost gives {{ row.lost }}.</p>
-            <p class="duel-explain-figures">
-              <span>Match <strong class="duel-score"><span>{{ row.matched }}</span></strong></span>
-              <span>Other <strong class="duel-score"><span>{{ row.other }}</span></strong></span>
-              <span>Lost <strong class="duel-score"><span>{{ row.lost }}</span></strong></span>
-            </p>
-          </div>
-        </li>
-        {% endfor %}
-      </ol>
+      <p class="duel-combat-hint">Match: soldier from the specific match. Other: any other defeated soldier.</p>
+      <div class="duel-soldier-table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Lv</th>
+              <th scope="col" class="num">Match</th>
+              <th scope="col" class="num">Other</th>
+              <th scope="col" class="num">Lost</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in combat.iter().rev() %}
+            {% if row.level > 5 %}
+            <tr>
+              <th scope="row">{{ row.level }}</th>
+              <td class="num"><span class="duel-score"><span>{{ row.matched }}</span></span></td>
+              <td class="num"><span class="duel-score"><span>{{ row.other }}</span></span></td>
+              <td class="num"><span class="duel-score"><span>{{ row.lost }}</span></span></td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+          </tbody>
+        </table>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Lv</th>
+              <th scope="col" class="num">Match</th>
+              <th scope="col" class="num">Other</th>
+              <th scope="col" class="num">Lost</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in combat.iter().rev() %}
+            {% if row.level <= 5 %}
+            <tr>
+              <th scope="row">{{ row.level }}</th>
+              <td class="num"><span class="duel-score"><span>{{ row.matched }}</span></span></td>
+              <td class="num"><span class="duel-score"><span>{{ row.other }}</span></span></td>
+              <td class="num"><span class="duel-score"><span>{{ row.lost }}</span></span></td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
       <ol class="duel-explain-list">
             {% for row in day.beginner_follow_tasks() %}
             <li class="duel-explain-item{% if !row.beginner_shots().is_empty() %} has-shot{% endif %}{% if row.beginner_shots().len() > 1 %} has-multi-shot{% endif %}">
