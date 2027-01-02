@@ -1264,31 +1264,39 @@ h3 {
   font-weight: 700;
 }
 
-.beginner-home .duel-soldier-compact {
+.beginner-home .duel-soldier-table {
   display: grid;
-  gap: 6px;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 0;
 }
 
-.beginner-home .duel-soldier-compact li {
-  display: grid;
-  grid-template-columns: 4.6rem repeat(3, minmax(0, 1fr));
-  gap: 6px 10px;
-  align-items: baseline;
+.beginner-home .duel-soldier-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.beginner-home .duel-soldier-table th,
+.beginner-home .duel-soldier-table td {
+  padding: 3px 6px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.beginner-home .duel-soldier-table thead th {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.beginner-home .duel-soldier-level {
-  color: #fff;
-  font-family: var(--display);
-  font-weight: 700;
+.beginner-home .duel-soldier-table .num {
+  text-align: right;
 }
 
-.beginner-home .duel-soldier-compact .duel-score {
-  margin-left: 4px;
+.beginner-home .duel-soldier-table .duel-score {
   color: #fff;
   font-family: var(--display);
   font-weight: 700;
@@ -1858,19 +1866,24 @@ code {
   .beginner-home .duel-explain-item h3.duel-task-name,
   .beginner-home .duel-explain-head .duel-score,
   .beginner-home .duel-explain-figures .duel-score,
-  .beginner-home .duel-soldier-compact .duel-score,
-  .beginner-home .duel-soldier-level {
-    font-size: 0.92rem;
+  .beginner-home .duel-soldier-table .duel-score {
+    font-size: 0.86rem;
   }
   .combat-table th,
   .combat-table td { padding: 8px 7px; }
 }
 
 @media (max-width: 560px) {
-  .beginner-home .duel-soldier-compact li {
-    grid-template-columns: 4.2rem repeat(3, minmax(0, 1fr));
-    gap: 4px 6px;
-    font-size: 0.8rem;
+  .beginner-home .duel-soldier-table {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .beginner-home .duel-soldier-table table {
+    font-size: 0.74rem;
+  }
+  .beginner-home .duel-soldier-table th,
+  .beginner-home .duel-soldier-table td {
+    padding: 3px 3px;
   }
   .beginner-home .duel-explain-item.has-shot {
     grid-template-columns: minmax(0, 1fr);
