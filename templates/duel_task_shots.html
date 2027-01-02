@@ -1,0 +1,7 @@
+{% if !row.beginner_shots().is_empty() %}
+              <div class="duel-task-shots">
+                {% for shot in row.beginner_shots() %}
+                <img class="duel-task-shot" src="{{ shot.src }}" alt="{{ shot.alt }}" width="{{ shot.width }}" height="{{ shot.height }}" decoding="async">
+                {% endfor %}
+              </div>
+              {% endif %}
